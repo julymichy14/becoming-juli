@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router';
+import buttonStyles from '../../components/Button.module.css';
 import { Plant } from '../../components/Plant';
 import styles from './GatePage.module.css';
 
@@ -33,12 +34,10 @@ export function GatePage() {
         <p className={styles.text}>You asked for a pause here, so you could choose what comes next.</p>
       </div>
       <div className={styles.actions}>
-        <Link to="/today" className={styles.button}>
+        <Link to="/today" className={buttonStyles.main}>
           See today
         </Link>
-        <p className={styles.note}>
-          This is a pause you chose, not a lock. You can turn it off in Shortcuts.
-        </p>
+        <p className={styles.note}>This is a pause you chose, not a lock. You can turn it off in Shortcuts.</p>
       </div>
     </main>
   );

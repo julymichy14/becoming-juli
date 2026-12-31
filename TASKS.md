@@ -16,13 +16,25 @@
 - [x] Pre-publish check for secrets and personal information
 - [x] Owner approved public repo and deploy; site is live
 - [x] Install check on iPhone
-- [ ] Install check on Mac
+- [x] Install check on Mac
 - [x] Phase 1 summary, then stop
 - [x] Notification from the installed app: works, but Shortcuts cannot react to it
 - [x] Temporary notification test page removed
 - [x] Reminders workaround test on iPhone: the pause page opens by itself
 
+## Phase 2
+- [x] Local database, `profiles` table and access rules
+- [x] Database tests: a second user cannot see or change your data
+- [x] Sign in, sign out, password reset, timezone
+- [x] Works offline with a saved session
+- [x] GitHub checks run against a throwaway database
+- [x] Code and security review: nine findings, all fixed
+- [x] Owner reconnected Supabase to the personal organization
+- [x] Hosted project in Frankfurt (eu-central-1), on the free plan, with the `profiles` migration
+- [x] Hosted auth settings match `supabase/config.jsonc`: sign-up off, 12-character passwords, site URL
+- [x] Security advisor shows no problems
+- [x] Owner's account created
+- [ ] Sign-in checked on iPhone and Mac
+
 ## Needed from the owner
 - Before Phase 6: decide on "Open anyway for 5 minutes"
-- Confirmation that public source code is fine (GitHub Pages is free only for public repos)
-- Before Phase 2: start Docker Desktop and create a personal Supabase organization

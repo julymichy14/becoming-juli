@@ -1,0 +1,33 @@
+{
+  // Settings for the local database on your Mac only.
+  // The hosted project is set in the Supabase dashboard, under Authentication:
+  //   sign-ups off, anonymous sign-ins off, email confirmation on, passwords of 12 or more characters
+  //   site URL and allowed redirect: https://julymichy14.github.io/becoming-juli/
+  //   email limits: leave at the hosted defaults
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  "project_id": "becoming-juli",
+  "api": { "enabled": true, "port": 54321, "schemas": ["public"], "max_rows": 1000 },
+  "db": { "port": 54322, "shadow_port": 54320, "major_version": 17, "seed": { "enabled": false } },
+  "auth": {
+    "enabled": true,
+    "site_url": "http://localhost:5173/becoming-juli/",
+    "additional_redirect_urls": ["http://localhost:4173/becoming-juli/"],
+    // Nobody can create an account from the app. Accounts are added by an administrator.
+    "enable_signup": false,
+    "enable_anonymous_sign_ins": false,
+    "minimum_password_length": 12,
+    // Local only: relaxed so tests can send several emails.
+    "rate_limit": { "email_sent": 30 },
+    "email": { "enabled": true, "double_confirm_changes": true, "enable_confirmations": true, "max_frequency": "1s" }
+  },
+  // Catches password reset emails locally: http://127.0.0.1:54324
+  "local_smtp": { "enabled": true, "port": 54324 },
+  // A web page for looking at the local tables: http://127.0.0.1:54323
+  "studio": { "enabled": true, "port": 54323, "api_url": "http://127.0.0.1" },
+
+  // Not used by this app.
+  "realtime": { "enabled": false },
+  "storage": { "enabled": false },
+  "edge_runtime": { "enabled": false },
+  "analytics": { "enabled": false }
+}

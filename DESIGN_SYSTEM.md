@@ -32,6 +32,8 @@ Defined once, in `src/styles/tokens.css`.
 | `Plant` | `olive`, `fern`, `cosmos`, `lavender`; `colored` when done |
 | `EmptyState` | Uncolored plant and what will appear there |
 | `RowLink` | Full-width link to another page |
+| `Button` | `main` for the one main action, `quiet` for the rest |
+| `Field` | Text input with its label and optional hint |
 | `Icon` | Interface icons, always with a text label |
 
 ## Rules

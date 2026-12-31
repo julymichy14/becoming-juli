@@ -1,0 +1,26 @@
+import { execFileSync } from 'node:child_process';
+import { createClient } from '@supabase/supabase-js';
+
+type Status = { API_URL: string; PUBLISHABLE_KEY: string; SECRET_KEY: string; MAILPIT_URL: string };
+
+const status = JSON.parse(
+  execFileSync('npx', ['supabase', 'status', '-o', 'json'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }),
+) as Status;
+
+// These tests create and delete accounts, so refuse to run against anything but this computer.
+if (!['127.0.0.1', 'localhost'].includes(new URL(status.API_URL).hostname)) {
+  throw new Error(`Browser tests only run against local Supabase, not ${status.API_URL}`);
+}
+
+export const mailUrl = status.MAILPIT_URL;
+export const password = 'correct horse battery';
+const admin = createClient(status.API_URL, status.SECRET_KEY, { auth: { persistSession: false } });
+
+/** Creates a fresh account, replacing one left over from an earlier run. */
+export async function createAccount(email: string) {
+  const { data } = await admin.auth.admin.listUsers({ perPage: 1000 });
+  const old = data.users.find((user) => user.email === email);
+  if (old) await admin.auth.admin.deleteUser(old.id);
+  const { error } = await admin.auth.admin.createUser({ email, password, email_confirm: true });
+  if (error) throw error;
+}

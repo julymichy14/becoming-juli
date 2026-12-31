@@ -20,7 +20,9 @@ The owner is a Computer Science student who wants to understand the code. Explai
 - React, TypeScript, Vite, CSS Modules. TypeScript stays on 6.0 and ESLint on 9 until the lint plugins support newer versions.
 - Organize by feature: `src/features/<name>/`. Shared UI goes in `src/components/`.
 - From Phase 2, database functions own the rules for habits, wallet and gate. The browser only asks.
+- Every database change is a new file in `supabase/migrations/`. Never edit one that has been applied online. Then run `npm run db:reset` and `npm run db:types`.
+- New tables: enable RLS, add policies, grant only the needed columns, and add tests proving a second user is kept out.
 - Store timestamps, not ticking counters, for anything timed.
 
 ## Before calling work done
-Run `npm run lint`, `npm test`, `npm run build` and `npm run test:e2e`. Look at the result at 390px and 1280px wide. Update `TASKS.md` and any document the change affects.
+Run `npm run lint`, `npm test`, `npm run test:db`, `npm run build` and `npm run test:e2e`. Look at the result at 390px and 1280px wide. Update `TASKS.md` and any document the change affects.

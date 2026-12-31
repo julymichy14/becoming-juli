@@ -4,25 +4,33 @@
 
 A mobile-first web app that puts intentional habits before social media. You choose your habits, finish them, earn minutes, and decide how to spend them.
 
-**Status:** Phase 1, foundation. The app opens and navigates, but saves nothing yet.
+**Status:** Phase 2, private account. You can sign in and save your timezone. Habits arrive in Phase 3.
 
 **Live:** https://julymichy14.github.io/becoming-juli/
 
 ## Run it
 
-Needs Node 22.22 or newer.
+Needs Node 22.22 or newer, and Docker Desktop running for the local database.
 
 ```sh
 npm install
+npm run db:start          # the first run takes a few minutes and uses about 5.5 GB of disk
+cp .env.example .env.local # then paste the publishable key that db:start printed
 npm run dev
 ```
+
+There is no sign-up page. Add a local account at http://127.0.0.1:54323 under Authentication.
 
 | Command | What it does |
 |---|---|
 | `npm run lint` | Checks code style, React rules and accessibility mistakes |
 | `npm test` | Runs unit and component tests |
 | `npm run build` | Checks types and builds for production |
-| `npm run test:e2e` | Runs browser tests against the production build |
+| `npm run test:db` | Tests the database rules, including who can see what |
+| `npm run test:e2e` | Runs browser tests against the production build and local database |
+| `npm run db:reset` | Rebuilds the local database from the migrations, deleting local data |
+| `npm run db:types` | Updates the TypeScript types after a database change |
+| `npm run db:stop` | Stops the local database |
 | `npm run icons` | Redraws the app icons |
 
 Browser tests need a one-time `npx playwright install webkit chromium`.

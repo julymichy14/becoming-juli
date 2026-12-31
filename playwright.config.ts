@@ -1,10 +1,11 @@
 import { defineConfig, devices } from '@playwright/test';
 
+const storageState = 'e2e/.auth/session.json'; // written by auth.setup.ts
 const url = 'http://localhost:4173/becoming-juli/';
 
 export default defineConfig({
   testDir: './e2e',
-  use: { baseURL: url },
+  use: { baseURL: url, timezoneId: 'Europe/Berlin' },
   // Test the production build, because that is what gets deployed.
   webServer: {
     command: 'npm run build && npm run preview -- --port 4173 --strictPort',
@@ -12,7 +13,8 @@ export default defineConfig({
     reuseExistingServer: !process.env.CI,
   },
   projects: [
-    { name: 'iphone', use: { ...devices['iPhone 15'] } },
-    { name: 'mac', use: { ...devices['Desktop Chrome'] } },
+    { name: 'setup', testMatch: 'auth.setup.ts' },
+    { name: 'iphone', dependencies: ['setup'], use: { ...devices['iPhone 15'], storageState } },
+    { name: 'mac', dependencies: ['setup'], use: { ...devices['Desktop Chrome'], storageState } },
   ],
 });

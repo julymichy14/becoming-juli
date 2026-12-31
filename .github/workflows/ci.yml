@@ -26,7 +26,23 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npx playwright install --with-deps webkit chromium
+
+      # Test against a throwaway database inside this job, never the real one.
+      - run: npx supabase start --exclude studio,postgres-meta > /dev/null
+      - run: npm run test:db
+      - name: Point the test build at the throwaway database
+        run: |
+          npx supabase status -o json 2> /dev/null | jq -r '
+            "VITE_SUPABASE_URL=\(.API_URL)", "VITE_SUPABASE_PUBLISHABLE_KEY=\(.PUBLISHABLE_KEY)"' > .env.local
       - run: npm run test:e2e # builds the site first
+
+      # Build again with the real address. Both values are public by design.
+      - name: Build the live site
+        if: github.ref == 'refs/heads/main'
+        run: rm .env.local && npm run build
+        env:
+          VITE_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main'
         with:

@@ -1,0 +1,36 @@
+.screen {
+  max-width: 27rem;
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding: calc(32px + env(safe-area-inset-top)) var(--gutter) calc(32px + env(safe-area-inset-bottom));
+}
+
+.plant {
+  height: 132px;
+  margin: 0 0 20px -18px;
+}
+
+.intro {
+  margin-top: 10px;
+  color: var(--ink-soft);
+}
+
+.form {
+  display: grid;
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.error {
+  padding: 12px 14px;
+  border: 1px solid #a5524f;
+  border-radius: var(--radius);
+  background: #fbe9e5;
+  color: #6f2f2c;
+}
+
+.notice {
+  padding: 12px 14px;
+  border: 1px solid var(--leaf);
+  border-radius: var(--radius);
+}

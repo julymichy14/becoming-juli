@@ -1,11 +1,29 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createMemoryRouter } from 'react-router';
 import { RouterProvider } from 'react-router/dom';
 import { routes } from './routes';
 
+// Start signed in. vi.hoisted runs before the imports above, which read the saved session.
+vi.hoisted(() => {
+  localStorage.setItem('becoming-juli-session', JSON.stringify({ user: { id: 'a', email: 'a@example.test' } }));
+});
+// Never contact a server from these tests.
+vi.mock('../lib/supabase', () => ({
+  sessionKey: 'becoming-juli-session',
+  supabase: {
+    auth: { onAuthStateChange: vi.fn() },
+    from: () => ({ select: () => ({ single: () => Promise.resolve({ data: { timezone: 'UTC' }, error: null }) }) }),
+  },
+}));
+
 function open(path: string) {
-  render(<RouterProvider router={createMemoryRouter(routes, { initialEntries: [path] })} />);
+  render(
+    <QueryClientProvider client={new QueryClient()}>
+      <RouterProvider router={createMemoryRouter(routes, { initialEntries: [path] })} />
+    </QueryClientProvider>,
+  );
 }
 
 beforeAll(() => {

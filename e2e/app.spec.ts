@@ -53,3 +53,20 @@ test('opens without a connection after the first visit', async ({ page, context,
   await page.goto('./?fresh#/habits');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Habits that are entirely yours');
 });
+
+test('offline with an expired session: still opens signed in, without waiting', async ({
+  page,
+  context,
+  browserName,
+}) => {
+  test.skip(browserName === 'webkit', 'Playwright cannot run service workers offline in WebKit; check on the iPhone');
+  await page.goto('./');
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.evaluate(() => {
+    const session = JSON.parse(localStorage.getItem('becoming-juli-session') ?? '{}');
+    localStorage.setItem('becoming-juli-session', JSON.stringify({ ...session, expires_at: 1 }));
+  });
+  await context.setOffline(true);
+  await page.goto('./?fresh#/settings');
+  await expect(page.getByText('Signed in as shared@example.test')).toBeVisible({ timeout: 2000 });
+});

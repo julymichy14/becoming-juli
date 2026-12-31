@@ -1,4 +1,5 @@
 import { Navigate, type RouteObject } from 'react-router';
+import { RequireAccount } from '../features/auth/RequireAccount';
 import { GatePage } from '../features/gate/GatePage';
 import { GrowthPage } from '../features/growth/GrowthPage';
 import { HabitsPage } from '../features/habits/HabitsPage';
@@ -10,10 +11,14 @@ import { Layout } from './Layout';
 import { NotFoundPage } from './NotFoundPage';
 
 export const routes: RouteObject[] = [
-  // Outside the layout: the gate is a full-screen pause with no tabs.
+  // Outside the layout and open to everyone: the shortcut may open it where you are signed out.
   { path: '/gate', element: <GatePage /> },
   {
-    element: <Layout />,
+    element: (
+      <RequireAccount>
+        <Layout />
+      </RequireAccount>
+    ),
     children: [
       { index: true, element: <Navigate to="/today" replace /> },
       { path: '/today', element: <TodayPage /> },

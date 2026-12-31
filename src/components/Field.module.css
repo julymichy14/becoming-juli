@@ -1,0 +1,24 @@
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field label {
+  font-weight: 600;
+}
+
+.input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid #857d68; /* 3:1 against cream, so the box itself is easy to see */
+  border-radius: var(--radius);
+  background: #fffdf7;
+  color: var(--ink);
+  caret-color: var(--sage-deep);
+}
+
+.hint {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
