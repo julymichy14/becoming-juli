@@ -17,6 +17,9 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
+      # Linux hands out random ports to outgoing connections, and can pick one that
+      # local Supabase needs. Reserve them before anything connects.
+      - run: sudo sysctl -w net.ipv4.ip_local_reserved_ports=54320-54329
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
