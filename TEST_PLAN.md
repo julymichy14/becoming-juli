@@ -20,6 +20,20 @@ Setup: four apps. Two answer `redirect` and two answer `allow`; then swap.
 
 Rounds 1 and 2 passed on the owner's iPhone: every app followed its own answer, before and after the swap.
 
+## Notification automation checklist (before Phase 5)
+iOS 27 can run a shortcut when a chosen app sends a notification. Unknown: whether it accepts web apps, and whether it can open a page while another app is in front.
+
+Part A, no code, using a Reminders notification:
+- [ ] The pause page opens while Instagram is in front
+- [ ] It runs without asking first
+- [ ] Result with the phone locked: noted
+- [ ] A notification with different text does nothing
+- [x] Becoming Juli in the trigger's app list: **no**, before it had asked for notification permission
+
+Part B, using the temporary `/#/notification-test` page:
+- [ ] After allowing notifications, Becoming Juli appears in the app list
+- [ ] A notification from the installed Becoming Juli app triggers it
+
 ## Install checklist (after deploy)
 - [ ] Installs on iPhone and Mac, with the right icon and name
 - [ ] Opens without a connection (automated in Chromium only; Playwright cannot test this in WebKit)

@@ -15,6 +15,13 @@ Help one person choose intentional growth before scrolling. The first version ha
 - Editable starting values: 60-minute daily limit, 60-minute rollover cap, 10-minute reward.
 - Minutes are "minutes you set aside", never a measurement of use.
 
+### When a session ends (Phase 5)
+- The installed app sends one quiet notification: your minutes are up. **No alarms**, sounds that repeat, or timers in the Clock app.
+- It is optional. iPhone asks for permission only after you tap a button in the installed app.
+- It is sent by a scheduled job in Supabase, so it needs a connection and may arrive up to about a minute late.
+- **If the test below works,** a Shortcuts automation that reacts to this notification opens the pause page, even while you are in another app. If not, the notification stands alone.
+- Either way it is voluntary: nothing closes the other app.
+
 ## Gate modes
 A default mode applies to every app, and each app can override it.
 
@@ -61,4 +68,4 @@ Limits, stated in the app too:
 - Mac: a sidebar lists all six.
 
 ## Later
-Offline sync, push notifications, "X times a week" schedules, photo verification, end-to-end encrypted journal, public sign-up, Mac redirection, native app.
+Offline sync, other notifications such as habit reminders, "X times a week" schedules, photo verification, end-to-end encrypted journal, public sign-up, Mac redirection, native app.

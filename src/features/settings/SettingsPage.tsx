@@ -1,4 +1,5 @@
 import { Page } from '../../components/Page';
+import { RowLink } from '../../components/RowLink';
 import styles from './SettingsPage.module.css';
 
 export function SettingsPage() {
@@ -22,6 +23,8 @@ export function SettingsPage() {
         <h2>Your data</h2>
         <p>This version saves nothing. Sign-in and private storage arrive in Phase 2.</p>
       </section>
+      {/* Temporary, for the iPhone Shortcuts test. */}
+      <RowLink to="/notification-test" title="Notification test" detail="Temporary. Sends one test notification." />
     </Page>
   );
 }

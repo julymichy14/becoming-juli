@@ -14,9 +14,11 @@
 - [x] Remove `public/gate-test/` after the test
 - [x] Accessibility, code and security reviews
 - [x] Pre-publish check for secrets and personal information
-- [ ] **Owner approves** public repo and deploy
+- [x] Owner approved public repo and deploy; site is live
 - [ ] Install check on iPhone and Mac
-- [ ] Phase 1 summary, then stop
+- [x] Phase 1 summary, then stop
+- [ ] Notification automation test, Parts A and B (see `TEST_PLAN.md`)
+- [ ] Delete `src/features/notification-test/` its route and its Settings link afterwards
 
 ## Needed from the owner
 - Before Phase 6: decide on "Open anyway for 5 minutes"
