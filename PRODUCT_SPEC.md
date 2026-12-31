@@ -1,0 +1,64 @@
+# Product spec
+
+## Purpose
+Help one person choose intentional growth before scrolling. The first version has one user; the data model supports more later.
+
+## Habits
+- Create, edit, pause, archive and delete. None are required by the app or added for you.
+- Fields: name, category, description, duration, weekdays, verification, required or optional, minute reward.
+- Verification: check it off, finish a focus timer, or write a short reflection.
+- Editing never changes past days. Archiving keeps history. Deleting removes it after confirmation.
+
+## Social Media Wallet
+- Completed habits earn minutes. Starting a session spends them, up to the balance and the daily limit.
+- Ending early refunds unused whole minutes. Unused balance carries over up to a cap.
+- Editable starting values: 60-minute daily limit, 60-minute rollover cap, 10-minute reward.
+- Minutes are "minutes you set aside", never a measurement of use.
+
+## Gate modes
+A default mode applies to every app, and each app can override it.
+
+| Mode | The app opens when |
+|---|---|
+| Strict | Required habits are done and a wallet session is active |
+| Habit First | Required habits are done |
+| Earn Your Time | A wallet session is active |
+| Specific Habits | The habits you picked for that app are done |
+| Free | Always |
+
+**Specific Habits** is chosen per app and ignores the wallet. Example: a messaging app opens once a habit you picked is done.
+- If none of the picked habits is scheduled today, the app opens.
+- If a picked habit is paused, archived or deleted, it no longer counts. If none are left, the app opens.
+
+**To confirm before Phase 6:** an "Open anyway for 5 minutes" choice on the gate page. Testing showed that every new open redirects again, so without it the only ways in are meeting the rule or turning the automation off. Proposed: on for messaging apps, so messages stay reachable, and off by default for other apps.
+
+## Creator Mode
+Start a session with a purpose, a duration and the apps you need. Those apps open until it ends. Sessions are listed separately from the wallet.
+
+**To confirm before Phase 5:** whether it bypasses unfinished habits (proposed: yes) and costs minutes (proposed: no).
+
+## Breaks
+- **Rest day:** no habits are required. Modes that need a wallet session still do.
+- **Vacation:** every app opens. Neither counts as a missed day.
+
+## How redirection works on iPhone
+1. You add one Shortcuts automation per app, each passing that app's name to one shared shortcut.
+2. When the app opens, the shortcut asks Becoming Juli: allow or redirect.
+3. Allow does nothing. Redirect opens the gate page.
+
+Limits, stated in the app too:
+- It is voluntary and easy to turn off.
+- The app may appear briefly first.
+- It runs only on opening, so it cannot end a session inside another app.
+- With no connection, the app simply opens.
+- The link may open in Safari instead of the installed app.
+
+**Tested on the owner's iPhone:** four apps each followed their own allow or redirect answer. With no connection, the app stayed open and usable. Opening a redirected app again redirects again, so the gate page needs its own way through (see "Open anyway"). Speed was not measured.
+
+## Navigation
+- iPhone tabs: Today, Habits, Wallet, Growth.
+- Journal is optional, so it opens from Today and Growth instead of taking a tab. Settings is a gear in the header.
+- Mac: a sidebar lists all six.
+
+## Later
+Offline sync, push notifications, "X times a week" schedules, photo verification, end-to-end encrypted journal, public sign-up, Mac redirection, native app.

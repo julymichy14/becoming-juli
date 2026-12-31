@@ -1,0 +1,22 @@
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--tap);
+  margin-bottom: 14px;
+}
+
+.settings {
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  margin-right: -11px;
+  color: var(--ink);
+}
+
+@media (min-width: 800px) {
+  .settings {
+    display: none;
+  }
+}

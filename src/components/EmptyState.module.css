@@ -1,0 +1,19 @@
+.empty {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 20px;
+  align-items: center;
+  margin-top: 28px;
+  padding: 20px 0;
+  border-block: 1px solid var(--rule);
+}
+
+.plant {
+  width: 112px;
+}
+
+.text {
+  display: grid;
+  gap: 8px;
+  color: var(--ink-soft);
+}

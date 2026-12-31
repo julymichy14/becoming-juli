@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Becoming Juli: three visual directions</title>
+<style>
+@font-face{font-family:Goudy;src:url(fonts/sorts-mill-goudy-latin-400-normal.woff2)}
+@font-face{font-family:Goudy;font-style:italic;src:url(fonts/sorts-mill-goudy-latin-400-italic.woff2)}
+@font-face{font-family:Figtree;font-weight:300 900;src:url(fonts/figtree-latin-wght-normal.woff2)}
+@font-face{font-family:Hanken;font-weight:100 900;src:url(fonts/hanken-grotesk-latin-wght-normal.woff2)}
+@font-face{font-family:Marcellus;src:url(fonts/marcellus-latin-400-normal.woff2)}
+@font-face{font-family:Karla;font-weight:200 800;src:url(fonts/karla-latin-wght-normal.woff2)}
+
+*{box-sizing:border-box;margin:0}
+body{background:#fff;color:#26302a;font:16px/1.55 Figtree,sans-serif;padding:48px 32px 96px}
+.wrap{max-width:1290px;margin:auto}
+.top{max-width:68ch;margin-bottom:72px}
+.top h1{font-size:32px;line-height:1.2;font-weight:600;margin-bottom:12px}
+.dir{margin-bottom:104px}
+.dir>header{display:grid;grid-template-columns:1fr 1fr;gap:8px 48px;margin-bottom:32px;max-width:1100px}
+.dir>header h2{font-size:26px;line-height:1.25;font-weight:600;grid-column:1/-1}
+.phones{display:flex;gap:40px;overflow-x:auto;padding-bottom:24px}
+figure{flex:none}
+figcaption{font-size:14px;margin-top:12px;color:#4c5850}
+.phone{width:390px;height:844px;border-radius:44px;overflow:hidden;position:relative;display:flex;flex-direction:column;border:1px solid #d5dad5}
+.scr{flex:1;min-height:0;position:relative;padding:58px 24px 0;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;justify-content:space-between;min-height:44px}
+.gear{width:44px;height:44px;display:grid;place-items:center;margin-right:-11px}
+svg.i{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:block}
+.nav{display:grid;grid-template-columns:repeat(4,1fr);padding:8px 10px 26px;font-size:12px;position:relative}
+.nav span{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0;min-height:48px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;font-size:17px;font-weight:600;width:100%}
+.btn2{display:flex;align-items:center;justify-content:center;min-height:48px;font-size:16px;font-weight:500;width:100%}
+.num{font-variant-numeric:tabular-nums}
+.end{margin-top:auto;padding-bottom:20px;position:relative}
+@media(max-width:760px){body{padding:28px 16px}.dir>header{grid-template-columns:1fr}}
+
+/* 1. Herbarium: cream-led */
+.a{background:#f7f1e3;color:#2e3a31;font-family:Figtree}
+.a h3{font:400 35px/1.12 Goudy,serif;letter-spacing:-.01em}
+.a .sub{color:#56614f;margin-top:8px}
+.a .spec{display:grid;grid-template-columns:84px 1fr auto;gap:14px;align-items:center;border-top:1px solid #d9cfb8;height:116px}
+.a .spec:last-child{border-bottom:1px solid #d9cfb8}
+.a .spec b{font:400 22px/1.2 Goudy,serif;display:block}
+.a .spec small{font-size:14px;color:#56614f;display:block;margin-top:3px}
+.a .spec .r{font-size:14px;font-weight:600;text-align:right;color:#46593f}
+.a .plant{width:84px;height:104px}
+.a .btn{background:#4b6146;color:#fdf9ee;border-radius:6px}
+.a .btn2{color:#3d5239;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.a .nav{border-top:1px solid #d9cfb8;color:#5b6555}
+.a .nav .on{color:#2f4630;font-weight:700}
+.a table{width:100%;border-collapse:collapse;margin-top:26px;font-size:15px}
+.a td{border-top:1px solid #d9cfb8;padding:14px 0}
+.a td:last-child{text-align:right;font-weight:600}
+.a .amt{font:400 76px/1 Goudy,serif}
+
+/* 2. One stem: sage-led */
+.b{background:#cbd8c3;color:#223327;font-family:Hanken}
+.b h3{font-size:29px;line-height:1.16;font-weight:600;letter-spacing:-.022em}
+.b .sub{color:#36493a;margin-top:6px}
+.b .vine{display:grid;grid-template-columns:104px 1fr;height:122px;margin-left:-14px}
+.b .vine svg{width:104px;height:122px;display:block;overflow:visible}
+.b .vine div{align-self:center;padding-left:6px}
+.b .vine b{font-size:19px;font-weight:600;letter-spacing:-.01em;display:block;line-height:1.25}
+.b .vine small{font-size:14.5px;color:#36493a;display:block;margin-top:3px}
+.b .btn{background:#2f4a35;color:#f8f4e8;border-radius:26px}
+.b .btn2{background:#f8f4e8;color:#223327;border-radius:24px}
+.b .nav{background:#f8f4e8;color:#4d5e50}
+.b .nav .on{color:#223327;font-weight:700}
+.b .nav .on svg{fill:#f0c3c1}
+.b .leaves{display:grid;grid-template-columns:repeat(12,1fr);gap:9px 3px;margin:26px 0 18px}
+.b .leaves svg{width:100%;height:30px}
+.b .hist{border-top:1px solid #a4b69c;padding:13px 0;display:flex;justify-content:space-between;font-size:15.5px}
+.b .hist b{font-weight:600}
+
+/* 3. A letter: pink-led */
+.c{background:#f4dcd8;color:#33402f;font-family:Karla}
+.c h3{font:400 37px/1.2 Marcellus,serif;letter-spacing:-.012em;text-wrap:balance}
+.c .line{display:grid;grid-template-columns:1fr 44px;align-items:center;min-height:82px}
+.c .line b{font:400 25px/1.2 Marcellus,serif;display:inline;background-repeat:no-repeat}
+.c .line small{display:block;font-size:15px;color:#5a4d45;margin-top:4px}
+.c .done b{text-decoration:underline;text-decoration-color:#6f8b67;text-decoration-thickness:3px;text-underline-offset:6px}
+.c .tick{width:32px;height:32px;border-radius:50%;border:1.5px solid #5d6f55;display:grid;place-items:center;justify-self:end}
+.c .done .tick{background:#4f684a;border-color:#4f684a;color:#fdf6ee}
+.c .tick svg{width:17px;height:17px;stroke-width:2.2}
+.c .btn{background:#fdf6ee;color:#2c3a29;border-radius:14px}
+.c .btn2{color:#3b4c36;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.c .nav{color:#5a4d45}
+.c .nav .on{color:#2c3a29;font-weight:700}
+.c .bloom{position:absolute;right:-150px;bottom:-120px;width:350px;height:350px}
+.c p.big{font:400 25px/1.42 Marcellus,serif;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>Becoming Juli: three visual directions</h1>
+    <p>Each shows the same three screens with the same content, so you are comparing only the design. The habits are examples. Pick one, or tell me what to combine.</p>
+  </div>
+  <div id="out"></div>
+</div>
+<script>
+// ---------- drawing helpers ----------
+const leafD=(l,w)=>`M0 0C${w} ${-l*.28} ${w*.85} ${-l*.74} 0 ${-l}C${-w*.85} ${-l*.74} ${-w} ${-l*.28} 0 0Z`;
+const leaf=(x,y,l,w,a,s)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(1)})"><path d="${leafD(l,w)}" ${s}/><path d="M0 0L0 ${-l*.8}" fill="none" stroke="currentColor" stroke-width=".6" opacity=".55"/></g>`;
+const q=(a,b,c,t)=>(1-t)**2*a+2*(1-t)*t*b+t*t*c;
+const pt=(P,t)=>{const x=q(P[0],P[2],P[4],t),y=q(P[1],P[3],P[5],t),e=.01,x2=q(P[0],P[2],P[4],t+e),y2=q(P[1],P[3],P[5],t+e);return[x,y,Math.atan2(x2-x,-(y2-y))*57.3]};
+const stem=P=>`<path d="M${P[0]} ${P[1]}Q${P[2]} ${P[3]} ${P[4]} ${P[5]}" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>`;
+// Unfinished habits are line drawings; finished ones are colored in.
+function plant(kind,done){
+  const f=c=>`fill="${done?c:'none'}" stroke="currentColor" stroke-width=".9"`;let s='';
+  if(kind==='olive'){const P=[36,102,34,55,52,14];s+=stem(P);for(let i=0;i<9;i++){const t=.14+i*.095,[x,y,a]=pt(P,t);s+=leaf(x,y,25-i*1.2,4.6,a+(i%2?48:-48),f(i%3?'#8ea382':'#a9b99c'))}s+=leaf(52,14,17,4,14,f('#8ea382'))}
+  if(kind==='fern'){const P=[40,103,30,55,50,6];s+=stem(P);for(let i=0;i<14;i++){const t=.12+i*.062,[x,y,a]=pt(P,t),l=23*Math.sin(Math.PI*(.24+t*.72));s+=leaf(x,y,l,2.9,a+66,f('#7f9674'))+leaf(x,y,l,2.9,a-66,f('#93a888'))}}
+  if(kind==='cosmos'){const P=[44,103,50,66,42,34];s+=stem(P);let[x,y,a]=pt(P,.35);s+=leaf(x,y,26,4,a+44,f('#93a888'));[x,y,a]=pt(P,.55);s+=leaf(x,y,22,3.6,a-46,f('#93a888'));for(let i=0;i<8;i++)s+=leaf(42,30,23,7.5,i*45+8,f(i%2?'#ecbfbd':'#f3d2ce'));s+=`<circle cx="42" cy="30" r="4.6" ${f('#d9b266')}/>`}
+  if(kind==='lavender'){[[38,103,40,60,28,20],[42,103,44,56,46,9],[46,103,50,66,64,26]].forEach(P=>{s+=stem(P);for(let i=0;i<8;i++){const[x,y,a]=pt(P,.58+i*.058);s+=leaf(x,y,8.5,3,a+38,f('#d9a9b4'))+leaf(x,y,8.5,3,a-38,f('#e6c0c6'))}});s+=leaf(41,86,24,3,-34,f('#93a888'))+leaf(45,86,24,3,36,f('#93a888'))}
+  return`<svg class="plant" viewBox="0 0 84 106" aria-hidden="true" style="color:${done?'#3f5539':'#7b8570'}">${s}</svg>`}
+const I={
+ today:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/>',
+ habits:'<path d="M12 21v-9"/><path d="M12 13C7 13 4.500 10 4.500 5.500 9.500 5.500 12 8 12 13Z"/><path d="M12 16c0-4 2.500-6.500 7.500-6.500 0 4.500-2.500 6.500-7.500 6.500Z"/>',
+ wallet:'<path d="M4 8.500A2.500 2.500 0 0 1 6.500 6H18v3"/><rect x="4" y="9" width="16.500" height="10.500" rx="2"/><path d="M16.500 14.300h.01"/>',
+ growth:'<path d="M4 20h16"/><path d="M7 20v-5M12 20V10M17 20V5"/>',
+ gear:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+ tick:'<path d="m5 12.500 4.500 4.500L19 7.500"/>'};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+const nav=on=>`<div class="nav">${['Today','Habits','Wallet','Growth'].map(n=>`<span class="${n===on?'on':''}">${ic(n.toLowerCase())}${n}</span>`).join('')}</div>`;
+const bar=l=>`<div class="bar"><span>${l}</span><span class="gear" role="img" aria-label="Settings">${ic('gear')}</span></div>`;
+const phone=(c,cap,body,n)=>`<figure><div class="phone ${c}"><div class="scr">${body}</div>${n?nav(n):''}</div><figcaption>${cap}</figcaption></figure>`;
+const H=[['Morning stretch','10 min, required',10,1,'olive'],['Read something slow','20 min, required',15,0,'fern'],['Water the plants','Optional',5,1,'cosmos'],['Evening pages','Reflection, optional',5,0,'lavender']];
+const L=[['Morning stretch','+10'],['Water the plants','+5'],['Set aside for Instagram','−10'],['Carried over from yesterday','+20']];
+const honest='You can still go back to Instagram. This is a pause you chose, not a lock.';
+
+// ---------- 1 ----------
+const A=[
+ phone('a','Today',bar('Thursday, 31 December')+`<h3 style="margin:14px 0 0">One required habit<br>left today</h3><p class="sub">25 minutes in your wallet</p><div style="margin-top:22px">${H.map(h=>`<div class="spec">${plant(h[4],h[3])}<div><b>${h[0]}</b><small>${h[1]}</small></div><div class="r">${h[3]?'Done':'+'+h[2]+' min'}</div></div>`).join('')}</div>`,'Today'),
+ phone('a','Wallet',bar('Wallet')+`<div style="margin-top:20px;display:flex;align-items:flex-end;justify-content:space-between"><div><div class="amt num">25</div><p style="margin-top:4px">minutes to spend</p></div>${plant('cosmos',1).replace('class="plant"','class="plant" width="120" height="150" ').replace('style="','style="width:120px;height:150px;')}</div><p class="sub">10 of your 60-minute daily limit is used.</p><table class="num">${L.map(l=>`<tr><td>${l[0]}</td><td>${l[1]}</td></tr>`).join('')}</table><div class="end"><div class="btn">Set aside 15 minutes</div><div class="btn2">Start a creator session</div></div>`,'Wallet'),
+ phone('a','Gate: what you see instead of Instagram',`<div style="display:grid;place-items:center;margin:26px 0 20px">${plant('fern',0).replace('style="','style="width:232px;height:292px;')}</div><h3>Instagram can wait<br>for one more page</h3><p class="sub" style="font-size:17px">Read something slow is still open. Finishing it colors in today’s fern and adds 15 minutes.</p><div class="end"><div class="btn">Start reading, 20 min</div><div class="btn2">Start a creator session</div><p style="font-size:14px;color:#56614f;text-align:center;margin-top:6px">${honest}</p></div>`)];
+
+// ---------- 2 ----------
+const vine=(h,i,n)=>{const d=h[3],c=d?'#2f4a35':'#6d8568',s=[1,-1][i%2];
+ const path=`M52 0C74 40 30 82 52 122`;
+ const lv=d?`<g style="color:#cbd8c3">${leaf(53,64,46,14,62,'fill="#2f4a35"')+leaf(51,70,42,13,-64,'fill="#4a6a4d"')}</g>`:`<g style="color:#8a4b50">${leaf(52,64,22,7,s*48,'fill="#f0c3c1" stroke="#8a4b50" stroke-width="1.1"')}</g>`;
+ return`<div class="vine"><svg viewBox="0 0 104 122" aria-hidden="true"><path d="${path}" fill="none" stroke="${c}" stroke-width="${d?3:1.8}" stroke-linecap="round"/>${lv}</svg><div><b>${h[0]}</b><small>${d?'Done, earned '+h[2]+' min':h[1]+', earns '+h[2]+' min'}</small></div></div>`};
+const HB=[H[0],H[2],H[1],H[3]];
+const mins=Array.from({length:60},(_,i)=>`<svg viewBox="0 0 24 30" aria-hidden="true"><g transform="translate(12 28) rotate(${i%2?9:-9})"><path d="${leafD(25,9)}" ${i<25?'fill="#2f4a35"':i<50?'fill="none" stroke="#5f7a5c" stroke-width="1.2"':'fill="#f0c3c1" stroke="#8a4b50" stroke-width="1"'}/></g></svg>`).join('');
+const B=[
+ phone('b','Today',bar('Thursday, 31 December')+`<h3 style="margin-top:12px">Two leaves open. Only<br>reading is left to do.</h3><p class="sub">25 minutes in your wallet</p><div style="margin-top:12px">${HB.map((h,i)=>vine(h,i)).join('')}</div>`,'Today'),
+ phone('b','Wallet',bar('Wallet')+`<h3 style="margin-top:14px">25 minutes to spend</h3><p class="sub">Each leaf is one minute of today’s 60.</p><div class="leaves">${mins}</div><p style="font-size:14.5px;color:#36493a;margin-bottom:16px">Dark: ready. Outline: still to earn. Pink: 10 already set aside.</p>${L.slice(0,2).map(l=>`<div class="hist num"><span>${l[0]}</span><b>${l[1]}</b></div>`).join('')}<div class="end"><div class="btn">Set aside 15 minutes</div><div class="btn2" style="margin-top:10px">Start a creator session</div></div>`,'Wallet'),
+ phone('b','Gate: what you see instead of Instagram',`<svg viewBox="0 0 390 400" aria-hidden="true" style="position:absolute;left:0;top:0;width:390px;height:400px"><path d="M250 400C170 320 330 220 215 110S250 20 240 0" fill="none" stroke="#2f4a35" stroke-width="5"/><g style="color:#cbd8c3">${leaf(243,304,150,44,62,'fill="#2f4a35"')+leaf(238,292,170,50,-66,'fill="#4a6a4d"')+leaf(250,170,128,38,48,'fill="#4a6a4d"')+leaf(214,108,150,42,-74,'fill="#2f4a35"')}</g><g style="color:#8a4b50">${leaf(173,44,60,19,-58,'fill="#f0c3c1" stroke="#8a4b50" stroke-width="1.4"')}</g></svg><div style="margin-top:358px"><h3 style="font-size:33px">Before Instagram,<br>twenty quiet minutes</h3><p class="sub" style="font-size:17px">Read something slow is the only required habit left. It adds 15 minutes to your wallet.</p></div><div class="end"><div class="btn">Start reading, 20 min</div><div class="btn2" style="margin-top:10px">Start a creator session</div><p style="font-size:14px;color:#36493a;text-align:center;margin-top:12px">${honest}</p></div>`)];
+
+// ---------- 3 ----------
+const bloom=(o=1)=>`<svg class="bloom" viewBox="-110 -110 220 220" aria-hidden="true" style="opacity:${o};color:#dca9a6">${Array.from({length:9},(_,i)=>leaf(0,0,102,27,i*40+12,`fill="${i%2?'#edc5c1':'#e8b9b5'}"`)).join('')}${Array.from({length:9},(_,i)=>leaf(0,0,58,16,i*40+32,'fill="#f7e4df"')).join('')}<circle r="11" fill="#8ea382"/></svg>`;
+const C=[
+ phone('c','Today',bloom()+bar('Thursday, 31 December')+`<h3 style="margin:20px 0 20px">Good afternoon, Juli. One more thing before you scroll.</h3><div style="position:relative">${[H[1],H[3],H[0],H[2]].map(h=>`<div class="line ${h[3]?'done':''}"><div><b>${h[0]}</b><small>${h[3]?'Done, '+h[2]+' minutes earned':h[1]+', earns '+h[2]}</small></div><span class="tick">${h[3]?ic('tick'):''}</span></div>`).join('')}</div>`,'Today'),
+ phone('c','Wallet',bar('Wallet')+`<h3 style="margin-top:20px">You have 25 minutes to spend however you like.</h3><p class="big">You earned 15 today and carried 20 over from yesterday. You set aside 10 for Instagram.</p><p style="margin-top:20px;font-size:17px">Your daily limit leaves room for 50 more.</p><div class="btn2" style="justify-content:flex-start;margin-top:8px">See every entry</div><div class="end"><div class="btn">Set aside 15 minutes</div><div class="btn2">Start a creator session</div></div>`,'Wallet'),
+ phone('c','Gate: what you see instead of Instagram',bloom().replace('class="bloom"','class="bloom" ').replace('style="','style="right:-60px;bottom:auto;top:-70px;width:430px;height:430px;')+`<div style="margin-top:318px;position:relative"><h3>You asked me to remind you: reading first.</h3><p style="font-size:18px;margin-top:16px">Twenty minutes with something slow, then 15 more minutes are yours.</p></div><div class="end"><div class="btn">Start reading, 20 min</div><div class="btn2">Start a creator session</div><p style="font-size:14.5px;color:#5a4d45;text-align:center;margin-top:6px">${honest}</p></div>`)];
+
+const D=[['1. Herbarium','Cream-led. Every habit has its own plant, drawn like a page in a botanist’s notebook. Unfinished habits are line drawings; finishing one colors it in.','Best if you want the botanicals to be the heart of the app. The plants take space, so long habit lists scroll more.',A],
+['2. One stem','Sage-led. Your day is a single plant growing down the screen. Finished habits open into leaves; the ones ahead are pink buds. In the wallet, each leaf is one minute.','Best if you want to see progress at a glance. It is the boldest use of color, and the least traditionally elegant.',B],
+['3. A letter','Pink-led. The app speaks in short written sentences, like a note from yourself. Almost no lines or boxes, and one large flower.','Best if you want the calmest, most personal feel. Sentences are slower to scan than numbers, so detail sits one tap away.',C]];
+document.getElementById('out').innerHTML=D.map((d,i)=>`<section class="dir" id="d${i+1}"><header><h2>${d[0]}</h2><p>${d[1]}</p><p>${d[2]}</p></header><div class="phones">${d[3].join('')}</div></section>`).join('');
+</script>
+</body>
+</html>

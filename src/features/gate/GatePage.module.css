@@ -1,0 +1,58 @@
+.gate {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-height: 100dvh;
+  max-width: 30rem;
+  margin-inline: auto;
+  padding: calc(32px + env(safe-area-inset-top)) var(--gutter) calc(24px + env(safe-area-inset-bottom));
+}
+
+.plant {
+  align-self: center;
+  height: min(292px, 38dvh);
+}
+
+.text {
+  margin-top: 10px;
+  color: var(--ink-soft);
+  font-size: 1.0625rem;
+}
+
+.actions {
+  margin-top: auto;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  border-radius: var(--radius);
+  background: var(--sage-deep);
+  color: var(--on-sage);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  text-decoration: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transition: background 120ms ease-out;
+}
+
+.button:active {
+  background: var(--sage-press);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    background: var(--sage-press);
+  }
+}
+
+.note {
+  margin-top: 14px;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  text-align: center;
+}

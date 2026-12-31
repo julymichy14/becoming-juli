@@ -1,0 +1,11 @@
+.section {
+  display: grid;
+  gap: 8px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+}
+
+.section p {
+  color: var(--ink-soft);
+}

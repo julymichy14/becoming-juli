@@ -1,0 +1,28 @@
+/* Design tokens: the only place raw colors and sizes are defined. */
+:root {
+  color-scheme: light;
+
+  --cream: #f7f1e3;
+  --cream-deep: #efe6d2;
+  --rule: #d9cfb8;
+  --ink: #2e3a31;
+  --ink-soft: #56614f;
+  --sage-deep: #4b6146; /* main actions, and green text */
+  --sage-press: #3a4d36;
+  --on-sage: #fdf9ee;
+
+  /* Drawing colors. Too pale for text. */
+  --leaf: #8ea382;
+  --leaf-light: #a9b99c;
+  --petal: #ecbfbd;
+  --petal-light: #f3d2ce;
+  --mauve: #d9a9b4;
+  --pollen: #d9b266;
+
+  --serif: 'Sorts Mill Goudy', 'Hoefler Text', Georgia, serif;
+  --sans: 'Figtree Variable', system-ui, sans-serif;
+
+  --radius: 6px;
+  --tap: 44px;
+  --gutter: 24px;
+}
