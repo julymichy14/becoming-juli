@@ -1,0 +1,100 @@
+import { useRef, useState, type FormEvent } from 'react';
+import { Button } from '../../components/Button';
+import { TextArea } from '../../components/Field';
+import { Plant } from '../../components/Plant';
+import {
+  describeChangeError,
+  plantKind,
+  useCompleteHabit,
+  useUndoCompletion,
+  type HabitDay,
+} from '../habits/useHabits';
+import type { RowNote } from './TodayPage';
+import styles from './TodayPage.module.css';
+
+type Props = {
+  habit: HabitDay;
+  day: string;
+  note?: RowNote;
+  onNote: (change: Partial<RowNote>) => void;
+};
+
+export function TodayHabit({ habit, day, note, onNote }: Props) {
+  const complete = useCompleteHabit();
+  const undo = useUndoCompletion();
+  const [writing, setWriting] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
+
+  const id = habit.habit_id;
+  const done = habit.completed_at !== null;
+  const needsWords = habit.verification === 'reflection';
+  const saving = complete.isPending || undo.isPending;
+  const words = note?.draft ?? habit.reflection ?? '';
+  const action = done ? 'Undo' : needsWords ? 'Write about it' : 'Mark done';
+
+  /** Returns whether it was saved. */
+  async function run(change: () => Promise<void>) {
+    if (saving) return false;
+    onNote({ problem: undefined });
+    try {
+      await change();
+      return true;
+    } catch (error) {
+      onNote({ problem: describeChangeError(error) });
+      return false;
+    }
+  }
+
+  function press() {
+    if (done) void run(() => undo.mutateAsync({ id, day }));
+    else if (needsWords) setWriting(!writing);
+    else void run(() => complete.mutateAsync({ id, day }));
+  }
+
+  async function saveReflection(event: FormEvent) {
+    event.preventDefault();
+    if (!(await run(() => complete.mutateAsync({ id, day, reflection: words })))) return;
+    onNote({ draft: undefined });
+    setWriting(false);
+    button.current?.focus(); // the form disappears, and focus would go with it
+  }
+
+  return (
+    <li className={styles.habit}>
+      <Plant kind={plantKind(habit.plant)} colored={done} className={styles.plant} />
+      <div className={styles.text}>
+        <h2>{habit.name}</h2>
+        <p>
+          {done ? 'Done' : `${habit.duration_minutes} min`}
+          {!habit.required && ' · Optional'}
+        </p>
+        {done && habit.reflection && <p className={styles.reflection}>{habit.reflection}</p>}
+        {/* One button that changes its words, so keyboard focus stays where it was. */}
+        <Button
+          ref={button}
+          variant="quiet"
+          aria-label={`${action}: ${habit.name}`}
+          aria-expanded={needsWords && !done ? writing : undefined}
+          onClick={press}
+        >
+          {action}
+        </Button>
+        {writing && !done && (
+          <form className={styles.form} onSubmit={saveReflection}>
+            <TextArea
+              label="How did it go?"
+              maxLength={2000}
+              required
+              // eslint-disable-next-line jsx-a11y/no-autofocus -- it opens because you asked to write
+              autoFocus
+              value={words}
+              onChange={(e) => onNote({ draft: e.target.value })}
+            />
+            <Button type="submit">{saving ? 'Saving' : 'Save and finish'}</Button>
+          </form>
+        )}
+        {note?.problem && <p role="alert">{note.problem}</p>}
+      </div>
+    </li>
+  );
+}

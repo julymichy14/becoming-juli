@@ -1,0 +1,57 @@
+.progress {
+  margin-top: 10px;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.list {
+  margin-top: 24px;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+  list-style: none;
+}
+
+.habit {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 18px;
+  align-items: start;
+  padding: 16px 0 10px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.plant {
+  width: 76px;
+}
+
+.text {
+  min-width: 0;
+  color: var(--ink-soft);
+}
+
+.text h2 {
+  margin: 6px 0 4px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.reflection {
+  margin-top: 8px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.form {
+  display: grid;
+  gap: 12px;
+  margin: 8px 0 12px;
+  color: var(--ink);
+}
+
+.leftBehind {
+  margin-top: 20px;
+  padding: 12px 14px;
+  border: 1px solid var(--leaf);
+  border-radius: var(--radius);
+}

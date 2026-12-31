@@ -34,7 +34,17 @@
 - [x] Hosted auth settings match `supabase/config.jsonc`: sign-up off, 12-character passwords, site URL
 - [x] Security advisor shows no problems
 - [x] Owner's account created
-- [ ] Sign-in checked on iPhone and Mac
+- [x] Sign-in checked on iPhone and Mac
+
+## Phase 3
+- [x] `habits` and `habit_days` tables, rules and access tests
+- [x] Add, edit, pause, resume, archive and delete habits
+- [x] Today: finish, undo, write a reflection
+- [x] Days away are filled in with the plan as it was
+- [x] Code and security review: 13 findings, all fixed
+- [x] Owner approved updating the online database and the live site
+- [x] Migration applied online and matches the tested one; security advisor shows only the intended functions
+- [ ] Habits checked on iPhone and Mac
 
 ## Needed from the owner
 - Before Phase 6: decide on "Open anyway for 5 minutes"

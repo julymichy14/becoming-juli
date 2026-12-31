@@ -1,17 +1,86 @@
+import { useState } from 'react';
 import { EmptyState } from '../../components/EmptyState';
 import { Page } from '../../components/Page';
+import { QueryNotice } from '../../components/QueryNotice';
 import { RowLink } from '../../components/RowLink';
-import { formatDay } from '../../lib/dates';
-import { useToday } from '../../lib/useToday';
+import { formatDay, fromDay } from '../../lib/dates';
+import { useTodaysHabits } from '../habits/useHabits';
+import { TodayHabit } from './TodayHabit';
+import styles from './TodayPage.module.css';
+
+/** What a habit's row wants to remember. Kept here because at midnight the row itself may disappear. */
+export type RowNote = { name: string; draft?: string; problem?: string };
 
 export function TodayPage() {
-  const today = useToday();
+  const today = useTodaysHabits();
+  const [notes, setNotes] = useState<Record<string, RowNote>>({});
+
+  if (!today.data) {
+    return (
+      <Page name="Today" heading="Today">
+        <QueryNotice query={today} />
+      </Page>
+    );
+  }
+
+  const { day, habits } = today.data;
+  const done = habits.filter((habit) => habit.completed_at).length;
+  const heading =
+    habits.length === 0
+      ? 'A clear page for today'
+      : done === habits.length
+        ? 'Everything is in bloom'
+        : 'Your habits for today';
+  const leftBehind = Object.entries(notes).filter(
+    ([id, note]) => (note.problem || note.draft?.trim()) && !habits.some((habit) => habit.habit_id === id),
+  );
+
   return (
-    <Page name="Today" bar={formatDay(today)} heading="A clear page for today">
-      <EmptyState plant="olive">
-        <p>The habits you schedule will appear here, each with its own plant.</p>
-        <p>Finish one and its plant fills with color.</p>
-      </EmptyState>
+    <Page name="Today" bar={formatDay(fromDay(day))} heading={heading}>
+      {leftBehind.map(([id, { name, draft, problem }]) => (
+        <div key={id} role="alert" className={styles.leftBehind}>
+          <p>
+            {name} is not on today&rsquo;s page. {problem}
+          </p>
+          {draft?.trim() && (
+            <>
+              <p>Your words were not saved. Copy them if you want to keep them:</p>
+              <p className={styles.reflection}>{draft}</p>
+            </>
+          )}
+        </div>
+      ))}
+      {habits.length === 0 ? (
+        <>
+          <EmptyState plant="olive">
+            <p>Nothing is planned. Habits appear here on the days you choose, each with its own plant.</p>
+            <p>Finish one and its plant fills with color.</p>
+          </EmptyState>
+          <RowLink to="/habits" title="Your habits" detail="Add one, or change its days." />
+        </>
+      ) : (
+        <>
+          <p role="status" className={styles.progress}>
+            {done} of {habits.length} done
+          </p>
+          <ul className={styles.list}>
+            {habits.map((habit) => (
+              <TodayHabit
+                key={habit.habit_id}
+                habit={habit}
+                day={day}
+                note={notes[habit.habit_id]}
+                onNote={(change) =>
+                  setNotes((all) => ({
+                    ...all,
+                    [habit.habit_id]: { ...all[habit.habit_id], name: habit.name, ...change },
+                  }))
+                }
+              />
+            ))}
+          </ul>
+        </>
+      )}
       <RowLink to="/journal" title="Journal" detail="A few lines about your day, only if you want to." />
     </Page>
   );

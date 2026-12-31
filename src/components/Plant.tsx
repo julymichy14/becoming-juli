@@ -1,4 +1,5 @@
 import { leafPath, plants, type PlantKind } from '../lib/botanicals';
+import styles from './Plant.module.css';
 
 type Props = {
   kind: PlantKind;
@@ -10,13 +11,11 @@ type Props = {
 /** Decorative, so screen readers skip it. Say the status in text as well. */
 export function Plant({ kind, colored = false, className }: Props) {
   const { stems, leaves, center } = plants[kind];
-  const fill = (color: string) => (colored ? `var(${color})` : 'none');
 
   return (
     <svg
       viewBox="0 -4 84 110"
-      className={className}
-      color={colored ? '#3f5539' : '#7b8570'}
+      className={`${styles.plant} ${colored ? styles.colored : ''} ${className ?? ''}`}
       stroke="currentColor"
       strokeWidth="0.9"
       strokeLinecap="round"
@@ -28,11 +27,11 @@ export function Plant({ kind, colored = false, className }: Props) {
       ))}
       {leaves.map((leaf, i) => (
         <g key={i} transform={`translate(${leaf.x} ${leaf.y}) rotate(${leaf.angle})`}>
-          <path d={leafPath(leaf.length, leaf.width)} fill={fill(leaf.color)} />
+          <path d={leafPath(leaf.length, leaf.width)} fill={`var(${leaf.color})`} />
           <path d={`M0 0V${-leaf.length * 0.8}`} strokeWidth="0.6" opacity="0.55" />
         </g>
       ))}
-      {center && <circle cx={center[0]} cy={center[1]} r="4.6" fill={fill('--pollen')} />}
+      {center && <circle cx={center[0]} cy={center[1]} r="4.6" fill="var(--pollen)" />}
     </svg>
   );
 }

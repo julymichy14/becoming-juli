@@ -1,4 +1,4 @@
-import { useId, type InputHTMLAttributes } from 'react';
+import { useId, type InputHTMLAttributes, type TextareaHTMLAttributes } from 'react';
 import styles from './Field.module.css';
 
 type Props = InputHTMLAttributes<HTMLInputElement> & { label: string; hint?: string };
@@ -14,6 +14,19 @@ export function Field({ label, hint, ...input }: Props) {
           {hint}
         </p>
       )}
+    </div>
+  );
+}
+
+type TextAreaProps = TextareaHTMLAttributes<HTMLTextAreaElement> & { label: string };
+
+/** For more than one line of writing. */
+export function TextArea({ label, ...textarea }: TextAreaProps) {
+  const id = useId();
+  return (
+    <div className={styles.field}>
+      <label htmlFor={id}>{label}</label>
+      <textarea id={id} rows={3} className={styles.input} {...textarea} />
     </div>
   );
 }

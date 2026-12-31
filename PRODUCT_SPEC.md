@@ -5,9 +5,13 @@ Help one person choose intentional growth before scrolling. The first version ha
 
 ## Habits
 - Create, edit, pause, archive and delete. None are required by the app or added for you.
-- Fields: name, category, description, duration, weekdays, verification, required or optional, minute reward.
-- Verification: check it off, finish a focus timer, or write a short reflection.
-- Editing never changes past days. Archiving keeps history. Deleting removes it after confirmation.
+- Fields: name, plant, category, description, duration, weekdays, verification, required or optional, minute reward.
+- Verification: check it off, finish a focus timer (from Phase 4), or write a short reflection.
+- A day runs from midnight to midnight in the timezone in Settings. Only today can be finished or undone.
+- Editing changes today, unless the habit is already done today. It never changes past days.
+- Days when the app was not opened are filled in on the next visit, using the plan as it was. Paused days are not recorded, so they never count as missed.
+- Written words are never deleted by undoing, pausing or a new day. Only deleting the habit removes them.
+- Archiving keeps history. Deleting removes it after confirmation.
 
 ## Social Media Wallet
 - Completed habits earn minutes. Starting a session spends them, up to the balance and the daily limit.

@@ -1,0 +1,19 @@
+.actions {
+  display: grid;
+  gap: 14px;
+  max-width: 30rem;
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid var(--rule);
+  color: var(--ink-soft);
+}
+
+.actions h2,
+.warning {
+  color: var(--ink);
+}
+
+.choice {
+  display: flex;
+  gap: 28px;
+}

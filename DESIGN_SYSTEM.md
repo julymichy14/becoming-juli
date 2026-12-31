@@ -33,7 +33,8 @@ Defined once, in `src/styles/tokens.css`.
 | `EmptyState` | Uncolored plant and what will appear there |
 | `RowLink` | Full-width link to another page |
 | `Button` | `main` for the one main action, `quiet` for the rest |
-| `Field` | Text input with its label and optional hint |
+| `Field`, `TextArea` | Text input with its label and optional hint |
+| `QueryNotice` | Loading, offline or failed, when there is nothing else to show |
 | `Icon` | Interface icons, always with a text label |
 
 ## Rules

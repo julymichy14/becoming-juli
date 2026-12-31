@@ -29,6 +29,9 @@ export function useSetTimezone() {
       if (error) throw error;
       return data;
     },
-    onSuccess: (profile) => queryClient.setQueryData(['profile', user?.id], profile),
+    onSuccess: (profile) => {
+      queryClient.setQueryData(['profile', user?.id], profile);
+      void queryClient.invalidateQueries({ queryKey: ['today'] }); // it may now be a different date
+    },
   });
 }
