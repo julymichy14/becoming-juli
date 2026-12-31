@@ -23,21 +23,25 @@ Rounds 1 and 2 passed on the owner's iPhone: every app followed its own answer, 
 ## Notification automation checklist (before Phase 5)
 iOS 27 can run a shortcut when a chosen app sends a notification. Unknown: whether it accepts web apps, and whether it can open a page while another app is in front.
 
-Part A, no code, using a Reminders notification:
-- [ ] The pause page opens while Instagram is in front
+Part A, no code, using a Reminders notification (decides the Reminders workaround):
+- [ ] A shortcut can add a reminder due in 2 minutes without asking each time
+- [x] The pause page opens while Instagram is in front: **yes**. Going back to Instagram did not redirect, as expected with the per-app automations off
 - [ ] It runs without asking first
 - [ ] Result with the phone locked: noted
 - [ ] A notification with different text does nothing
 - [x] Becoming Juli in the trigger's app list: **no**, before it had asked for notification permission
 
-Part B, using the temporary `/#/notification-test` page:
-- [ ] After allowing notifications, Becoming Juli appears in the app list
-- [ ] A notification from the installed Becoming Juli app triggers it
+Part B, using a temporary page, since removed:
+- [x] The installed app shows a notification on iPhone: **yes**
+- [x] After allowing notifications, Becoming Juli appears in the app list: **no**
+- Not possible: a notification from Becoming Juli cannot be chosen as the trigger
 
 ## Install checklist (after deploy)
 - [ ] Installs on iPhone and Mac, with the right icon and name
-- [ ] Opens without a connection (automated in Chromium only; Playwright cannot test this in WebKit)
-- [ ] Content clears the notch and home indicator
+- [x] Opens without a connection on iPhone (automated in Chromium only; Playwright cannot test this in WebKit)
+- [x] Content clears the notch and home indicator
 
 ## Full check (Phase 6)
+Session end: with both automations on, stay in Instagram until the session ends → pause page opens → return to Instagram by its icon, the app switcher and the back link → each one redirects.
+
 Strict mode: open app → redirected → finish habit → minutes appear → start session → app opens → end session → redirected. Repeat for each mode, two apps with different modes, and a Creator Mode session.

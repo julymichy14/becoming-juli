@@ -3,7 +3,6 @@ import { GatePage } from '../features/gate/GatePage';
 import { GrowthPage } from '../features/growth/GrowthPage';
 import { HabitsPage } from '../features/habits/HabitsPage';
 import { JournalPage } from '../features/journal/JournalPage';
-import { NotificationTestPage } from '../features/notification-test/NotificationTestPage';
 import { SettingsPage } from '../features/settings/SettingsPage';
 import { TodayPage } from '../features/today/TodayPage';
 import { WalletPage } from '../features/wallet/WalletPage';
@@ -23,7 +22,6 @@ export const routes: RouteObject[] = [
       { path: '/growth', element: <GrowthPage /> },
       { path: '/journal', element: <JournalPage /> },
       { path: '/settings', element: <SettingsPage /> },
-      { path: '/notification-test', element: <NotificationTestPage /> }, // temporary
       { path: '*', element: <NotFoundPage /> },
     ],
   },

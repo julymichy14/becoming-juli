@@ -15,10 +15,12 @@
 - [x] Accessibility, code and security reviews
 - [x] Pre-publish check for secrets and personal information
 - [x] Owner approved public repo and deploy; site is live
-- [ ] Install check on iPhone and Mac
+- [x] Install check on iPhone
+- [ ] Install check on Mac
 - [x] Phase 1 summary, then stop
-- [ ] Notification automation test, Parts A and B (see `TEST_PLAN.md`)
-- [ ] Delete `src/features/notification-test/` its route and its Settings link afterwards
+- [x] Notification from the installed app: works, but Shortcuts cannot react to it
+- [x] Temporary notification test page removed
+- [x] Reminders workaround test on iPhone: the pause page opens by itself
 
 ## Needed from the owner
 - Before Phase 6: decide on "Open anyway for 5 minutes"

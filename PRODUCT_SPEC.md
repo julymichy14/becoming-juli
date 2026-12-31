@@ -19,7 +19,12 @@ Help one person choose intentional growth before scrolling. The first version ha
 - The installed app sends one quiet notification: your minutes are up. **No alarms**, sounds that repeat, or timers in the Clock app.
 - It is optional. iPhone asks for permission only after you tap a button in the installed app.
 - It is sent by a scheduled job in Supabase, so it needs a connection and may arrive up to about a minute late.
-- **If the test below works,** a Shortcuts automation that reacts to this notification opens the pause page, even while you are in another app. If not, the notification stands alone.
+- **Tapping it opens the pause page.** It cannot open by itself: on the owner's iPhone the installed app sent a notification, but Shortcuts did not offer web apps as a notification trigger.
+- **Reminders workaround (owner's choice, proven on the owner's iPhone; Phase 6, with the gate shortcut):** when an app is allowed to open during a session, the shortcut adds a reminder for the session's end. An automation reacts to that Reminders notification and opens the pause page. Uses official actions only.
+  - It works together with the per-app automations: the reminder opens the pause page once, and the app's own automation redirects any later open, because the session is over.
+  - Only one reminder per session, even if apps are opened several times.
+  - Ending a session early can leave its reminder behind; the pause page must handle that calmly.
+  - When this is on, Becoming Juli's own notification is off, so there are never two.
 - Either way it is voluntary: nothing closes the other app.
 
 ## Gate modes

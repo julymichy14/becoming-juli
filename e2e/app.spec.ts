@@ -1,7 +1,7 @@
 import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const pages = ['today', 'habits', 'wallet', 'growth', 'journal', 'settings', 'gate?app=tiktok', 'notification-test', 'missing'];
+const pages = ['today', 'habits', 'wallet', 'growth', 'journal', 'settings', 'gate?app=tiktok', 'missing'];
 
 for (const path of pages) {
   test(`${path}: accessible, and never scrolls sideways`, async ({ page }) => {
@@ -43,12 +43,6 @@ test('main navigation reaches every section', async ({ page }, info) => {
     await page.getByRole('link', { name: 'Settings' }).click();
     await expect(page).toHaveURL(/#\/settings$/);
   }
-});
-
-test('Settings leads to the notification test', async ({ page }) => {
-  await page.goto('./#/settings');
-  await page.getByRole('link', { name: 'Notification test' }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Notification test');
 });
 
 test('opens without a connection after the first visit', async ({ page, context, browserName }) => {
