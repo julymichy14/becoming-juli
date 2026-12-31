@@ -3,6 +3,42 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 export type Database = {
   public: {
     Tables: {
+      focus_timers: {
+        Row: {
+          day: string;
+          ends_at: string | null;
+          habit_id: string;
+          target_minutes: number;
+          time_left: string | null;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          day: string;
+          ends_at?: string | null;
+          habit_id: string;
+          target_minutes: number;
+          time_left?: string | null;
+          user_id: string;
+        };
+        Update: {
+          day?: string;
+          ends_at?: string | null;
+          habit_id?: string;
+          target_minutes?: number;
+          time_left?: string | null;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'focus_timers_habit_id_day_fkey';
+            columns: ['habit_id', 'day'];
+            isOneToOne: false;
+            referencedRelation: 'habit_days';
+            referencedColumns: ['habit_id', 'day'];
+          },
+        ];
+      };
       habit_days: {
         Row: {
           completed_at: string | null;
@@ -146,8 +182,21 @@ export type Database = {
     };
     Functions: {
       complete_habit: { Args: { p_day: string; p_id: string; p_reflection?: string }; Returns: undefined };
+      current_timer: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          day: string;
+          habit_id: string;
+          name: string;
+          running: boolean;
+          seconds_left: number;
+          target_minutes: number;
+        }[];
+      };
       delete_habit: { Args: { p_id: string }; Returns: undefined };
       ensure_today: { Args: Record<PropertyKey, never>; Returns: string };
+      pause_timer: { Args: { p_day: string; p_id: string }; Returns: undefined };
+      resume_timer: { Args: { p_day: string; p_id: string }; Returns: undefined };
       save_habit: {
         Args: {
           p_category?: string;
@@ -165,6 +214,8 @@ export type Database = {
         Returns: string;
       };
       set_habit_status: { Args: { p_id: string; p_status: string }; Returns: undefined };
+      start_timer: { Args: { p_day: string; p_id: string }; Returns: undefined };
+      stop_timer: { Args: { p_day: string; p_id: string }; Returns: undefined };
       undo_completion: { Args: { p_day: string; p_id: string }; Returns: undefined };
     };
     Enums: {

@@ -7,7 +7,8 @@ import { Plant } from '../../components/Plant';
 import type { PlantKind } from '../../lib/botanicals';
 import styles from './HabitForm.module.css';
 import { weekdays } from './schedule';
-import { describeChangeError, plantKind, useSaveHabit, type Habit } from './useHabits';
+import { plantKind, useSaveHabit, type Habit } from './useHabits';
+import { describeChangeError } from './useChange';
 
 const plantChoices: { kind: PlantKind; label: string }[] = [
   { kind: 'olive', label: 'Olive' },
@@ -104,8 +105,17 @@ export function HabitForm({ habit }: { habit?: Habit }) {
       <fieldset className={styles.group}>
         <legend>When you finish</legend>
         <label className={styles.option}>
-          <input type="radio" name="verification" value="check" defaultChecked={habit?.verification !== 'reflection'} />
+          <input
+            type="radio"
+            name="verification"
+            value="check"
+            defaultChecked={(habit?.verification ?? 'check') === 'check'}
+          />
           <span>Mark it done</span>
+        </label>
+        <label className={styles.option}>
+          <input type="radio" name="verification" value="timer" defaultChecked={habit?.verification === 'timer'} />
+          <span>Run a focus timer for those minutes</span>
         </label>
         <label className={styles.option}>
           <input

@@ -1,38 +1,12 @@
-import { AxeBuilder } from '@axe-core/playwright';
-import { expect, test, type Page } from '@playwright/test';
-import { createAccount, password } from './localSupabase';
+import { expect, test } from '@playwright/test';
+import { addHabit, expectAccessible, signInToNewAccount } from './helpers';
 
 // These tests fake some replies. In WebKit a service worker would carry requests past the fakes.
 test.use({ storageState: { cookies: [], origins: [] }, serviceWorkers: 'block' });
 
-/** Each test gets its own empty account, so tests never see each other's habits. */
 test.beforeEach(async ({ page }, info) => {
-  const email = `habits-${info.project.name}-${info.line}@example.test`;
-  await createAccount(email);
-  await page.goto('./#/habits');
-  await page.getByLabel('Email').fill(email);
-  await page.getByLabel('Password').fill(password);
-  await page.getByRole('button', { name: 'Sign in' }).click();
-  await expect(page.getByRole('link', { name: 'Add a habit' })).toBeVisible();
+  await signInToNewAccount(page, info, 'habits');
 });
-
-async function addHabit(page: Page, name: string, options: { reflection?: boolean } = {}) {
-  await page.goto('./#/habits/new');
-  await page.getByLabel('Name').fill(name);
-  if (options.reflection) await page.getByLabel('Write a few words about it').check();
-  await page.getByRole('button', { name: 'Add habit' }).click();
-  await expect(page.getByRole('link', { name })).toBeVisible();
-}
-
-async function expectAccessible(page: Page) {
-  // Wait for the plant's color to settle, or its fading colors are measured halfway.
-  await page.evaluate(() => Promise.allSettled(document.getAnimations().map((animation) => animation.finished)));
-  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
-  const size = page.viewportSize();
-  await page.setViewportSize({ width: 320, height: 568 });
-  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
-  if (size) await page.setViewportSize(size);
-}
 
 test('a habit from planting to deleting', async ({ page }) => {
   await page.getByRole('link', { name: 'Add a habit' }).click();
@@ -104,7 +78,7 @@ test('a habit from planting to deleting', async ({ page }) => {
 });
 
 test('a reflection habit asks for a few words, and undoing keeps them', async ({ page }) => {
-  await addHabit(page, 'Devotional', { reflection: true });
+  await addHabit(page, 'Devotional', 'Write a few words about it');
   await page.goto('./#/today');
   await page.getByRole('button', { name: 'Write about it: Devotional' }).click();
   await expect(page.getByLabel('How did it go?')).toBeFocused();
@@ -166,7 +140,7 @@ test('adding again after a lost reply makes one habit, and a double tap deletes 
 test('midnight while writing: the words are kept, even if the habit is not planned for the new day', async ({
   page,
 }) => {
-  await addHabit(page, 'Devotional', { reflection: true });
+  await addHabit(page, 'Devotional', 'Write a few words about it');
   await page.goto('./#/today');
   await page.getByRole('button', { name: 'Write about it: Devotional' }).click();
   await page.getByLabel('How did it go?').fill('Unsaved thoughts');

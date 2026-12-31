@@ -4,7 +4,7 @@
 
 A mobile-first web app that puts intentional habits before social media. You choose your habits, finish them, earn minutes, and decide how to spend them.
 
-**Status:** Phase 3, habits. You can plan habits and finish them on Today. Focus timers arrive in Phase 4.
+**Status:** Phase 4, focus timers. You can plan habits and finish them on Today, with a timer if you like. The wallet arrives in Phase 5.
 
 **Live:** https://julymichy14.github.io/becoming-juli/
 

@@ -1,5 +1,6 @@
 import { Navigate, type RouteObject } from 'react-router';
 import { RequireAccount } from '../features/auth/RequireAccount';
+import { FocusPage } from '../features/focus/FocusPage';
 import { GatePage } from '../features/gate/GatePage';
 import { GrowthPage } from '../features/growth/GrowthPage';
 import { EditHabitPage } from '../features/habits/EditHabitPage';
@@ -27,6 +28,7 @@ export const routes: RouteObject[] = [
       { path: '/habits', element: <HabitsPage /> },
       { path: '/habits/new', element: <NewHabitPage /> },
       { path: '/habits/:id', element: <EditHabitPage /> },
+      { path: '/focus/:id/:day', element: <FocusPage /> },
       { path: '/wallet', element: <WalletPage /> },
       { path: '/growth', element: <GrowthPage /> },
       { path: '/journal', element: <JournalPage /> },

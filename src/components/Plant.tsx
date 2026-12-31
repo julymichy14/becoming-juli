@@ -5,17 +5,20 @@ type Props = {
   kind: PlantKind;
   /** Line drawing when false, colored in when true. */
   colored?: boolean;
+  /** Partly colored in, from 0 to 1. */
+  progress?: number;
   className?: string;
 };
 
 /** Decorative, so screen readers skip it. Say the status in text as well. */
-export function Plant({ kind, colored = false, className }: Props) {
+export function Plant({ kind, colored = false, progress, className }: Props) {
   const { stems, leaves, center } = plants[kind];
 
   return (
     <svg
       viewBox="0 -4 84 110"
       className={`${styles.plant} ${colored ? styles.colored : ''} ${className ?? ''}`}
+      style={progress === undefined ? undefined : { fillOpacity: progress }}
       stroke="currentColor"
       strokeWidth="0.9"
       strokeLinecap="round"

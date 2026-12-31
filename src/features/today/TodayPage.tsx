@@ -4,6 +4,7 @@ import { Page } from '../../components/Page';
 import { QueryNotice } from '../../components/QueryNotice';
 import { RowLink } from '../../components/RowLink';
 import { formatDay, fromDay } from '../../lib/dates';
+import { TimeLeft } from '../focus/TimeLeft';
 import { useTodaysHabits } from '../habits/useHabits';
 import { TodayHabit } from './TodayHabit';
 import styles from './TodayPage.module.css';
@@ -23,7 +24,7 @@ export function TodayPage() {
     );
   }
 
-  const { day, habits } = today.data;
+  const { day, habits, timer } = today.data;
   const done = habits.filter((habit) => habit.completed_at).length;
   const heading =
     habits.length === 0
@@ -50,6 +51,9 @@ export function TodayPage() {
           )}
         </div>
       ))}
+      {timer && timer.day !== day && (
+        <RowLink to={`/focus/${timer.habitId}/${timer.day}`} title={timer.name} detail={<TimeLeft timer={timer} />} />
+      )}
       {habits.length === 0 ? (
         <>
           <EmptyState plant="olive">
@@ -69,6 +73,7 @@ export function TodayPage() {
                 key={habit.habit_id}
                 habit={habit}
                 day={day}
+                timer={timer?.habitId === habit.habit_id && timer.day === day ? timer : null}
                 note={notes[habit.habit_id]}
                 onNote={(change) =>
                   setNotes((all) => ({

@@ -6,12 +6,20 @@ Help one person choose intentional growth before scrolling. The first version ha
 ## Habits
 - Create, edit, pause, archive and delete. None are required by the app or added for you.
 - Fields: name, plant, category, description, duration, weekdays, verification, required or optional, minute reward.
-- Verification: check it off, finish a focus timer (from Phase 4), or write a short reflection.
+- Verification: check it off, finish a focus timer, or write a short reflection.
 - A day runs from midnight to midnight in the timezone in Settings. Only today can be finished or undone.
 - Editing changes today, unless the habit is already done today. It never changes past days.
 - Days when the app was not opened are filled in on the next visit, using the plan as it was. Paused days are not recorded, so they never count as missed.
 - Written words are never deleted by undoing, pausing or a new day. Only deleting the habit removes them.
 - Archiving keeps history. Deleting removes it after confirmation.
+
+### Focus timers
+- One timer at a time, for a habit planned today. It can be paused, resumed and stopped from any device.
+- It keeps counting while the phone is locked or the app is closed. When the time is up, the habit is done, even if the app was not open.
+- A timer that runs past midnight counts for the day it was started.
+- Stopping early keeps nothing. Pausing, archiving or deleting the habit also ends its timer.
+- **No alarm.** Nothing rings or vibrates at the end; the page changes quietly.
+- With no connection, an open timer keeps counting and is saved on return. A closed app needs a connection to show it again.
 
 ## Social Media Wallet
 - Completed habits earn minutes. Starting a session spends them, up to the balance and the daily limit.

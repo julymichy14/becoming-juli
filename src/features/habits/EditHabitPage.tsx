@@ -6,14 +6,8 @@ import { QueryNotice } from '../../components/QueryNotice';
 import { RowLink } from '../../components/RowLink';
 import styles from './EditHabitPage.module.css';
 import { HabitForm } from './HabitForm';
-import {
-  describeChangeError,
-  useDeleteHabit,
-  useHabits,
-  useSetHabitStatus,
-  type Habit,
-  type HabitStatus,
-} from './useHabits';
+import { useDeleteHabit, useHabits, useSetHabitStatus, type Habit, type HabitStatus } from './useHabits';
+import { describeChangeError } from './useChange';
 
 export function EditHabitPage() {
   const { id } = useParams();

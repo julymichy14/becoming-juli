@@ -12,13 +12,18 @@ vi.hoisted(() => {
 // Never contact a server from these tests. This stand-in is an account with no habits.
 vi.mock('../lib/supabase', () => {
   const answer = (data: unknown) => Promise.resolve({ data, error: null });
-  const query = { eq: () => query, order: () => answer([]), single: () => answer({ timezone: 'UTC' }) };
+  const query = {
+    eq: () => query,
+    order: () => answer([]),
+    single: () => answer({ timezone: 'UTC' }),
+    maybeSingle: () => answer(null),
+  };
   return {
     sessionKey: 'becoming-juli-session',
     supabase: {
       auth: { onAuthStateChange: vi.fn() },
       from: () => ({ select: () => query }),
-      rpc: () => answer('2026-12-31'),
+      rpc: (name: string) => answer(name === 'ensure_today' ? '2026-12-31' : []),
     },
   };
 });
@@ -41,6 +46,7 @@ test.each([
   ['/habits', 'Habits that are entirely yours', 'Habits'],
   ['/habits/new', 'Plant a new habit', 'New habit'],
   ['/habits/gone', 'Edit habit', 'Edit habit'],
+  ['/focus/gone/2026-12-31', 'Focus', 'Focus'],
   ['/wallet', 'Minutes you earn, then choose to spend', 'Wallet'],
   ['/growth', 'Look back without keeping score', 'Growth'],
   ['/journal', 'A quiet place to write', 'Journal'],

@@ -44,7 +44,16 @@
 - [x] Code and security review: 13 findings, all fixed
 - [x] Owner approved updating the online database and the live site
 - [x] Migration applied online and matches the tested one; security advisor shows only the intended functions
-- [ ] Habits checked on iPhone and Mac
+- [x] Habits checked on iPhone and Mac
+
+## Phase 4
+- [x] `focus_timers` table, rules and access tests
+- [x] Timer screen: start, pause, resume, stop
+- [x] Correct after a reload, with the app closed, on a second device, past midnight, and offline while open
+- [x] Code and security review: 10 findings, all fixed
+- [x] Owner approved updating the online database and the live site
+- [x] Migration applied online and compared with the tested one
+- [ ] Timer checked on iPhone: locked, force-quit, and picked up on the Mac
 
 ## Needed from the owner
 - Before Phase 6: decide on "Open anyway for 5 minutes"

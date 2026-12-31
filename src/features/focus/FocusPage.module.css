@@ -1,0 +1,28 @@
+.focus {
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+  max-width: 24rem;
+  margin-top: 20px;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.plant {
+  height: min(30dvh, 280px);
+}
+
+.time {
+  color: var(--ink);
+  font-size: 3.5rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums; /* equal widths, so the numbers do not jiggle */
+}
+
+.choice {
+  display: flex;
+  gap: 28px;
+  justify-content: center;
+}

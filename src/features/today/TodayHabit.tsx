@@ -1,36 +1,47 @@
 import { useRef, useState, type FormEvent } from 'react';
+import { useNavigate } from 'react-router';
 import { Button } from '../../components/Button';
 import { TextArea } from '../../components/Field';
 import { Plant } from '../../components/Plant';
-import {
-  describeChangeError,
-  plantKind,
-  useCompleteHabit,
-  useUndoCompletion,
-  type HabitDay,
-} from '../habits/useHabits';
+import { TimeLeft } from '../focus/TimeLeft';
+import { useStartTimer, type FocusTimer } from '../focus/useFocusTimer';
+import { describeChangeError } from '../habits/useChange';
+import { plantKind, useCompleteHabit, useUndoCompletion, type HabitDay } from '../habits/useHabits';
 import type { RowNote } from './TodayPage';
 import styles from './TodayPage.module.css';
 
 type Props = {
   habit: HabitDay;
   day: string;
+  /** The timer, when it is this habit's. */
+  timer: FocusTimer | null;
   note?: RowNote;
   onNote: (change: Partial<RowNote>) => void;
 };
 
-export function TodayHabit({ habit, day, note, onNote }: Props) {
+export function TodayHabit({ habit, day, timer, note, onNote }: Props) {
   const complete = useCompleteHabit();
   const undo = useUndoCompletion();
+  const start = useStartTimer();
+  const navigate = useNavigate();
   const [writing, setWriting] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
 
   const id = habit.habit_id;
   const done = habit.completed_at !== null;
   const needsWords = habit.verification === 'reflection';
-  const saving = complete.isPending || undo.isPending;
+  const saving = complete.isPending || undo.isPending || start.isPending;
   const words = note?.draft ?? habit.reflection ?? '';
-  const action = done ? 'Undo' : needsWords ? 'Write about it' : 'Mark done';
+  const needsTimer = habit.verification === 'timer';
+  const action = done
+    ? 'Undo'
+    : timer
+      ? 'Open timer'
+      : needsTimer
+        ? 'Start timer'
+        : needsWords
+          ? 'Write about it'
+          : 'Mark done';
 
   /** Returns whether it was saved. */
   async function run(change: () => Promise<void>) {
@@ -45,10 +56,14 @@ export function TodayHabit({ habit, day, note, onNote }: Props) {
     }
   }
 
-  function press() {
-    if (done) void run(() => undo.mutateAsync({ id, day }));
-    else if (needsWords) setWriting(!writing);
-    else void run(() => complete.mutateAsync({ id, day }));
+  async function press() {
+    if (done) await run(() => undo.mutateAsync({ id, day }));
+    else if (timer || needsTimer) {
+      const started = timer || (await run(() => start.mutateAsync({ id, day })));
+      // On a slow connection you may have left this page already; then stay where you are.
+      if (started && button.current) await navigate(`/focus/${id}/${day}`);
+    } else if (needsWords) setWriting(!writing);
+    else await run(() => complete.mutateAsync({ id, day }));
   }
 
   async function saveReflection(event: FormEvent) {
@@ -65,7 +80,7 @@ export function TodayHabit({ habit, day, note, onNote }: Props) {
       <div className={styles.text}>
         <h2>{habit.name}</h2>
         <p>
-          {done ? 'Done' : `${habit.duration_minutes} min`}
+          {done ? 'Done' : timer ? <TimeLeft timer={timer} /> : `${habit.duration_minutes} min`}
           {!habit.required && ' · Optional'}
         </p>
         {done && habit.reflection && <p className={styles.reflection}>{habit.reflection}</p>}

@@ -24,3 +24,16 @@ export async function createAccount(email: string) {
   const { error } = await admin.auth.admin.createUser({ email, password, email_confirm: true });
   if (error) throw error;
 }
+
+/** Time passes: the running timer of this account now ends in a few seconds, or already has. */
+export async function endTimerIn(email: string, seconds: number) {
+  const { data } = await admin.auth.admin.listUsers({ perPage: 1000 });
+  const user = data.users.find((u) => u.email === email);
+  const { data: changed, error } = await admin
+    .from('focus_timers')
+    .update({ ends_at: new Date(Date.now() + seconds * 1000).toISOString() })
+    .eq('user_id', user?.id ?? '')
+    .select('habit_id');
+  if (error) throw error;
+  if (changed.length !== 1) throw new Error('There was no running timer to change');
+}

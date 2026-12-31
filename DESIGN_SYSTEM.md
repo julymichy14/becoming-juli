@@ -29,7 +29,7 @@ Defined once, in `src/styles/tokens.css`.
 | Component | Use |
 |---|---|
 | `Page` | Top bar, heading and browser tab title |
-| `Plant` | `olive`, `fern`, `cosmos`, `lavender`; `colored` when done |
+| `Plant` | `olive`, `fern`, `cosmos`, `lavender`; `colored` when done, `progress` while a timer runs |
 | `EmptyState` | Uncolored plant and what will appear there |
 | `RowLink` | Full-width link to another page |
 | `Button` | `main` for the one main action, `quiet` for the rest |
