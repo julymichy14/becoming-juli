@@ -9,6 +9,7 @@ import formStyles from '../habits/HabitForm.module.css';
 import { describeChangeError } from '../habits/useChange';
 import { useCompleteHabit, useTodaysHabits, type HabitDay } from '../habits/useHabits';
 import { Agenda } from './Agenda';
+import { TalkWithClaude } from './WithClaude';
 import styles from './Day.module.css';
 import { useMovePriorities, useNote, usePriorities, type Priority } from './useDay';
 
@@ -26,6 +27,7 @@ export function EveningPage() {
         <>
           <Agenda title="Your priorities" priorities={priorities.data} />
           <Words day={today.data.day} />
+          <TalkWithClaude day={today.data.day} priorities={priorities.data} />
           {review ? (
             <Review key={review.habit_id} habit={review} day={today.data.day} priorities={priorities.data} />
           ) : reviews.length > 0 ? (

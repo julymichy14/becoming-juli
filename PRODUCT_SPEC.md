@@ -169,3 +169,8 @@ Offline sync, other notifications such as habit reminders, "X times a week" sche
 - "Plan the day" is finished with at least one priority, and "Look back on the day" with a few words. What is still open can move to tomorrow, and today keeps its own list.
 - The pause page shows how many priorities are open and never their words, and only where you are signed in.
 - The shortcut's question `evening` also answers for habits that hold apps, at any time of day.
+
+## Briefs with Claude (Phase 14)
+- This app never talks to Claude and sends it nothing. It shows a message, copies it when you ask, and links to Claude.
+- The morning message has the priorities you already wrote. The evening message has what is done and open, and your notes only if you tick them. The journal, color notes and wallet are never in it.
+- A pasted answer becomes one priority for each line. You see the list and choose before anything is added. A day has room for 10.

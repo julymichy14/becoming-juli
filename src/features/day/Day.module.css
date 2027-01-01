@@ -101,3 +101,38 @@
   overflow-wrap: anywhere;
   white-space: pre-line;
 }
+
+/* Folded until you want it */
+.claude {
+  max-width: 36rem;
+  margin-top: 20px;
+}
+
+.claude summary {
+  min-height: var(--tap);
+  padding: 10px 0;
+  font: 1.25rem/1.25 var(--serif);
+  cursor: pointer;
+}
+
+/* What will be copied, word for word */
+.message {
+  margin: 4px 0 14px;
+  padding: 12px 14px;
+  border: 1.5px dashed var(--rule);
+  border-radius: var(--radius);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.open {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+}
+
+.paste {
+  display: grid;
+  gap: 16px;
+  margin-top: 16px;
+}

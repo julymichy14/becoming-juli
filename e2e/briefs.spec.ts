@@ -100,3 +100,46 @@ test('an evening debrief holds everything, and moves what is open to tomorrow', 
   await page.reload();
   await expect(page.getByLabel(/What you did/)).toHaveValue('Filmed two reels');
 });
+
+test('priorities come from Claude by paste, and notes only go along when you say so', async ({ page }, info) => {
+  // The test browsers differ in who may use the clipboard, so this one only remembers what was copied
+  await page.addInitScript(() => {
+    const copied = { writeText: (text: string) => Promise.resolve(void (document.title = text)) };
+    Object.defineProperty(navigator, 'clipboard', { value: copied });
+  });
+  const email = await signInToNewAccount(page, info, 'claude');
+  await makeIt(email, 'noon');
+  await page.goto('./#/day');
+  await page.getByText('Prepare it with Claude').click();
+  await page.getByRole('button', { name: 'Copy the message' }).click();
+  await expect(page.getByText('Copied. Paste it in Claude.')).toBeVisible();
+  expect(await page.title()).toContain('morning brief');
+  await expect(page.getByRole('link', { name: 'Open Claude' })).toHaveAttribute('href', 'https://claude.ai/new');
+
+  await page.getByLabel(/^Paste from Claude/).fill('1. **Study**\n2. Edit the reel\n3. Not today');
+  await page.getByRole('checkbox', { name: 'Not today' }).uncheck();
+  await expectAccessible(page);
+  await page.getByRole('button', { name: 'Add 2 to my day' }).click();
+  await expect(page.getByLabel(/^Paste from Claude/)).toHaveValue('');
+  await expect(page.getByRole('checkbox')).toHaveCount(2);
+  await page.getByRole('checkbox', { name: 'Study' }).check();
+  await expect(page.locator('s', { hasText: 'Study' })).toBeVisible();
+
+  await page.getByLabel(/^Paste from Claude/).fill('abcdefghi'.split('').join('\n'));
+  await page.getByRole('button', { name: 'Add 9 to my day' }).click();
+  await expect(page.getByRole('alert')).toHaveText('A day has room for 10 priorities. Choose 8 or fewer.');
+  await page.getByLabel(/^Paste from Claude/).fill('');
+
+  await page.getByLabel(/What you did/).fill('A private thought');
+  await page.getByRole('link', { name: /^Look back on today/ }).click();
+  await page.getByText('Talk it through with Claude').click();
+  const copy = page.getByRole('button', { name: 'Copy the message' });
+  await copy.click();
+  await expect.poll(() => page.title()).toContain('Done today: - Study');
+  expect(await page.title()).not.toContain('A private thought');
+  await page.getByLabel('Include my notes of the day').check();
+  await expect(page.getByText('Copied. Paste it in Claude.')).toHaveCount(0); // that was the message from before
+  await expectAccessible(page);
+  await copy.click();
+  await expect.poll(() => page.title()).toContain('A private thought');
+});

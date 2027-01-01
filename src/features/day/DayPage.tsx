@@ -8,6 +8,7 @@ import formStyles from '../habits/HabitForm.module.css';
 import { describeChangeError } from '../habits/useChange';
 import { useCompleteHabit, useTodaysHabits } from '../habits/useHabits';
 import { Agenda } from './Agenda';
+import { PrepareWithClaude } from './WithClaude';
 import styles from './Day.module.css';
 import { NoteSheet } from './NoteSheet';
 import { useAddPriority, useNote, usePriorities } from './useDay';
@@ -24,6 +25,7 @@ export function DayPage() {
         <>
           <Agenda title="Your priorities" priorities={priorities.data} canRemove />
           <AddPriority day={today.data.day} />
+          <PrepareWithClaude day={today.data.day} priorities={priorities.data} />
           {today.data.habits
             .filter((habit) => habit.verification === 'plan' && !habit.completed_at)
             .map((habit) => (

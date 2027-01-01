@@ -179,13 +179,16 @@ Decided with the owner:
 - [x] Owner approves updating the online database and the live site
 - [ ] Owner adds an automation at 21:30, a copy of the one at 21:01
 
-## Phase 14: Claude prepares the briefs (planned, waiting for approval)
+## Phase 14: Claude prepares the briefs (approved, being built)
 Mail and calendars are connected in Claude and never in this app. No paid API, no new tables.
-- [ ] My day: "Prepare it with Claude" copies a message and opens Claude
-- [ ] My day: "Paste from Claude" turns lines into priorities. You see and choose them before they are added
-- [ ] Look back: "Talk it through with Claude" shows what it will copy (priorities, and notes only if you tick them), then copies it
-- [ ] Never in the message: the journal, color notes or anything from the wallet
-- [ ] The briefs in Claude end with short lines that can be pasted
+- [x] My day: "Prepare it with Claude" copies a message and opens Claude
+- [x] My day: "Paste from Claude" turns lines into priorities. You see and choose them before they are added
+- [x] Look back: "Talk it through with Claude" shows what it will copy (priorities, and notes only if you tick them), then copies it
+- [x] Never in the message: the journal, color notes or anything from the wallet
+- [x] The briefs in Claude end with short lines that can be pasted
+- [x] The color of the day lives only in this app, and only the top three tasks are copied into it (owner's choices)
+- [ ] Owner tries it
+- [ ] Owner approves updating the live site
 - [ ] Owner schedules both briefs in Claude: ready at 7:00, and shortly before 21:30
 
 Why copy and paste: Claude documents links that fill in a message only for its Code tab on a phone. Text in a link would also stay in the browser history.
