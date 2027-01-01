@@ -176,7 +176,7 @@ Decided with the owner:
 - [x] Database rules with tests, also for a second user
 - [x] Habit form, My day, Look back, Today, Wallet and the pause page
 - [x] Owner tried it, and it works
-- [ ] Owner approves updating the online database and the live site
+- [x] Owner approves updating the online database and the live site
 - [ ] Owner adds an automation at 21:30, a copy of the one at 21:01
 
 ## Phase 14: Claude prepares the briefs (planned)
