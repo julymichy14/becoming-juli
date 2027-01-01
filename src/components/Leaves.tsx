@@ -13,48 +13,75 @@ export function Leaves({ children }: { children: ReactNode }) {
   const scroller = useRef<HTMLDivElement>(null); // a page is a little taller than the window, and scrolls in here
   const [{ page, count }, setPosition] = useState({ page: 0, count: 1 });
   const { pathname } = useLocation();
+  const target = useRef<number>(undefined); // the page we are turning to, while the turn is going on
 
-  const turn = useCallback((by: number) => {
-    const box = view.current;
-    if (!box) return;
-    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const next = Math.round(box.scrollLeft / box.clientWidth) + by;
-    box.scrollTo({ left: next * box.clientWidth, behavior: calm ? 'auto' : 'smooth' });
-    if (next >= 0 && next * box.clientWidth < box.scrollWidth - 1) scroller.current?.scrollTo({ top: 0 });
+  // When it is quiet, finish on a whole page. On a slow computer a turn can stop halfway, and the browser also
+  // scrolls here by itself, to a field that gets focus. Every new movement starts the wait again.
+  const timer = useRef(0);
+  const settleSoon = useCallback(() => {
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => {
+      const box = view.current;
+      if (!box) return;
+      const page = target.current ?? Math.round(box.scrollLeft / box.clientWidth);
+      target.current = undefined;
+      if (Math.abs(box.scrollLeft - page * box.clientWidth) > 1) box.scrollLeft = page * box.clientWidth;
+    }, quietTime);
   }, []);
+
+  const turn = useCallback(
+    (by: number) => {
+      const box = view.current;
+      if (!box) return;
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const last = Math.round(box.scrollWidth / box.clientWidth) - 1;
+      const now = target.current ?? Math.round(box.scrollLeft / box.clientWidth);
+      const next = Math.min(last, Math.max(0, now + by));
+      if (next === now) return;
+      target.current = next;
+      setPosition({ page: next, count: last + 1 });
+      box.scrollTo({ left: next * box.clientWidth, behavior: calm ? 'auto' : 'smooth' });
+      scroller.current?.scrollTo({ top: 0 });
+      settleSoon();
+    },
+    [settleSoon],
+  );
 
   // Count again whenever the book or its content changes
   useEffect(() => {
     const box = view.current;
     if (!box) return;
-    let timer = 0;
     const measure = () => {
       const width = box.clientWidth || 1;
       const count = Math.max(1, Math.round(box.scrollWidth / width));
-      const page = Math.min(count - 1, Math.round(box.scrollLeft / width));
+      const page = Math.min(count - 1, target.current ?? Math.round(box.scrollLeft / width));
       setPosition((old) => (old.page === page && old.count === count ? old : { page, count }));
-      // The browser also scrolls here by itself, to a field that gets focus. Then finish on a whole page.
-      window.clearTimeout(timer);
-      timer = window.setTimeout(() => {
-        if (Math.abs(box.scrollLeft - page * width) > 1) box.scrollLeft = page * width;
-      }, quietTime);
+      settleSoon();
+    };
+    // A field that gets focus decides the page, even in the middle of a turn
+    const onFocus = () => {
+      target.current = undefined;
+      measure();
     };
     const size = new ResizeObserver(measure);
     const content = new MutationObserver(measure);
     size.observe(box);
     content.observe(box, { subtree: true, childList: true, characterData: true, attributes: true });
     box.addEventListener('scroll', measure);
+    box.addEventListener('focusin', onFocus);
     void document.fonts.ready.then(measure);
     return () => {
-      window.clearTimeout(timer);
+      window.clearTimeout(timer.current);
       size.disconnect();
       content.disconnect();
       box.removeEventListener('scroll', measure);
+      box.removeEventListener('focusin', onFocus);
     };
-  }, []);
+  }, [settleSoon]);
 
   // Another address starts at its first page
   useEffect(() => {
+    target.current = undefined;
     if (view.current) view.current.scrollLeft = 0;
     if (scroller.current) scroller.current.scrollTop = 0;
   }, [pathname]);
