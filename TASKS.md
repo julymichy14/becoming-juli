@@ -164,5 +164,18 @@
 - [x] The pause and sign-in pages are painted from top to bottom (owner's wish)
 - [ ] Owner approves updating the live site
 
+## Phase 13: briefs and habits that hold (planned, waiting for the owner's approval)
+Decided with the owner:
+- Any habit can hold: from its own time of day, the apps chosen for it, and other chosen habits, wait until it is done. A habit that is never chosen never waits.
+- Each holding habit also says whether the minutes wait, and whether it holds on rest days and vacations.
+- Morning Brief: a few priorities for the day. Evening Debrief, from 21:30: what was done, and what moves to tomorrow. Saving the words finishes the habit.
+- The priorities appear in Today, before a session, above the day's notes and in the Evening Debrief.
+- The pause page shows only how many priorities are open, never their words, and links to the app to read and check them.
+- Day notes: one free sheet for each day.
+
+## Phase 14: Claude prepares the briefs (planned)
+- A button copies a ready message, with the day's notes in the evening, and opens Claude. Claude can also prepare the brief on a schedule.
+- Mail and calendars are connected in Claude and never in this app. No paid API.
+
 ## Next
 - Ideas to choose from: vision board, letters to my future self, seasonal themes, photo memories
