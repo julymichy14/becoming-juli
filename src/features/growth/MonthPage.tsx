@@ -91,14 +91,12 @@ function Month({ month }: { month: string }) {
         </section>
       )}
       {count > 0 && (
-        <div className={styles.taped}>
-          <figure className={styles.scrap}>
-            <Drawing drawing={drawing} />
-            <figcaption>
-              {title}, {inWords(count)}
-            </figcaption>
-          </figure>
-        </div>
+        <figure className={styles.scrap}>
+          <Drawing drawing={drawing} />
+          <figcaption>
+            {title}, {inWords(count)}
+          </figcaption>
+        </figure>
       )}
       <section className={styles.section}>
         <h2>The month in numbers</h2>

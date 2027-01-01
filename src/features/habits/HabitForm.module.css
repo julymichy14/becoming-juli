@@ -154,42 +154,14 @@
   color: var(--ink-soft);
 }
 
-/* In the open book: simple blocks, because those can be cut into pages cleanly */
+/* In the open book there is room for six flowers in a row */
 @media (min-width: 1000px) and (min-height: 600px) {
   .form {
-    display: block;
     margin-top: 20px;
-  }
-
-  .form > * + * {
-    margin-top: 24px;
-  }
-
-  .holds {
-    display: block;
-  }
-
-  .holds > * + * {
-    margin-top: 20px;
-  }
-
-  .preview,
-  .days,
-  .actions {
-    break-inside: avoid;
   }
 
   .plants {
-    display: block;
-    break-inside: avoid;
-    margin-right: -8px;
-  }
-
-  .plants .plant {
-    display: inline-block;
-    width: calc(100% / 6 - 8px);
-    margin: 0 8px 8px 0;
-    vertical-align: top;
+    grid-template-columns: repeat(6, 1fr);
   }
 
   .plants .plant svg {

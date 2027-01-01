@@ -175,7 +175,7 @@
   }
 }
 
-/* The book is exactly as tall as the window. The left page stays, the right one is cut into pages to turn.
+/* The book is exactly as tall as the window. The left page with its flower stays, and the right one scrolls.
    In a very low window there is no room for that, so there everything scrolls as on a phone. */
 @media (min-width: 1000px) and (min-height: 600px) {
   .spread {
@@ -209,63 +209,17 @@
     min-width: 0;
     min-height: 0;
     /* On a very wide screen the lines do not get longer, only the margins */
-    padding: 10px max(56px, calc((50vw - 700px) / 2)) 10px max(44px, calc((50vw - 700px) / 2));
+    padding: 10px max(56px, calc((50vw - 700px) / 2)) 0 max(44px, calc((50vw - 700px) / 2));
   }
 
-  /* A page may be a third taller than what you see, so there is always a little to scroll and never a lot. */
+  /* The padding leaves room for outlines and shadows */
   .scroller {
-    container-type: size;
     flex: 1;
     min-height: 0;
     margin: 0 -12px;
+    padding: 12px 12px 32px;
     overflow: hidden auto;
     overscroll-behavior: contain;
-  }
-
-  /* The padding leaves room for outlines and shadows. Gap and both paddings are equal, so a page is one width. */
-  .view {
-    max-height: 133cqh;
-    padding: 12px 12px 4px;
-    columns: 1;
-    column-gap: 24px;
-    column-fill: auto;
-    overflow: hidden;
-  }
-
-  /* What belongs together stays together: a day, a month, a section. Only what is taller than a page is cut. */
-  .view :is(section, details, li, p, figure, blockquote, tr, label, button, dl > div, a) {
-    break-inside: avoid;
-  }
-
-  .view :is(h2, h3, legend, summary, label) {
-    break-after: avoid;
-  }
-
-  .pager {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-top: 1.5px dashed var(--rule);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .pager button {
-    min-height: var(--tap);
-    padding: 0 4px;
-    border: 0;
-    background: none;
-    color: var(--ink);
-    font: 1.1875rem/1 var(--serif);
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 4px;
-    cursor: pointer;
-    user-select: none;
-    -webkit-user-select: none;
-  }
-
-  .pager button[aria-disabled='true'] {
-    visibility: hidden;
   }
 }
 

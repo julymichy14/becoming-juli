@@ -154,6 +154,7 @@
 - [x] The book fills the whole screen, with flowers behind it, and a group is never cut if it fits on a page (owner's wishes)
 - [x] Watercolor behind the tabs and on the pages, instead of dark green (owner's wish)
 - [x] Each page of the book scrolls a little, and the phone has watercolor too (owner's wishes)
+- [x] One continuous scroll on the right page instead of pages to turn: the owner tried both and chose this
 - [x] The year in color lies down on the wide left page
 - [x] Owner approved updating the live site
 
@@ -174,7 +175,7 @@ Decided with the owner:
 - Day notes: one free sheet for each day.
 - [x] Database rules with tests, also for a second user
 - [x] Habit form, My day, Look back, Today, Wallet and the pause page
-- [ ] Owner tries it
+- [x] Owner tried it, and it works
 - [ ] Owner approves updating the online database and the live site
 - [ ] Owner adds an automation at 21:30, a copy of the one at 21:01
 

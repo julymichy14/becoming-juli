@@ -208,7 +208,7 @@
     margin-top: 6px;
   }
 
-  /* In one row, so the whole form fits on one page */
+  /* In one row, so the whole form fits without scrolling */
   .moods {
     grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 6px;

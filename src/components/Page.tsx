@@ -1,10 +1,9 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode, type WheelEvent } from 'react';
 import { Link, useLocation } from 'react-router';
 import { pageAbove } from '../app/sections';
 import type { PlantKind } from '../lib/flora';
 import { Icon } from './Icon';
 import styles from './Page.module.css';
-import { Leaves } from './Leaves';
 import { Plant } from './Plant';
 import { SectionMenu } from './SectionMenu';
 
@@ -25,7 +24,37 @@ type Props = {
 };
 
 export function Page({ name, bar = name, heading, note, lead, flower, children }: Props) {
-  const above = pageAbove(useLocation().pathname);
+  const { pathname } = useLocation();
+  const above = pageAbove(pathname);
+  const scroller = useRef<HTMLDivElement>(null); // in the open book only the right page scrolls
+
+  // Another address starts at the top
+  useEffect(() => {
+    if (scroller.current) scroller.current.scrollTop = 0;
+  }, [pathname]);
+
+  // These keys scroll the right page without clicking on it first. Inside it, the browser does that by itself.
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      const box = scroller.current;
+      if (!box || box.scrollHeight <= box.clientHeight || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.target instanceof Element && event.target.closest('input, textarea, select, button, a, summary'))
+        return;
+      const by = { ArrowDown: 60, ArrowUp: -60, PageDown: box.clientHeight * 0.9, PageUp: box.clientHeight * -0.9 }[
+        event.key
+      ];
+      if (!by) return;
+      event.preventDefault();
+      box.scrollBy({ top: by });
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, []);
+
+  // So does the trackpad above the flower, unless the left page has something to scroll itself
+  const onWheel = ({ currentTarget: left, deltaY, ctrlKey }: WheelEvent) => {
+    if (!ctrlKey && left.scrollHeight <= left.clientHeight + 1) scroller.current?.scrollBy({ top: deltaY });
+  };
 
   useEffect(() => {
     document.title = `${name} · Becoming You`;
@@ -33,7 +62,7 @@ export function Page({ name, bar = name, heading, note, lead, flower, children }
 
   return (
     <div className={styles.spread}>
-      <div className={styles.sheet}>
+      <div className={styles.sheet} onWheel={onWheel}>
         <header className={styles.bar}>
           {above ? (
             <Link to={above.to} className={styles.back} aria-label={`Back: ${above.name}`}>
@@ -60,7 +89,11 @@ export function Page({ name, bar = name, heading, note, lead, flower, children }
           </div>
         )}
       </div>
-      <Leaves>{children}</Leaves>
+      <div className={styles.page}>
+        <div ref={scroller} className={styles.scroller}>
+          {children}
+        </div>
+      </div>
     </div>
   );
 }

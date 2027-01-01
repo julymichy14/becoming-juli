@@ -237,7 +237,7 @@
   }
 }
 
-/* The open book never grows past the window: Page cuts its content into pages */
+/* The open book never grows past the window: in Page only the right page scrolls */
 @media (min-width: 1000px) and (min-height: 600px) {
   .shell {
     height: 100dvh;

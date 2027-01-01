@@ -23,7 +23,7 @@ export function ColorPage() {
   const [editing, setEditing] = useState<string>();
   const form = useRef<HTMLDivElement>(null);
 
-  // The button for changing a day is further down, or on a later page of the book
+  // The button for changing a day is further down
   useEffect(() => {
     if (editing) form.current?.scrollIntoView();
   }, [editing]);

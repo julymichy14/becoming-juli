@@ -52,7 +52,7 @@ export function UsageChart() {
   const most = Math.max(1, ...bars.map(({ minutes }) => minutes ?? 0));
 
   return (
-    <section className={`${walletStyles.section} ${styles.whole}`}>
+    <section className={walletStyles.section}>
       <h2>Minutes you used</h2>
       <div className={`${walletStyles.chips} ${styles.choice}`} role="group" aria-label="Compare">
         <label className={walletStyles.chip}>

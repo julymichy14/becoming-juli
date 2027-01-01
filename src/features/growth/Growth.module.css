@@ -369,22 +369,6 @@
     min-height: 0;
   }
 
-  /* The tape sticks out above its card. This room keeps it on the same page. */
-  .taped,
-  .cards li {
-    padding-top: 12px;
-    break-inside: avoid;
-  }
-
-  .taped .scrap {
-    margin-top: 8px;
-  }
-
-  .cards {
-    row-gap: 14px;
-    margin-top: 6px;
-  }
-
   .facts {
     display: grid;
     grid-template-columns: 1fr 1fr;
