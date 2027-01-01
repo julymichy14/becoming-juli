@@ -39,7 +39,7 @@
 
 .leg,
 .otherLeg {
-  animation: walk 380ms ease-in-out infinite alternate;
+  animation: walk 460ms ease-in-out infinite alternate;
 }
 
 .otherLeg {
@@ -67,7 +67,7 @@
     animation-timing-function: cubic-bezier(0.2, 0.7, 0.5, 1);
   }
   58% {
-    transform: translateY(-17px) rotate(-5deg);
+    transform: translateY(-13px) rotate(-4deg);
     animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.4);
   }
 }
@@ -145,12 +145,12 @@
 }
 
 .wing {
-  animation: flap 210ms ease-in-out infinite alternate;
+  animation: flap 340ms ease-in-out infinite alternate;
 }
 
 @keyframes flap {
   to {
-    transform: scaleX(0.28);
+    transform: scaleX(0.4);
   }
 }
 

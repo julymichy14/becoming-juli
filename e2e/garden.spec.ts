@@ -26,7 +26,7 @@ test('the cursor makes a breeze, and Settings can stop the garden', async ({ pag
   const animals = page.locator('[data-garden] svg');
   await expect(animals).toBeVisible();
   expect(await wave(page)).toBeGreaterThan(1);
-  await expect.poll(() => bend(page)).toBe(0); // and they come to rest
+  await expect.poll(() => bend(page), { timeout: 15_000 }).toBe(0); // and they come to rest
 
   await page.goto('./#/settings');
   await page.getByRole('checkbox', { name: /Let the garden move/ }).uncheck();

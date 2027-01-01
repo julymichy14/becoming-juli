@@ -2,17 +2,22 @@ import { reach, swing } from './breeze';
 
 test('a stem bends with the wind, swings and comes to rest', () => {
   let stem = { bend: 0, speed: 0 };
-  for (let i = 0; i < 5; i++) stem = swing(stem, 1, 0.05, 16);
+  let fastest = 0;
+  for (let i = 0; i < 40; i++) {
+    stem = swing(stem, 0.05, 0.01, 16);
+    fastest = Math.max(fastest, Math.abs(stem.speed));
+  }
   expect(stem.bend).toBeGreaterThan(3);
-  for (let i = 0; i < 400; i++) stem = swing(stem, 0, 0.05, 16);
+  expect(fastest).toBeLessThan(0.5); // degrees in one picture: more looks rough
+  for (let i = 0; i < 400; i++) stem = swing(stem, 0, 0.01, 16);
   expect(Math.abs(stem.bend)).toBeLessThan(0.05);
 });
 
 test('it never bends too far, even in a storm or after a long pause', () => {
   let stem = { bend: 0, speed: 0 };
   for (let i = 0; i < 300; i++) {
-    stem = swing(stem, i % 2 ? 1.4 : -0.2, 0.045, 5000);
-    expect(Math.abs(stem.bend)).toBeLessThanOrEqual(14);
+    stem = swing(stem, i % 2 ? 1.4 : -0.2, 0.01, 5000);
+    expect(Math.abs(stem.bend)).toBeLessThanOrEqual(7);
   }
 });
 
