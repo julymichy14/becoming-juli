@@ -3,11 +3,12 @@ import { EmptyState } from '../../components/EmptyState';
 import { Page } from '../../components/Page';
 import { QueryNotice } from '../../components/QueryNotice';
 import { RowLink } from '../../components/RowLink';
-import { formatDay, fromDay } from '../../lib/dates';
+import { daysBetween, formatDay, formatWeek, fromDay } from '../../lib/dates';
 import { describeBreak, useBreaks } from '../breaks/useBreaks';
 import { TimeLeft } from '../focus/TimeLeft';
 import { useTodaysHabits } from '../habits/useHabits';
 import { useProfile } from '../settings/useProfile';
+import { useLetters } from '../growth/useLetters';
 import { Garden } from './Garden';
 import { greet, verseFor } from './greeting';
 import { TodayHabit } from './TodayHabit';
@@ -20,6 +21,7 @@ export function TodayPage() {
   const today = useTodaysHabits();
   const breaks = useBreaks();
   const profile = useProfile();
+  const letter = useLetters().data?.[0];
   const [notes, setNotes] = useState<Record<string, RowNote>>({});
 
   if (!today.data) {
@@ -75,6 +77,14 @@ export function TodayPage() {
           )}
         </div>
       ))}
+      {/* On Sunday evening, and the Monday after */}
+      {letter && daysBetween(letter.week, day) <= 7 && (
+        <RowLink
+          to={`/growth/${letter.week}`}
+          title="Your Sunday Letter"
+          detail={`Your bouquet of ${formatWeek(letter.week)} is ready.`}
+        />
+      )}
       {timer && timer.day !== day && (
         <RowLink to={`/focus/${timer.habitId}/${timer.day}`} title={timer.name} detail={<TimeLeft timer={timer} />} />
       )}

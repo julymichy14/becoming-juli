@@ -68,6 +68,10 @@ test('a page turns between sections, but not with reduced motion', async ({ page
   await go('Today');
   await expect(page.locator('[data-turn="back"]')).toBeVisible();
 
+  // Once it has turned, it is gone.
+  await page.addStyleTag({ content: '[data-turn] { animation-play-state: running !important }' });
+  await expect(page.locator('[data-turn]')).toHaveCount(0);
+
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await go('Growth');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Look back without keeping score');

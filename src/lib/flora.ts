@@ -613,6 +613,74 @@ export function growthStage(done: boolean, timerProgress?: number): Stage {
   return timerProgress < 0.5 ? 'sprout' : 'bud';
 }
 
+// These look best as tall sprays behind the others. The rest show their heads in front.
+const sprays: PlantKind[] = [
+  'lavender',
+  'olive',
+  'fern',
+  'eucalyptus',
+  'rosemary',
+  'babys_breath',
+  'wildflowers',
+  'cherry_blossom',
+  'orchid',
+  'tulip',
+  'jasmine',
+  'forget_me_not',
+  'violet',
+];
+const heads: Partial<Record<PlantKind, () => string>> = head;
+
+/** The space a bouquet needs, as an SVG viewBox. */
+export const bouquetBox = { x: -124, y: -196, width: 248, height: 264 };
+
+/**
+ * A bouquet with one stem for every bloom, such as [['lily', 7], ['lavender', 5]].
+ * The same blooms always give the same bouquet.
+ */
+export function drawBouquet(blooms: [kind: PlantKind, count: number][], ribbon = '#d8a5ad') {
+  const back: PlantKind[] = [];
+  const front: PlantKind[] = [];
+  // Deal one of each kind in turn, so the flowers are mixed through the bouquet.
+  for (let round = 0; blooms.some(([, count]) => count > round); round++) {
+    for (const [kind, count] of blooms) if (count > round) (sprays.includes(kind) ? back : front).push(kind);
+  }
+
+  // Sprays fan out from the ribbon. With many of them, they stand in rows of eleven.
+  const fan = back
+    .map((kind, i) => {
+      const row = Math.floor(i / 11);
+      const inRow = Math.min(11, back.length - row * 11);
+      const side = inRow < 2 ? 0 : (i % 11) / (inRow - 1) - 0.5; // from -0.5, left, to 0.5, right
+      return put(0, 0, side * (88 - row * 9), 1.28 - Math.abs(side) * 0.25 - row * 0.1, grow[kind](true));
+    })
+    .join('');
+  const leaves = [-58, -44, 44, 58]
+    .map((a, i) => bit('point', 84, 9, 0, -14, a, i % 2 ? 'leaf' : 'pale', true))
+    .join('');
+
+  // Heads fill a circle from the middle outwards, the way seeds sit in a sunflower.
+  // The more there are, the smaller each one is, so the bouquet keeps its size.
+  const size = Math.min(1, 3.5 / Math.sqrt(front.length + 1));
+  const spots = front
+    .map((kind, i) => {
+      const angle = i * 2.39996 + 0.6;
+      const far = Math.sqrt(i + 0.25) * 25 * size;
+      return { kind, i, far, x: Math.cos(angle) * far * 1.1, y: -98 + Math.sin(angle) * far * 0.84 };
+    })
+    .sort((a, b) => b.far - a.far); // the middle one is drawn last, on top
+  const stems = spots.map(({ x, y }) => stem(0, 0, x * 0.25, y * 0.5, x, y, 1.5).svg).join('');
+  const flowerHeads = spots
+    .map(({ kind, i, x, y }) => put(x, y, x * 0.45 + (i % 3) * 8, size * 0.98, heads[kind]?.() ?? ''))
+    .join('');
+
+  const ends = range(9)
+    .map((i) => stem(0, -4, (i - 4) * 1.5, 24, (i - 4) * 5.5, 52 + (i % 3) * 5, 1.7).svg)
+    .join('');
+  const bow = `<g fill="${ribbon}" stroke="#84404f" stroke-width=".8"><path d="M-3 2C-12 22 -22 34 -17 60L-11 54L-6 61C-10 40 0 22 3 4Z"/><path d="M3 2C10 20 24 30 21 54L15 50L10 57C12 38 4 20 -2 4Z"/><path d="M0 0C-14 -17 -37 -16 -34 -1C-32 11 -14 9 0 2Z"/><path d="M0 0C14 -17 37 -16 34 -1C32 11 14 9 0 2Z"/><rect x="-7" y="-6" width="14" height="13" rx="4"/></g>`;
+  return fan + leaves + stems + ends + flowerHeads + bow;
+}
+
 const drawings = new Map<string, string>();
 
 /** The drawing as SVG text. Kept after the first time, because lists ask for the same ones often. */

@@ -114,3 +114,13 @@ Limits, stated in the app too:
 
 ## Later
 Offline sync, other notifications such as habit reminders, "X times a week" schedules, photo verification, end-to-end encrypted journal, public sign-up, Mac redirection, native app.
+
+## Sunday Letter
+- Opens every Sunday at 18:00 in your timezone, and can change until midnight. Growth keeps the last twelve.
+- One stem for every time a habit was done. Days on a break and paused habits are not counted, unless you did the habit anyway.
+- Time comes only from focus timers, because nothing else is measured.
+- The letter is made from fixed sentences and your numbers. It never says how you felt.
+- The week before is mentioned only when both weeks have at least three days with habits.
+- A finished week is saved the next time the app opens, from Monday 12:00 UTC, and never changes again, even if you edit or delete a habit. It waits for a timer or session of that week that is not over.
+- A habit deleted during the week keeps its blooms in that week's bouquet.
+- The picture is made on your device. It has flowers, a number and dates, but no habit names.

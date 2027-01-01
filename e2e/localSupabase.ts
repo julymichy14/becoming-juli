@@ -63,3 +63,33 @@ export async function askGate(token: string, app: string) {
   });
   return (await reply.json()) as GateAnswer;
 }
+
+/** The Monday of some weeks ago, like "2026-12-28". */
+export function mondayAgo(weeks: number) {
+  const day = new Date();
+  day.setUTCDate(day.getUTCDate() - ((day.getUTCDay() + 6) % 7) - 7 * weeks);
+  return day.toISOString().slice(0, 10);
+}
+
+/** Time passed: this habit was planned on the first `planned` days of a past week, and done on the first `done`. */
+export async function addPastWeek(email: string, habitName: string, weeksAgo: number, planned: number, done: number) {
+  const { data } = await admin.auth.admin.listUsers({ perPage: 1000 });
+  const user = data.users.find((u) => u.email === email);
+  const { data: habit, error } = await admin
+    .from('habits')
+    .select('id, user_id, name, plant, duration_minutes, verification, required, reward_minutes')
+    .eq('user_id', user?.id ?? '')
+    .eq('name', habitName)
+    .single();
+  if (error) throw error;
+  const { id, ...copied } = habit;
+  const monday = Date.parse(mondayAgo(weeksAgo));
+  const days = Array.from({ length: planned }, (_, i) => ({
+    ...copied,
+    habit_id: id,
+    day: new Date(monday + i * 86_400_000).toISOString().slice(0, 10),
+    completed_at: i < done ? new Date().toISOString() : null,
+  }));
+  const { error: addError } = await admin.from('habit_days').insert(days);
+  if (addError) throw addError;
+}

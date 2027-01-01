@@ -53,6 +53,8 @@ test.each([
   ['/focus/gone/2026-12-31', 'Focus', 'Focus'],
   ['/wallet', 'Minutes you earn, then choose to spend', 'Wallet'],
   ['/growth', 'Look back without keeping score', 'Growth'],
+  ['/growth/2026-12-21', 'There is no letter for this week', 'Sunday Letter'],
+  ['/growth/nope', 'There is no letter for this week', 'Sunday Letter'],
   ['/journal', 'A quiet place to write', 'Journal'],
   ['/journal/new', 'What is on your mind?', 'New entry'],
   ['/breaks', 'Rest is part of it', 'Breaks'],

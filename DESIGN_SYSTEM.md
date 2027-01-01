@@ -37,6 +37,7 @@ Defined once, in `src/styles/tokens.css`. `tokens.test.ts` checks that every tex
 | `Page` | Both pages of the book: heading, handwritten `note`, `lead` or `flower` on the left, `children` on the right |
 | `Plant` | One of 21 flowers as `seed`, `sprout`, `bud` or `bloom`. Drawings are in `src/lib/flora.ts` |
 | `Garden` | All of today's habits as plants |
+| `Bouquet` | One stem for every bloom of a week, drawn by `drawBouquet` in `src/lib/flora.ts` |
 | `EmptyState` | A plant and what will appear there |
 | `RowLink` | Full-width link to another page |
 | `Button` | `main` for the one main action, `pill` in a list, `quiet` for the rest |

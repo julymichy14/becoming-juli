@@ -1,6 +1,6 @@
 # A Life in Bloom: redesign plan
 
-Previews: open `index.html` and `desktop.html` in this folder. The owner chose "My suggestion: 1 + 2" in `desktop.html`. Steps 8A and 8B are built; `DESIGN_SYSTEM.md` describes the result.
+Previews: open `index.html` and `desktop.html` in this folder. The owner chose "My suggestion: 1 + 2" in `desktop.html`. Steps 8A, 8B and 9 are built; `DESIGN_SYSTEM.md` describes the result.
 
 ## What stays exactly as it is
 Sign-in, habit rules, wallet accounting, sessions, the pause page and the iPhone shortcut. `gate_status` and its answers are not touched. Free hosting, no new paid service, still installable.
@@ -14,7 +14,7 @@ Sign-in, habit rules, wallet accounting, sessions, the pause page and the iPhone
 | Greeting with your name, verse on or off | Nothing | Yes: two settings on your profile |
 | Vouchers and history | Sessions and minutes | No |
 | Weekly bouquet and letter | Completions per day | Yes: a table for finished weeks |
-| Progress by category | Category on the habit, not on each day | Yes: copy it to each day too |
+| Progress by category | Category on the habit | Kept with each finished week |
 | Calendar and milestones | Completions per day | No |
 
 **Why finished weeks need their own table.** Today, deleting a habit also deletes its past days. A saved week keeps its own copy, so an old bouquet stays the same. It has one row per person per week, so duplicates are impossible.
@@ -49,7 +49,7 @@ Each step ends with all tests and your approval.
 |---|---|---|
 | **8A. New look + flowers** | New paper design on every page, all 21 flowers and the picker | Flower names, name and verse settings |
 | **8B. Garden + vouchers** | Living Today garden, blooming, voucher Wallet | None |
-| **9. Sunday Letter** | Bouquet, letter, save as picture | Finished weeks, category per day |
+| **9. Sunday Letter** | Bouquet, letter, save as picture | Finished weeks |
 | **10. Herbarium** | Bouquet collection, calendar, months, milestones, habit history | None expected |
 | **Later, optional** | Year in Bloom, letters to my future self, seasonal themes, photo memories, story pictures, vision board | Decided then |
 

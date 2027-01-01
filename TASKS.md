@@ -93,8 +93,8 @@
 - [x] Code and security review: 9 findings, all handled
 - [x] Owner approved updating the online database and the live site
 - [x] Migration applied online and compared with the tested one
-- [ ] Owner fully closes and reopens the installed app, because the old version cannot start a session any more
-- [ ] Owner checks it on iPhone
+- [x] Owner fully closes and reopens the installed app, because the old version cannot start a session any more
+- [x] Owner checks it on iPhone
 
 ## Phase 8
 - [x] Previews, and the owner's choice: an open journal with divider tabs
@@ -105,8 +105,16 @@
 - [x] Optional name and daily verse (King James Version), with access tests
 - [x] Owner approved updating the online database and the live site
 - [x] Migration applied online and compared with the tested one, before the site is updated
-- [ ] Owner checks it on iPhone and Mac
+- [x] Owner checked it on iPhone and Mac
+
+## Phase 9
+- [x] Finished weeks are kept in their own tables, with access tests
+- [x] Sunday Letter: bouquet, letter, habits, categories, minutes
+- [x] Save the bouquet as a picture, made on the device
+- [x] Link on Today from Sunday 18:00 through Monday
+- [x] Owner approved updating the online database and the live site
+- [x] Migration applied online and compared with the tested one
+- [ ] Owner reads the first real letter, and saves its picture on iPhone
 
 ## Next
-- Phase 9: Sunday Letter
 - Phase 10: Herbarium (Growth page)

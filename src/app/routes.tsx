@@ -6,6 +6,7 @@ import { BreaksPage } from '../features/breaks/BreaksPage';
 import { ConnectPage } from '../features/gate/ConnectPage';
 import { GatePage } from '../features/gate/GatePage';
 import { GrowthPage } from '../features/growth/GrowthPage';
+import { LetterPage } from '../features/growth/LetterPage';
 import { EditHabitPage } from '../features/habits/EditHabitPage';
 import { HabitsPage } from '../features/habits/HabitsPage';
 import { NewHabitPage } from '../features/habits/NewHabitPage';
@@ -35,6 +36,7 @@ export const routes: RouteObject[] = [
       { path: '/focus/:id/:day', element: <FocusPage /> },
       { path: '/wallet', element: <WalletPage /> },
       { path: '/growth', element: <GrowthPage /> },
+      { path: '/growth/:week', element: <LetterPage /> },
       { path: '/journal', element: <JournalPage /> },
       { path: '/journal/:id', element: <EntryPage /> },
       { path: '/breaks', element: <BreaksPage /> },

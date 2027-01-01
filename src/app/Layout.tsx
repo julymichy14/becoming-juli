@@ -80,7 +80,15 @@ export function Layout() {
         </main>
         <span className={styles.ribbon} aria-hidden="true" />
         {/* A blank leaf that turns over the page. The new key starts it again for each section. */}
-        {opened.turn && <span key={section} className={styles.leaf} data-turn={opened.turn} aria-hidden="true" />}
+        {opened.turn && (
+          <span
+            key={section}
+            className={styles.leaf}
+            data-turn={opened.turn}
+            aria-hidden="true"
+            onAnimationEnd={() => setOpened({ section, turn: '' })} // or it would turn again when the window changes size
+          />
+        )}
       </div>
       <ScrollRestoration />
     </div>

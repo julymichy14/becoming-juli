@@ -85,7 +85,14 @@ Strict mode: open app → redirected → finish habit → minutes appear → sta
 Automatic: `e2e/bloom.spec.ts` (name, verse, new flower, five screen sizes) and `src/styles/tokens.test.ts` (readable colors).
 
 On the real devices:
-- [ ] iPhone: the color at the top matches the page, and nothing hides under the clock or the home bar
-- [ ] iPhone: finishing a habit makes its flower bloom
-- [ ] Mac: the page turns between tabs, and not when reduced motion is on
-- [ ] An app opened from Shortcuts still shows the pause page
+- [x] iPhone: the color at the top matches the page, and nothing hides under the clock or the home bar
+- [x] iPhone: finishing a habit makes its flower bloom
+- [x] Mac: the page turns between tabs, and not when reduced motion is on
+- [x] An app opened from Shortcuts still shows the pause page
+
+## Sunday Letter checklist (Phase 9)
+Automatic: `supabase/tests/weeks.test.sql` (when it opens, what is counted, kept weeks never change, privacy), `src/features/growth/letter.test.ts` (the sentences) and `e2e/letter.spec.ts`.
+
+On the iPhone:
+- [ ] On Sunday after 18:00, Today shows "Your Sunday Letter"
+- [ ] "Save as a picture" opens the share sheet, and "Save Image" puts it in Photos

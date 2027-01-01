@@ -6,6 +6,22 @@ export function formatDay(date: Date) {
   return new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric' }).format(date);
 }
 
+/** Whole days from one date to another, both like "2026-12-31". */
+export const daysBetween = (from: string, to: string) => (Date.parse(to) - Date.parse(from)) / 86_400_000;
+
+/** The same kind of date, some days later. Use a negative number for earlier. */
+export const addDays = (day: string, days: number) =>
+  new Date(Date.parse(day) + days * 86_400_000).toISOString().slice(0, 10);
+
+/** "December 28 to January 3" or "January 4 to 10", for the week that begins on this Monday. */
+export function formatWeek(monday: string) {
+  const format = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric' });
+  const first = fromDay(monday);
+  const last = fromDay(addDays(monday, 6));
+  const sameMonth = first.getMonth() === last.getMonth();
+  return `${format.format(first)} to ${sameMonth ? last.getDate() : format.format(last)}`;
+}
+
 const minute = 60_000;
 
 /**

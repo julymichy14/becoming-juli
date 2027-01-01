@@ -1,0 +1,189 @@
+.hand {
+  color: var(--plum);
+  font: 1.75rem/1.2 var(--hand);
+}
+
+.small {
+  margin-top: 10px;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+/* The letter */
+.frame {
+  margin: 18px 3px 14px;
+  padding: 14px 8px 12px;
+  border: 1px solid #a58e5b;
+  outline: 1px solid #a58e5b;
+  outline-offset: 3px;
+  background: var(--page);
+  text-align: center;
+}
+
+.frame svg {
+  display: block;
+  width: 100%;
+  max-height: 400px;
+}
+
+.frame figcaption {
+  margin-top: 6px;
+  color: var(--plum);
+  font: 1.5625rem/1.2 var(--hand);
+}
+
+.letter {
+  max-width: 34rem;
+  margin-top: 18px;
+  font: 1.25rem/1.5 var(--serif);
+  overflow-wrap: anywhere;
+}
+
+.letter p + p {
+  margin-top: 14px;
+}
+
+.section {
+  margin-top: 30px;
+}
+
+.counts {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.counts li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1.5px dashed var(--rule);
+  font-variant-numeric: tabular-nums;
+}
+
+.counts li > span:first-child {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.counts small {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+/* Says the same as the numbers beside it */
+.bar {
+  flex: 0 0 100%;
+  height: 8px;
+  margin-top: 4px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--cream-deep);
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--olive);
+}
+
+.save {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  max-width: 24rem;
+  margin-top: 30px;
+}
+
+.save > a:last-child {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+}
+
+/* All letters, as cards taped into the journal */
+.title {
+  margin-top: 18px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 30px 18px;
+  margin: 26px 0 18px;
+  padding: 0;
+  list-style: none;
+}
+
+.cards a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 16px 8px 12px;
+  background: var(--page);
+  box-shadow: 0 5px 12px -5px rgb(95 75 42 / 0.4);
+  color: var(--ink-soft);
+  text-align: center;
+  text-decoration: none;
+}
+
+.cards li:nth-child(odd) a {
+  transform: rotate(-1.4deg);
+}
+
+.cards li:nth-child(even) a {
+  transform: rotate(1.2deg);
+}
+
+.cards a::before {
+  content: '';
+  position: absolute;
+  top: -9px;
+  left: calc(50% - 30px);
+  width: 60px;
+  height: 18px;
+  background: rgb(216 165 173 / 0.72);
+}
+
+.cards a:active {
+  background: var(--cream-deep);
+}
+
+.cards svg,
+.quiet {
+  width: 100%;
+  height: 170px;
+}
+
+.quiet {
+  display: grid;
+  place-items: center;
+}
+
+.cards .hand {
+  margin-top: auto;
+  font-size: 1.375rem;
+  text-wrap: balance;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cards a:hover .hand {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+}
+
+/* In the open book, the bouquet stays in view beside a long letter. */
+@media (min-width: 1000px) {
+  .frame {
+    position: sticky;
+    top: 24px;
+  }
+}
