@@ -42,8 +42,8 @@ Help one person choose intentional growth before scrolling. The first version ha
 - **Reminders workaround (owner's choice, proven on the owner's iPhone; Phase 6, with the gate shortcut):** when an app is allowed to open during a session, the shortcut adds a reminder for the session's end. An automation reacts to that Reminders notification and opens the pause page. Uses official actions only.
   - It works together with the per-app automations: the reminder opens the pause page once, and the app's own automation redirects any later open, because the session is over.
   - Only one reminder per session, even if apps are opened several times.
-  - Ending a session early can leave its reminder behind; the pause page must handle that calmly.
-  - When this is on, Becoming Juli's own notification is off, so there are never two.
+  - The automation asks the gate first. A reminder left over from a session you ended early, or one that goes off during the next session, does nothing.
+  - Never two messages: a session that got a reminder sends no notification. The shortcut confirms each reminder it adds. Without that confirmation, the notification comes instead.
 - Either way it is voluntary: nothing closes the other app.
 
 ## Gate modes
@@ -51,7 +51,7 @@ A default mode applies to every app, and each app can override it.
 
 | Mode | The app opens when |
 |---|---|
-| Strict | Required habits are done and a wallet session is active |
+| Strict | Required habits are done and a wallet session is active. A running session stays enough past midnight |
 | Habit First | Required habits are done |
 | Earn Your Time | A wallet session is active |
 | Specific Habits | The habits you picked for that app are done |
@@ -63,7 +63,7 @@ A default mode applies to every app, and each app can override it.
 - If none of the picked habits is scheduled today, the app opens.
 - If a picked habit is paused, archived or deleted, it no longer counts. If none are left, the app opens.
 
-**To confirm before Phase 6:** an "Open anyway for 5 minutes" choice on the gate page. Testing showed that every new open redirects again, so without it the only ways in are meeting the rule or turning the automation off. Proposed: on for messaging apps, so messages stay reachable, and off by default for other apps.
+**Open anyway for 5 minutes (owner's choice):** the pause page offers it for WhatsApp only, so messages stay reachable. Each page can be used once, within ten minutes. The other apps stay firm.
 
 ## Creator Mode
 Start a session with a purpose, a duration and the apps you need. From Phase 6, those apps open until it ends. Sessions also have their own list on the wallet page.
@@ -79,7 +79,9 @@ It records an intention. The app says plainly that it cannot tell creating from 
 ## How redirection works on iPhone
 1. You add one Shortcuts automation per app, each passing that app's name to one shared shortcut.
 2. When the app opens, the shortcut asks Becoming Juli: allow or redirect.
-3. Allow does nothing. Redirect opens the gate page.
+3. Allow does nothing. Redirect opens the gate page, which says what is still missing.
+
+The shortcut carries a token that can only ask this question. It is shown once, only its fingerprint is stored, and it can be removed in the app. An unknown token, an unknown app or any error leaves the app open, so a fault never locks you out.
 
 Limits, stated in the app too:
 - It is voluntary and easy to turn off.

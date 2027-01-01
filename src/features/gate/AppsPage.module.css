@@ -1,0 +1,37 @@
+.app {
+  display: grid;
+  gap: 12px;
+  max-width: 30rem;
+  margin-top: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.app p {
+  color: var(--ink-soft);
+}
+
+.rule {
+  display: grid;
+  gap: 6px;
+}
+
+.rule select {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 40px 10px 12px;
+  border: 1px solid #857d68;
+  border-radius: var(--radius);
+  /* Safari ignores the height of its own menu style, so draw the box and arrow here. */
+  appearance: none;
+  background: #fffdf7
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%234a6044' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E")
+    no-repeat right 14px center;
+  color: var(--ink);
+  font: inherit;
+}
+
+.actions {
+  display: grid;
+  gap: 6px;
+}

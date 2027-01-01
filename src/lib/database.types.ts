@@ -39,6 +39,112 @@ export type Database = {
           },
         ];
       };
+      gate_app_habits: {
+        Row: {
+          app: string;
+          habit_id: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          app: string;
+          habit_id: string;
+          user_id: string;
+        };
+        Update: {
+          app?: string;
+          habit_id?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'gate_app_habits_habit_id_fkey';
+            columns: ['habit_id'];
+            isOneToOne: false;
+            referencedRelation: 'habits';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'gate_app_habits_user_id_app_fkey';
+            columns: ['user_id', 'app'];
+            isOneToOne: false;
+            referencedRelation: 'gate_apps';
+            referencedColumns: ['user_id', 'app'];
+          },
+        ];
+      };
+      gate_apps: {
+        Row: {
+          app: string;
+          mode: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          app: string;
+          mode: string;
+          user_id: string;
+        };
+        Update: {
+          app?: string;
+          mode?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+      gate_devices: {
+        Row: {
+          created_at: string;
+          id: string;
+          last_used_at: string | null;
+          name: string;
+          token_hash: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          last_used_at?: string | null;
+          name: string;
+          token_hash: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          last_used_at?: string | null;
+          name?: string;
+          token_hash?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+      gate_passes: {
+        Row: {
+          app: string;
+          code_hash: string;
+          created_at: string;
+          open_until: string | null;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          app: string;
+          code_hash: string;
+          created_at?: string;
+          open_until?: string | null;
+          user_id: string;
+        };
+        Update: {
+          app?: string;
+          code_hash?: string;
+          created_at?: string;
+          open_until?: string | null;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
       habit_days: {
         Row: {
           completed_at: string | null;
@@ -245,8 +351,10 @@ export type Database = {
           id: string;
           kind: string;
           notified_at: string | null;
+          pause_opened_at: string | null;
           planned_minutes: number;
           purpose: string;
+          reminded_at: string | null;
           started_at: string;
           used_minutes: number;
           user_id: string;
@@ -259,8 +367,10 @@ export type Database = {
           id: string;
           kind: string;
           notified_at?: string | null;
+          pause_opened_at?: string | null;
           planned_minutes: number;
           purpose?: string;
+          reminded_at?: string | null;
           started_at?: string;
           used_minutes: number;
           user_id: string;
@@ -272,8 +382,10 @@ export type Database = {
           id?: string;
           kind?: string;
           notified_at?: string | null;
+          pause_opened_at?: string | null;
           planned_minutes?: number;
           purpose?: string;
+          reminded_at?: string | null;
           started_at?: string;
           used_minutes?: number;
           user_id?: string;
@@ -292,6 +404,13 @@ export type Database = {
         }[];
       };
       complete_habit: { Args: { p_day: string; p_id: string; p_reflection?: string }; Returns: undefined };
+      connect_device: {
+        Args: { p_name: string };
+        Returns: {
+          device_id: string;
+          token: string;
+        }[];
+      };
       current_session: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -315,11 +434,15 @@ export type Database = {
         }[];
       };
       delete_habit: { Args: { p_id: string }; Returns: undefined };
+      disconnect_device: { Args: { p_id: string }; Returns: undefined };
       end_session: { Args: { p_id: string }; Returns: undefined };
       ensure_today: { Args: Record<PropertyKey, never>; Returns: string };
+      gate_status: { Args: { p_app: string; p_token: string }; Returns: Json };
+      open_anyway: { Args: { p_code: string }; Returns: boolean };
       pause_timer: { Args: { p_day: string; p_id: string }; Returns: undefined };
       remove_push_device: { Args: { p_endpoint: string }; Returns: undefined };
       resume_timer: { Args: { p_day: string; p_id: string }; Returns: undefined };
+      save_gate_app: { Args: { p_app: string; p_habit_ids?: string[]; p_mode: string }; Returns: undefined };
       save_habit: {
         Args: {
           p_category?: string;

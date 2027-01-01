@@ -54,6 +54,8 @@ test.each([
   ['/growth', 'Look back without keeping score', 'Growth'],
   ['/journal', 'A quiet place to write', 'Journal'],
   ['/settings', 'Settings', 'Settings'],
+  ['/apps', 'What comes before each app', 'Your apps'],
+  ['/connect', 'Connect your iPhone', 'Connect your iPhone'],
   ['/nope', 'Nothing grows on this page', 'Not found'],
 ])('%s shows its page and title', async (path, heading, title) => {
   open(path);
@@ -81,6 +83,17 @@ describe('gate', () => {
   test('says that a session is over', () => {
     open('/gate?session=over');
     expect(screen.getByRole('heading', { name: 'Your minutes are up' })).toBeInTheDocument();
+  });
+
+  test('offers "anyway" only with a real code', () => {
+    open(`/gate?app=whatsapp&needs=habit&pass=${'a'.repeat(64)}`);
+    expect(screen.getByText('The habit you chose for WhatsApp comes first.')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Open WhatsApp for 5 minutes anyway' })).toBeInTheDocument();
+  });
+
+  test('has no "anyway" without one', () => {
+    open('/gate?app=whatsapp&needs=habit&pass=please');
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
   });
 
   test.each(['/gate', '/gate?app=Send+money+to+me', '/gate?app=constructor'])(

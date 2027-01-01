@@ -66,13 +66,21 @@
 - [x] Code and security review of the notification: 9 findings, all fixed
 - [x] Owner approved putting the notification online
 - [x] Function, database changes and address set online and compared
-- [ ] Owner adds the private key in Supabase
-- [ ] Notification arrives on the owner's iPhone
+- [x] Owner added the private key in Supabase; the function accepts it
+- [x] Notification arrives on the owner's iPhone, opens the pause page, and stays away after ending early
 - [x] Owner approved updating the online database and the live site with the wallet
 - [x] Migration applied online and compared with the tested one
 - [x] Wallet checked by the owner: everything asked for worked
 - [x] Social media sessions also wait for required habits (owner's choice)
 - [x] Owner approved publishing that change; applied online and compared
 
-## Needed from the owner
-- Before Phase 6: decide on "Open anyway for 5 minutes"
+## Phase 6
+- [x] App rules, devices, passes and `gate_status`, with access tests
+- [x] Your apps: what comes before each app
+- [x] Connect your iPhone: token and step-by-step setup
+- [x] Pause page says what is missing; "Open anyway" for WhatsApp only (owner's choice)
+- [x] The reminder replaces the notification for a session, never both
+- [x] Code and security review: 5 findings, all fixed
+- [x] Owner approved updating the online database and the live site
+- [x] Migration applied online and compared with the tested one
+- [ ] Shortcut and automations set up on the owner's iPhone, and the full check passes

@@ -43,6 +43,10 @@ export function describeChangeError(error: unknown) {
       return 'Your wallet has fewer minutes than that now.';
     case 'over_limit':
       return 'That is more than your daily limit allows.';
+    case 'habit_needed':
+      return 'Choose at least one habit.';
+    case 'too_many_devices':
+      return 'You have ten connections. Remove one first.';
     case 'not_found':
       return 'That habit has changed or is gone, so nothing was saved.';
     default:

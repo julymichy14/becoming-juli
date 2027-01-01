@@ -51,3 +51,15 @@ export async function endSessionIn(email: string, seconds: number) {
   if (error) throw error;
   if (changed.length !== 1) throw new Error('There was no session to change');
 }
+
+type GateAnswer = { answer: string; page?: string; remind_at?: string; problem?: string };
+
+/** Asks exactly the way the iPhone shortcut does: no account, only the token. */
+export async function askGate(token: string, app: string) {
+  const reply = await fetch(`${status.API_URL}/rest/v1/rpc/gate_status`, {
+    method: 'POST',
+    headers: { apikey: status.PUBLISHABLE_KEY, 'content-type': 'application/json' },
+    body: JSON.stringify({ p_token: token, p_app: app }),
+  });
+  return (await reply.json()) as GateAnswer;
+}

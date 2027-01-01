@@ -54,11 +54,20 @@ Part B, using a temporary page, since removed:
 - [ ] The next morning: the balance is at most the carry-over cap, and the daily limit starts over
 
 ## Notification checklist (Phase 5)
-- [ ] Settings in the installed iPhone app: "Tell me when it ends" asks for permission
-- [ ] Start a 1-minute session, lock the phone: one silent message, within about a minute of the end
-- [ ] Tapping it opens the pause page
-- [ ] End a session early: no message
+- [x] Settings in the installed iPhone app: "Tell me when it ends" asks for permission
+- [x] Start a 1-minute session, lock the phone: one silent message, within about a minute of the end
+- [x] Tapping it opens the pause page
+- [x] End a session early: no message
 - [ ] Turn it off: no message
+
+## Gate checklist (Phase 6)
+- [ ] The guide's action names match the iPhone
+- [ ] Instagram with habits open: redirected, and the page says habits come first
+- [ ] Habits done, no session: redirected, and the page offers the wallet
+- [ ] Session running: Instagram stays open, and one reminder with the right time is added
+- [ ] The reminder opens the pause page, and no silent message comes as well
+- [ ] WhatsApp: waits for its habit, "Open anyway" works for 5 minutes, then it waits again
+- [ ] No connection: the app stays open
 
 ## Full check (Phase 6)
 Session end: with both automations on, stay in Instagram until the session ends → pause page opens → return to Instagram by its icon, the app switcher and the back link → each one redirects.

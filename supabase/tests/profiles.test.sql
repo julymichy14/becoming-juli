@@ -53,7 +53,7 @@ select throws_ok('delete from public.profiles', '42501', null, 'A cannot delete 
 select throws_ok('select private.create_profile()', '42501', null, 'A cannot call private functions');
 
 select throws_ok('update public.profiles set daily_limit_minutes = 5', '42501', null, 'A cannot change the limit yet');
-select throws_ok('select default_gate_mode from public.profiles', '42501', null, 'A cannot read unused settings yet');
+select throws_ok('update public.profiles set default_gate_mode = ''free''', '42501', null, 'A cannot change the default rule from the browser');
 
 -- Back to administrator
 reset role;

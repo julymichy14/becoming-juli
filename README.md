@@ -4,7 +4,7 @@
 
 A mobile-first web app that puts intentional habits before social media. You choose your habits, finish them, earn minutes, and decide how to spend them.
 
-**Status:** Phase 5, the wallet. Finished habits earn minutes, and you choose when to spend them. Redirection arrives in Phase 6.
+**Status:** Phase 6, the gate. An iPhone shortcut asks Becoming Juli before an app opens, and follows your habits and wallet.
 
 **Live:** https://julymichy14.github.io/becoming-juli/
 

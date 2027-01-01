@@ -4,6 +4,7 @@ import buttonStyles from '../../components/Button.module.css';
 import { Plant } from '../../components/Plant';
 import { appNames } from '../../lib/apps';
 import styles from './GatePage.module.css';
+import { OpenAnyway } from './OpenAnyway';
 
 /**
  * Where the iPhone shortcut sends you. It may open in Safari, where you are not
@@ -11,9 +12,11 @@ import styles from './GatePage.module.css';
  */
 export function GatePage() {
   const [params] = useSearchParams();
-  // Only names on this list are shown, so a crafted link cannot put its own words on the page.
-  const app = appNames.get(params.get('app') ?? '') ?? 'That app';
-  const isOver = params.get('session') === 'over'; // from the notification
+  // The link only chooses between texts written here, so a crafted link cannot put its own words on the page.
+  const app = appNames.get(params.get('app') ?? '');
+  const name = app ?? 'That app';
+  const pass = params.get('pass') ?? '';
+  const { heading, text, to, action } = describe(name, params);
 
   useEffect(() => {
     document.title = 'A pause · Becoming Juli';
@@ -23,19 +26,43 @@ export function GatePage() {
     <main className={styles.gate}>
       <Plant kind="fern" className={styles.plant} />
       <div>
-        <h1>{isOver ? 'Your minutes are up' : `${app} can wait a moment`}</h1>
-        <p className={styles.text}>
-          {isOver
-            ? 'The time you set aside has ended. What would you like next?'
-            : 'You asked for a pause here, so you could choose what comes next.'}
-        </p>
+        <h1>{heading}</h1>
+        <p className={styles.text}>{text}</p>
       </div>
       <div className={styles.actions}>
-        <Link to="/today" className={buttonStyles.main}>
-          See today
+        <Link to={to} className={buttonStyles.main}>
+          {action}
         </Link>
+        {app && /^[0-9a-f]{64}$/.test(pass) && <OpenAnyway key={pass} name={app} code={pass} />}
         <p className={styles.note}>This is a pause you chose, not a lock. You can turn it off in Shortcuts.</p>
       </div>
     </main>
   );
+}
+
+function describe(name: string, params: URLSearchParams) {
+  const today = { to: '/today', action: 'See today' };
+  if (params.get('session') === 'over') {
+    return {
+      heading: 'Your minutes are up',
+      text: 'The time you set aside has ended. What would you like next?',
+      ...today,
+    };
+  }
+  const heading = `${name} can wait a moment`;
+  switch (params.get('needs')) {
+    case 'habits':
+      return { heading, text: 'Today’s required habits come first.', ...today };
+    case 'habit':
+      return { heading, text: `The habit you chose for ${name} comes first.`, ...today };
+    case 'session':
+      return {
+        heading,
+        text: 'Set some minutes aside first, then open it again.',
+        to: '/wallet',
+        action: 'Open the wallet',
+      };
+    default:
+      return { heading, text: 'You asked for a pause here, so you could choose what comes next.', ...today };
+  }
 }

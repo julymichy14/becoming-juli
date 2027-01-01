@@ -1,0 +1,92 @@
+.intro,
+.start,
+.section {
+  display: grid;
+  gap: 12px;
+  max-width: 34rem;
+  margin-top: 20px;
+  color: var(--ink-soft);
+}
+
+.section {
+  margin-top: 36px;
+}
+
+.section h2,
+.steps strong {
+  color: var(--ink);
+}
+
+.intro a {
+  color: var(--sage-deep);
+}
+
+.steps {
+  display: grid;
+  gap: 24px;
+  margin: 0;
+  padding-left: 1.4em;
+}
+
+.steps ul {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding-left: 1.2em;
+}
+
+.steps strong {
+  display: block;
+  font-weight: 600;
+}
+
+.section code {
+  color: var(--ink);
+  font-size: 0.9375em;
+  overflow-wrap: anywhere;
+}
+
+.copy {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 16px;
+  align-items: center;
+  margin: 8px 0;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  background: var(--cream-deep);
+}
+
+.copy code {
+  display: block;
+}
+
+.copy small {
+  grid-column: 1 / -1;
+}
+
+.warning {
+  padding: 12px 14px;
+  border: 1px solid #857d68;
+  border-radius: var(--radius);
+  color: var(--ink);
+}
+
+.devices {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.devices li {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.devices small {
+  display: block;
+}

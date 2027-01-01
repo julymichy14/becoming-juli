@@ -1,4 +1,5 @@
 import { Page } from '../../components/Page';
+import { RowLink } from '../../components/RowLink';
 import { NotificationSection } from '../notifications/NotificationSection';
 import { AccountSection } from './AccountSection';
 import styles from './SettingsPage.module.css';
@@ -8,6 +9,8 @@ import { WalletSection } from './WalletSection';
 export function SettingsPage() {
   return (
     <Page name="Settings" heading="Settings">
+      <RowLink to="/apps" title="Your apps" detail="What comes before Instagram and the others." />
+      <RowLink to="/connect" title="Connect your iPhone" detail="Let a shortcut ask before an app opens." />
       <AccountSection />
       <TimezoneSection />
       <WalletSection />
