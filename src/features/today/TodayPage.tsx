@@ -7,6 +7,9 @@ import { daysBetween, formatDay, formatWeek, fromDay } from '../../lib/dates';
 import { describeBreak, useBreaks } from '../breaks/useBreaks';
 import { ColorTask } from '../color/ColorTask';
 import { useColorToday } from '../color/useColor';
+import { Agenda } from '../day/Agenda';
+import { useHolds, usePriorities, type Hold } from '../day/useDay';
+import { appNames } from '../../lib/apps';
 import { TimeLeft } from '../focus/TimeLeft';
 import { useTodaysHabits } from '../habits/useHabits';
 import { useProfile } from '../settings/useProfile';
@@ -25,6 +28,8 @@ export function TodayPage() {
   const profile = useProfile();
   const color = useColorToday().data;
   const letter = useLetters().data?.[0];
+  const holds = useHolds().data ?? [];
+  const priorities = usePriorities(today.data?.day).data ?? [];
   const [notes, setNotes] = useState<Record<string, RowNote>>({});
 
   if (!today.data) {
@@ -92,6 +97,7 @@ export function TodayPage() {
         <RowLink to={`/focus/${timer.habitId}/${timer.day}`} title={timer.name} detail={<TimeLeft timer={timer} />} />
       )}
       <ColorTask day={day} />
+      <Agenda title="What matters today" priorities={priorities} />
       {habits.length === 0 ? (
         <>
           <EmptyState plant="olive">
@@ -108,6 +114,8 @@ export function TodayPage() {
               habit={habit}
               day={day}
               timer={timer?.habitId === habit.habit_id && timer.day === day ? timer : null}
+              waitsFor={holds.find((hold) => hold.habits.includes(habit.habit_id))?.name}
+              holding={describeHold(holds.find((hold) => hold.habit_id === habit.habit_id))}
               note={notes[habit.habit_id]}
               onNote={(change) =>
                 setNotes((all) => ({
@@ -125,6 +133,7 @@ export function TodayPage() {
           <figcaption>{verse.place}</figcaption>
         </figure>
       )}
+      <RowLink to="/day" title="My day" detail="Your priorities, and a sheet for notes." />
       <RowLink
         to="/breaks"
         title={breaks.data?.now ? describeBreak(breaks.data.now) : 'Take a break'}
@@ -136,4 +145,15 @@ export function TodayPage() {
       <RowLink to="/journal" title="Journal" detail="A few lines about your day. In German, they can earn minutes." />
     </Page>
   );
+}
+
+/** Such as "Instagram, TikTok and your minutes wait for this". Waiting habits say it themselves. */
+function describeHold(hold: Hold | undefined) {
+  if (!hold) return undefined;
+  const apps = hold.apps.map((app) => appNames.get(app) ?? app);
+  const all = apps.length === appNames.size ? ['Every app'] : apps;
+  const waiting = hold.minutes ? [...all, 'your minutes'] : all;
+  if (waiting.length === 0) return undefined;
+  const list = new Intl.ListFormat('en-GB').format(waiting);
+  return `${list[0]?.toUpperCase()}${list.slice(1)} ${waiting.length === 1 && !hold.minutes ? 'waits' : 'wait'} for this`;
 }

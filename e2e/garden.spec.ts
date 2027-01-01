@@ -19,8 +19,11 @@ const bend = (page: Page) =>
 /** Moves the cursor over the flowers behind the book, and tells how far they bent at most. */
 async function wave(page: Page) {
   let most = 0;
-  for (let i = 0; i < 12; i++) {
-    await page.mouse.move(i % 2 ? 1150 : 750, 60, { steps: 6 });
+  // One slow sweep to the right, like a hand. Fast moves to both sides would cancel each other.
+  await page.mouse.move(700, 60);
+  for (let x = 710; x <= 1150; x += 10) {
+    await page.mouse.move(x, 60);
+    await page.waitForTimeout(12);
     most = Math.max(most, await bend(page));
   }
   return most;

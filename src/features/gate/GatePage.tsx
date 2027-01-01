@@ -4,11 +4,13 @@ import buttonStyles from '../../components/Button.module.css';
 import { Plant } from '../../components/Plant';
 import { appNames } from '../../lib/apps';
 import styles from './GatePage.module.css';
+import { usePriorityCount } from '../day/useDay';
 import { OpenAnyway } from './OpenAnyway';
 
 /**
  * Where the iPhone shortcut sends you. It may open in Safari, where you are not
- * signed in, so it must work without an account and show nothing personal.
+ * signed in, so it must work without an account and show nothing personal. Signed in, it shows how many
+ * priorities are open, but never their words.
  */
 export function GatePage() {
   const [params] = useSearchParams();
@@ -17,6 +19,8 @@ export function GatePage() {
   const name = app ?? 'That app';
   const pass = params.get('pass') ?? '';
   const { heading, text, to, action } = describe(name, params, Boolean(app));
+
+  const count = usePriorityCount().data;
 
   useEffect(() => {
     document.title = 'A pause · Becoming You';
@@ -28,6 +32,18 @@ export function GatePage() {
       <div>
         <h1>{heading}</h1>
         <p className={styles.text}>{text}</p>
+        {count && count.total > 0 && (
+          <p className={styles.agenda}>
+            {count.open === 0 ? (
+              'Everything you planned for today is done.'
+            ) : (
+              <>
+                {count.open} of {count.total} priorities still open. Have you made progress?{' '}
+              </>
+            )}{' '}
+            <Link to="/day">See my agenda</Link>
+          </p>
+        )}
       </div>
       <div className={styles.actions}>
         <Link to={to} className={buttonStyles.main}>
@@ -61,6 +77,12 @@ function describe(name: string, params: URLSearchParams, known: boolean) {
         text: 'My Year in Color comes first. Choose a color and write a few words, then everything opens again.',
         to: '/color',
         action: 'Color the day',
+      };
+    case 'hold':
+      return {
+        heading: known ? heading : 'One habit comes first',
+        text: 'You chose a habit that has to be done first. Today shows which one.',
+        ...today,
       };
     case 'session':
       return {

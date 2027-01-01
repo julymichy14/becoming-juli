@@ -7,6 +7,7 @@ const belongsTo: Record<string, Section> = {
   focus: 'today',
   breaks: 'today',
   color: 'today',
+  day: 'today',
   apps: 'settings',
   connect: 'settings',
 };
@@ -34,6 +35,7 @@ export function pageAbove(pathname: string): { to: string; name: string } | unde
   const month = /^\/growth\/month\/(\d{4})-\d\d$/.exec(pathname);
   const year = statistics?.[1] ?? month?.[1];
   if (year) return { to: `/growth/year/${year}`, name: `${year} in bloom` };
+  if (pathname.startsWith('/day/')) return { to: '/day', name: 'My day' };
   if (pathname === '/settings') return { to: '/today', name: names.today };
   return pathname === home ? undefined : { to: home, name: names[section] };
 }
@@ -45,6 +47,7 @@ export function pagesIn(section: Section, today: string): { to: string; name: st
     case 'today':
       return [
         { to: '/today', name: 'Today' },
+        { to: '/day', name: 'My day', begins: '/day/' },
         { to: '/color', name: 'Year in Color' },
         { to: '/breaks', name: 'Breaks' },
       ];

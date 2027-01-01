@@ -1,0 +1,103 @@
+.agenda {
+  margin-top: 20px;
+}
+
+.agenda ul {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.agenda li {
+  display: flex;
+  align-items: flex-start;
+  border-bottom: 1.5px dashed var(--rule);
+}
+
+.agenda label {
+  display: flex;
+  flex: 1;
+  gap: 12px;
+  min-width: 0;
+  min-height: var(--tap);
+  padding: 10px 0;
+  overflow-wrap: anywhere;
+}
+
+.agenda label > :last-child {
+  min-width: 0;
+}
+
+.agenda input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 1px 0 0;
+  accent-color: var(--sage-deep);
+}
+
+.agenda s {
+  color: var(--ink-soft);
+}
+
+.remove {
+  flex: none;
+  width: var(--tap);
+  height: var(--tap);
+  padding: 14px;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.remove svg {
+  display: block;
+  stroke: currentcolor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.add {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 12px;
+  align-items: end;
+  max-width: 30rem;
+  margin-top: 18px;
+}
+
+.add > p {
+  grid-column: 1 / -1;
+}
+
+.finish {
+  max-width: 30rem;
+  margin-top: 20px;
+  color: var(--ink-soft);
+}
+
+.sheet {
+  max-width: 36rem;
+  margin: 32px 0 20px;
+}
+
+.sheet h2 {
+  margin-bottom: 8px;
+}
+
+.sheet textarea {
+  min-height: 220px;
+  resize: vertical;
+}
+
+.saved {
+  margin-top: 6px;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+.words {
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}

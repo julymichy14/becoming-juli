@@ -37,6 +37,18 @@ export function describeChangeError(error: unknown) {
       return 'Another session is going. End it first.';
     case 'session_over':
       return 'An earlier try did start, and that session is over. Press Start for a new one.';
+    case 'habit_waits':
+      return 'This habit waits for another one. Today shows which.';
+    case 'plan_needed':
+      return 'Write at least one priority in My day first.';
+    case 'too_many_priorities':
+      return 'Ten is a lot for one day. Remove one first.';
+    case 'hold_first':
+      return 'One of your habits holds this until it is done. Today shows which.';
+    case 'hold_circle':
+      return 'Two habits cannot wait for each other. Choose which one comes first.';
+    case 'note_changed':
+      return 'This sheet was changed on another device. Copy your words, then open the page again.';
     case 'color_first':
       return 'Color the day first, in My Year in Color.';
     case 'color_early':

@@ -2,9 +2,11 @@ import { Link } from 'react-router';
 import buttonStyles from '../../components/Button.module.css';
 import { EmptyState } from '../../components/EmptyState';
 import { Page } from '../../components/Page';
+import { RowLink } from '../../components/RowLink';
 import { Plant } from '../../components/Plant';
 import { QueryNotice } from '../../components/QueryNotice';
 import styles from './HabitsPage.module.css';
+import { starts } from './starts';
 import { describeDays } from './schedule';
 import { plantKind, useHabits, type HabitStatus } from './useHabits';
 
@@ -51,6 +53,7 @@ export function HabitsPage() {
                               `${habit.duration_minutes} min`,
                               habit.required ? 'Required' : 'Optional',
                               habit.category,
+                              habit.hold_from && `Holds from ${habit.hold_from.slice(0, 5)}`,
                             ]
                               .filter(Boolean)
                               .join(' · ')}
@@ -66,6 +69,11 @@ export function HabitsPage() {
           <Link to="/habits/new" className={`${buttonStyles.main} ${styles.add}`}>
             Add a habit
           </Link>
+          {starts
+            .filter(({ values }) => !habits.data.some((habit) => habit.verification === values.verification))
+            .map(({ key, title, detail }) => (
+              <RowLink key={key} to={`/habits/new?start=${key}`} title={title} detail={detail} />
+            ))}
         </>
       )}
     </Page>

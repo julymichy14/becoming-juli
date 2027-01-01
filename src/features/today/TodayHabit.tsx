@@ -16,11 +16,15 @@ type Props = {
   day: string;
   /** The timer, when it is this habit's. */
   timer: FocusTimer | null;
+  /** The name of a habit that has to be done before this one. */
+  waitsFor?: string;
+  /** What waits for this habit right now. */
+  holding?: string;
   note?: RowNote;
   onNote: (change: Partial<RowNote>) => void;
 };
 
-export function TodayHabit({ habit, day, timer, note, onNote }: Props) {
+export function TodayHabit({ habit, day, timer, waitsFor, holding, note, onNote }: Props) {
   const complete = useCompleteHabit();
   const undo = useUndoCompletion();
   const start = useStartTimer();
@@ -33,18 +37,24 @@ export function TodayHabit({ habit, day, timer, note, onNote }: Props) {
   const id = habit.habit_id;
   const done = habit.completed_at !== null;
   const needsWords = habit.verification === 'reflection';
+  const waits = waitsFor !== undefined && !done && !timer;
   const saving = complete.isPending || undo.isPending || start.isPending;
   const words = note?.draft ?? habit.reflection ?? '';
   const needsTimer = habit.verification === 'timer';
+  const page = { plan: '/day', review: '/day/evening' }[habit.verification]; // these two have a page of their own
   const action = done
     ? 'Undo'
-    : timer
-      ? 'Open timer'
-      : needsTimer
-        ? 'Start timer'
-        : needsWords
-          ? 'Write about it'
-          : 'Mark done';
+    : page
+      ? habit.verification === 'plan'
+        ? 'Plan the day'
+        : 'Look back'
+      : timer
+        ? 'Open timer'
+        : needsTimer
+          ? 'Start timer'
+          : needsWords
+            ? 'Write about it'
+            : 'Mark done';
 
   /** Returns whether it was saved. */
   async function run(change: () => Promise<void>) {
@@ -61,6 +71,7 @@ export function TodayHabit({ habit, day, timer, note, onNote }: Props) {
 
   async function press() {
     if (done) await run(() => undo.mutateAsync({ id, day }));
+    else if (page) await navigate(page);
     else if (timer || needsTimer) {
       const started = timer || (await run(() => start.mutateAsync({ id, day })));
       // On a slow connection you may have left this page already; then stay where you are.
@@ -90,18 +101,22 @@ export function TodayHabit({ habit, day, timer, note, onNote }: Props) {
           {done ? 'Done' : timer ? <TimeLeft timer={timer} /> : `${habit.duration_minutes} min`}
           {!done && !habit.required && ' · Optional'}
         </p>
+        {waits && <p>After {waitsFor}</p>}
       </div>
       {/* One button that changes its words, so keyboard focus stays where it was. */}
-      <Button
-        ref={button}
-        variant="pill"
-        aria-label={`${action}: ${habit.name}`}
-        aria-expanded={needsWords && !done ? writing : undefined}
-        onClick={press}
-      >
-        {action}
-      </Button>
+      {!waits && (
+        <Button
+          ref={button}
+          variant="pill"
+          aria-label={`${action}: ${habit.name}`}
+          aria-expanded={needsWords && !done ? writing : undefined}
+          onClick={press}
+        >
+          {action}
+        </Button>
+      )}
       <div className={styles.more}>
+        {holding && !done && <p>{holding}</p>}
         {done && habit.reflection && <p className={styles.reflection}>{habit.reflection}</p>}
         {writing && !done && (
           <form className={styles.form} onSubmit={saveReflection}>

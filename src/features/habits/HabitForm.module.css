@@ -132,6 +132,14 @@
   font-size: 0.9375rem;
 }
 
+.holds {
+  display: grid;
+  gap: 20px;
+  margin: 8px 0 0 10px;
+  padding-left: 22px;
+  border-left: 1.5px dashed var(--rule);
+}
+
 .error {
   padding: 12px 14px;
   border: 1px solid #a5524f;
@@ -155,6 +163,14 @@
 
   .form > * + * {
     margin-top: 24px;
+  }
+
+  .holds {
+    display: block;
+  }
+
+  .holds > * + * {
+    margin-top: 20px;
   }
 
   .preview,

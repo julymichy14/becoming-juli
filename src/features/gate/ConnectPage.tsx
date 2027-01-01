@@ -23,8 +23,8 @@ export function ConnectPage() {
     <Page name="Connect your iPhone" heading="Connect your iPhone" flower="forget_me_not">
       <div className={styles.intro}>
         <p>
-          A shortcut you build once asks Becoming You before an app opens. It is a pause you choose: you can turn it
-          off in Shortcuts at any time, and it cannot close or measure another app.
+          A shortcut you build once asks Becoming You before an app opens. It is a pause you choose: you can turn it off
+          in Shortcuts at any time, and it cannot close or measure another app.
         </p>
         <p>
           Choose <Link to="/apps">what comes before each app</Link> first. Then do the steps below on your iPhone.

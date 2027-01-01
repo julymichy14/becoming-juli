@@ -20,7 +20,7 @@ async function fetchHabits() {
   const { data, error } = await supabase
     .from('habits')
     .select(
-      'id, name, plant, category, description, duration_minutes, weekdays, verification, required, reward_minutes, status',
+      'id, name, plant, category, description, duration_minutes, weekdays, verification, required, reward_minutes, status, hold_from, hold_apps, hold_habits, hold_minutes, hold_on_breaks',
     )
     .order('name');
   if (error) throw error;

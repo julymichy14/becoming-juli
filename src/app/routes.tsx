@@ -1,6 +1,8 @@
 import { Navigate, type RouteObject } from 'react-router';
 import { RequireAccount } from '../features/auth/RequireAccount';
 import { ColorPage } from '../features/color/ColorPage';
+import { DayPage } from '../features/day/DayPage';
+import { EveningPage } from '../features/day/EveningPage';
 import { FocusPage } from '../features/focus/FocusPage';
 import { AppsPage } from '../features/gate/AppsPage';
 import { BreaksPage } from '../features/breaks/BreaksPage';
@@ -58,6 +60,8 @@ export const routes: RouteObject[] = [
           { path: '/journal/:id', element: <EntryPage /> },
         ],
       },
+      { path: '/day', element: <DayPage /> },
+      { path: '/day/evening', element: <EveningPage /> },
       { path: '/color', element: <ColorPage /> },
       { path: '/breaks', element: <BreaksPage /> },
       { path: '/apps', element: <AppsPage /> },

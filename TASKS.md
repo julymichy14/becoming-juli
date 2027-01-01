@@ -172,6 +172,11 @@ Decided with the owner:
 - The priorities appear in Today, before a session, above the day's notes and in the Evening Debrief.
 - The pause page shows only how many priorities are open, never their words, and links to the app to read and check them.
 - Day notes: one free sheet for each day.
+- [x] Database rules with tests, also for a second user
+- [x] Habit form, My day, Look back, Today, Wallet and the pause page
+- [ ] Owner tries it
+- [ ] Owner approves updating the online database and the live site
+- [ ] Owner adds an automation at 21:30, a copy of the one at 21:01
 
 ## Phase 14: Claude prepares the briefs (planned)
 - A button copies a ready message, with the day's notes in the evening, and opens Claude. Claude can also prepare the brief on a schedule.

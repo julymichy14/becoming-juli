@@ -118,3 +118,11 @@ Automatic: `supabase/tests/herbarium.test.sql` (counts, deleted habits, closed j
 
 On the iPhone:
 - [ ] A month and a year can be saved to Photos
+
+## Briefs checklist (Phase 13)
+- [ ] iPhone: before the Morning Brief, Instagram opens the pause page. After it, Instagram follows its own rule
+- [ ] iPhone: Time with God can be done before the brief
+- [ ] iPhone: the pause page shows how many priorities are open, where you are signed in
+- [ ] iPhone: the automation at 21:30 opens the pause page while the Evening Debrief is open, and does nothing after it
+- [ ] What you moved in the evening is in My day the next morning
+- [ ] A note written on the iPhone is on the Mac after opening My day again

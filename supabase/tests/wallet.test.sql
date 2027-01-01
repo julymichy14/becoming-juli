@@ -63,7 +63,7 @@ select pg_temp.finish(:read);
 reset role;
 alter table public.habit_days enable trigger pay_habit;
 set local role authenticated;
-select results_eq('select * from public.wallet_today()', $$ values (0, 0, 60, 60, 0, null::integer) $$, 'the wallet starts at zero');
+select results_eq('select * from public.wallet_today()', $$ values (0, 0, 60, 60, 0, null::integer, null::text) $$, 'the wallet starts at zero');
 select lives_ok(format('select pg_temp.undo(%L)', :read), 'undoing a habit from before the wallet works');
 select is(pg_temp.balance(), 0, 'and takes nothing away');
 

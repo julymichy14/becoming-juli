@@ -50,9 +50,10 @@ async function fetchWallet() {
   if (wallet.error) throw wallet.error;
   if (entries.error) throw entries.error;
   if (creations.error) throw creations.error;
-  // The types cannot know it, but "held" is empty unless My Year in Color is waiting.
+  // The types cannot know it, but "held" is empty unless My Year in Color or a habit is waiting.
   const held = wallet.data.held as number | null;
-  return { ...wallet.data, held, day, session, entries: entries.data, creations: creations.data };
+  const held_by = wallet.data.held_by as string | null; // the habit, or empty for My Year in Color
+  return { ...wallet.data, held, held_by, day, session, entries: entries.data, creations: creations.data };
 }
 
 export function useWallet() {

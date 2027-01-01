@@ -3,6 +3,8 @@ import { QueryNotice } from '../../components/QueryNotice';
 import { RowLink } from '../../components/RowLink';
 import { formatDay, fromDay } from '../../lib/dates';
 import { useBreaks } from '../breaks/useBreaks';
+import { Agenda } from '../day/Agenda';
+import { usePriorities } from '../day/useDay';
 import { Changes } from './Changes';
 import { SessionForm } from './SessionForm';
 import { SessionRunning } from './SessionRunning';
@@ -13,6 +15,7 @@ import styles from './WalletPage.module.css';
 export function WalletPage() {
   const wallet = useWallet();
   const breaks = useBreaks();
+  const open = (usePriorities(wallet.data?.day).data ?? []).filter((priority) => !priority.done_at);
 
   if (!wallet.data) {
     return (
@@ -22,7 +25,7 @@ export function WalletPage() {
     );
   }
 
-  const { day, held, balance, spent_today, daily_limit, session, entries, creations } = wallet.data;
+  const { day, held, held_by, balance, spent_today, daily_limit, session, entries, creations } = wallet.data;
   // Every session begins with one "spent" line, so the newest one belongs to the session that is going.
   const planned = -(entries.find((entry) => entry.kind === 'spent')?.minutes ?? 0);
   const heading = !session
@@ -59,14 +62,15 @@ export function WalletPage() {
     >
       {held !== null && (
         <RowLink
-          to="/color"
-          title="Color the day first"
-          detail={`Your ${held} min are safe. They come back as soon as the day has its color.`}
+          to={held_by ? '/today' : '/color'}
+          title={held_by ? `${held_by} first` : 'Color the day first'}
+          detail={`Your ${held} min are safe. They come back as soon as ${held_by ? 'it is done' : 'the day has its color'}.`}
         />
       )}
       {held === null && !session && breaks.data?.now?.kind === 'vacation' && (
         <p className={styles.note}>You are on vacation, so every app opens without a session.</p>
       )}
+      {held === null && !session && <Agenda title="Before you start" priorities={open} />}
       {held === null && !session && <SessionForm wallet={wallet.data} />}
 
       {creations.length > 0 && (

@@ -161,3 +161,11 @@ Offline sync, other notifications such as habit reminders, "X times a week" sche
 - A finished week is saved the next time the app opens, from Monday 12:00 UTC, and never changes again, even if you edit or delete a habit. It waits for a timer or session of that week that is not over.
 - A habit deleted during the week keeps its blooms in that week's bouquet.
 - The picture is made on your device. It has flowers, a number and dates, but no habit names.
+
+## Habits that hold, and the briefs (Phase 13)
+- Any habit can hold things back from a time of day until it is done: chosen apps, chosen habits and the minutes. Only on days it is planned, and on breaks only if asked. Two habits can never wait for each other.
+- Order at the gate: My Year in Color, then a habit that holds the app, then a vacation, a session and the app's own rule. A held WhatsApp has no "Open anyway". A session from before midnight goes on.
+- If a day ends without the habit, the hold ends with that day.
+- "Plan the day" is finished with at least one priority, and "Look back on the day" with a few words. What is still open can move to tomorrow, and today keeps its own list.
+- The pause page shows how many priorities are open and never their words, and only where you are signed in.
+- The shortcut's question `evening` also answers for habits that hold apps, at any time of day.

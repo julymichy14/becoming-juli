@@ -35,3 +35,18 @@
   width: 100%;
   margin-top: 8px;
 }
+
+.agenda {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1.5px dashed var(--ink-soft);
+  font-size: 1.0625rem;
+}
+
+.agenda a {
+  display: block;
+  width: fit-content;
+  padding: 10px 0;
+  color: inherit;
+  font-weight: 600;
+}

@@ -1,4 +1,4 @@
-import { isOpen, pageAbove, pagesIn } from './sections';
+import { isOpen, pageAbove, pagesIn, sectionOf } from './sections';
 
 test.each([
   ['/growth/year/2026/statistics', '/growth/year/2026'],
@@ -32,4 +32,10 @@ test.each([
 ])('%s marks only %s in the menu', (page, name) => {
   const open = pagesIn('growth', '2027-01-31').filter((entry) => isOpen(entry, page));
   expect(open.map((entry) => entry.name)).toEqual([name]);
+});
+
+test('looking back belongs to My day, in Today', () => {
+  expect(sectionOf('/day/evening')).toBe('today');
+  expect(pageAbove('/day/evening')).toEqual({ to: '/day', name: 'My day' });
+  expect(pageAbove('/day')).toEqual({ to: '/today', name: 'Today' });
 });
