@@ -1,0 +1,10 @@
+.plan {
+  margin-top: 20px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.plan p {
+  margin-top: 4px;
+  color: var(--ink-soft);
+}

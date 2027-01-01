@@ -1,6 +1,6 @@
 -- Run with: npm run test:db. Everything is rolled back at the end.
 begin;
-select plan(59);
+select plan(60);
 
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-00000000000a', 'a@example.test'),
@@ -50,7 +50,7 @@ set local role anon;
 select throws_ok('select id from public.wallet_entries', '42501', null, 'signed out: cannot read entries');
 select throws_ok('select id from public.wallet_sessions', '42501', null, 'signed out: cannot read sessions');
 select throws_ok('select public.wallet_today()', '42501', null, 'signed out: cannot ask for the wallet');
-select throws_ok($$ select public.start_session(gen_random_uuid(), 'leisure', 1) $$, '42501', null, 'signed out: cannot start');
+select throws_ok($$ select public.start_session(gen_random_uuid(), 'leisure', 1, '', '{instagram}') $$, '42501', null, 'signed out: cannot start');
 
 -- A habit finished before the wallet existed
 set local role authenticated;
@@ -94,16 +94,17 @@ select public.ensure_today();
 select is(pg_temp.balance(), 40, 'a timer that ends earns too');
 
 -- Spending
-select throws_ok(format($$ select public.start_session(%L, 'leisure', 41) $$, :s1), 'P0001', 'not_enough_minutes', 'cannot spend more than there is');
-select throws_ok(format($$ select public.start_session(%L, 'leisure', 0) $$, :s1), '23514', null, 'a session has at least a minute');
-select throws_ok(format($$ select public.start_session(%L, 'leisure', -5) $$, :s1), '23514', null, 'negative minutes are refused');
-select throws_ok(format($$ select public.start_session(%L, 'leisure', null) $$, :s1), '23502', null, 'so is no number at all');
-select public.start_session(:s1, 'leisure', 20);
-select public.start_session(:s1, 'leisure', 20);
+select throws_ok(format($$ select public.start_session(%L, 'leisure', 41, '', '{instagram}') $$, :s1), 'P0001', 'not_enough_minutes', 'cannot spend more than there is');
+select throws_ok(format($$ select public.start_session(%L, 'leisure', 0, '', '{instagram}') $$, :s1), '23514', null, 'a session has at least a minute');
+select throws_ok(format($$ select public.start_session(%L, 'leisure', -5, '', '{instagram}') $$, :s1), '23514', null, 'negative minutes are refused');
+select throws_ok(format($$ select public.start_session(%L, 'leisure', null, '', '{instagram}') $$, :s1), '23502', null, 'so is no number at all');
+select throws_ok(format($$ select public.start_session(%L, 'leisure', 5) $$, :s1), 'P0001', 'app_needed', 'a session is for apps you choose');
+select public.start_session(:s1, 'leisure', 20, '', '{instagram}');
+select public.start_session(:s1, 'leisure', 20, '', '{instagram}');
 select results_eq('select balance, spent_today from public.wallet_today()', $$ values (20, 20) $$, 'starting spends once, even when sent twice');
 select results_eq('select kind, planned_minutes, round(seconds_left) from public.current_session()',
   $$ values ('leisure', 20, 1200::double precision) $$, 'the session is going');
-select throws_ok(format($$ select public.start_session(%L, 'leisure', 5) $$, :s2), 'P0001', 'other_session', 'one session at a time');
+select throws_ok(format($$ select public.start_session(%L, 'leisure', 5, '', '{instagram}') $$, :s2), 'P0001', 'other_session', 'one session at a time');
 select throws_ok(format('select pg_temp.undo(%L)', :draw), 'P0001', 'minutes_spent', 'spent minutes cannot be undone');
 select is(pg_temp.balance(), 20, 'and the balance is unchanged');
 select lives_ok(format('select pg_temp.undo(%L)', :read), 'a smaller habit can still be undone');
@@ -120,8 +121,8 @@ select is_empty('select * from public.current_session()', 'it is over');
 
 -- The daily limit
 select public.save_limits(p_daily_limit => 15);
-select throws_ok(format($$ select public.start_session(%L, 'leisure', 8) $$, :s2), 'P0001', 'over_limit', 'the daily limit counts what was used today');
-select public.start_session(:s2, 'leisure', 7);
+select throws_ok(format($$ select public.start_session(%L, 'leisure', 8, '', '{instagram}') $$, :s2), 'P0001', 'over_limit', 'the daily limit counts what was used today');
+select public.start_session(:s2, 'leisure', 7, '', '{instagram}');
 select pg_temp.pass(421);
 select public.end_session(:s2);
 select results_eq('select balance, spent_today from public.wallet_today()', $$ values (25, 15) $$, 'a session that ran out gives nothing back');
@@ -129,12 +130,12 @@ select public.save_limits(p_daily_limit => 60);
 
 -- Creator Mode
 select throws_ok(format($$ select public.start_session(%L, 'creator', 5, ' ', '{instagram}') $$, :s3), '23514', null, 'creating needs a purpose');
-select throws_ok(format($$ select public.start_session(%L, 'creator', 5, 'Post a reel') $$, :s3), '23514', null, 'and at least one app');
+select throws_ok(format($$ select public.start_session(%L, 'creator', 5, 'Post a reel') $$, :s3), 'P0001', 'app_needed', 'and at least one app');
 select throws_ok(format($$ select public.start_session(%L, 'creator', 5, 'Post a reel', '{myspace}') $$, :s3), '23514', null, 'that we know');
 select pg_temp.save(:must, 'Devotional', 10, needed => true);
 select throws_ok(format($$ select public.start_session(%L, 'creator', 5, 'Post a reel', '{instagram}') $$, :s3), 'P0001', 'habits_first',
   'required habits come before creating');
-select throws_ok(format($$ select public.start_session(%L, 'leisure', 5) $$, :s3), 'P0001', 'habits_first',
+select throws_ok(format($$ select public.start_session(%L, 'leisure', 5, '', '{instagram}') $$, :s3), 'P0001', 'habits_first',
   'and before social media');
 select pg_temp.finish(:must);
 select public.start_session(:s3, 'creator', 5, ' Post a reel ', '{instagram}');
@@ -148,7 +149,7 @@ select is_empty('select 1 from public.wallet_entries', 'B sees none of A''s entr
 select is_empty('select 1 from public.wallet_sessions', 'B sees none of A''s sessions');
 select results_eq('select balance, spent_today from public.wallet_today()', $$ values (0, 0) $$, 'B has their own empty wallet');
 select public.end_session(:s3);
-select throws_ok(format($$ select public.start_session(%L, 'leisure', 1) $$, :s4), 'P0001', 'not_enough_minutes', 'B cannot spend A''s minutes');
+select throws_ok(format($$ select public.start_session(%L, 'leisure', 1, '', '{instagram}') $$, :s4), 'P0001', 'not_enough_minutes', 'B cannot spend A''s minutes');
 select pg_temp.become('a');
 select is((select count(*) from public.current_session()), 1::bigint, 'B cannot end A''s session');
 select pg_temp.pass(301);
@@ -169,14 +170,14 @@ select results_eq($$ select minutes from public.wallet_entries where kind = 'exp
 select public.delete_habit(:must);
 select is(pg_temp.balance(), 30, 'deleting a habit keeps its minutes');
 
-select throws_ok(format($$ select public.start_session(%L, 'leisure', 5) $$, :s1), 'P0001', 'session_over', 'an old session is not silently started again');
+select throws_ok(format($$ select public.start_session(%L, 'leisure', 5, '', '{instagram}') $$, :s1), 'P0001', 'session_over', 'an old session is not silently started again');
 select throws_ok('update public.profiles set rollover_cap_minutes = 999', '42501', null, 'limits change only through the function');
 select throws_ok('select public.save_limits(p_rollover_cap => -1)', '23514', null, 'a limit cannot be negative');
 
 -- A session that crosses midnight: 30 in the wallet, 10 more earned, 20 spent, then the day changes
 select pg_temp.save(:late, 'Late', 30);
 select pg_temp.finish(:late);
-select public.start_session(:s4, 'leisure', 20);
+select public.start_session(:s4, 'leisure', 20, '', '{instagram}');
 select is(pg_temp.balance(), 40, 'before midnight');
 select pg_temp.sleep(1);
 select public.ensure_today();

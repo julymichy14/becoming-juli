@@ -60,3 +60,8 @@
   flex: none;
   font-variant-numeric: tabular-nums;
 }
+
+.note {
+  margin-top: 20px;
+  color: var(--ink-soft);
+}

@@ -47,6 +47,18 @@ export function describeChangeError(error: unknown) {
       return 'Choose at least one habit.';
     case 'too_many_devices':
       return 'You have ten connections. Remove one first.';
+    case 'app_needed':
+      return 'Choose at least one app. If you see no apps to choose, close Becoming Juli and open it again.';
+    case 'break_past':
+      return 'That day has passed. Choose today or later.';
+    case 'break_dates':
+      return 'The last day comes before the first one.';
+    case 'break_overlap':
+      return 'You already planned a break then. Remove it first.';
+    case 'entry_changed':
+      return 'This entry was changed on another device. Copy your words, then open it again.';
+    case 'entry_gone':
+      return 'This entry was deleted on another device. Copy your words if you want to keep them.';
     case 'not_found':
       return 'That habit has changed or is gone, so nothing was saved.';
     default:

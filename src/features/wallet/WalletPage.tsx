@@ -1,6 +1,7 @@
 import { Page } from '../../components/Page';
 import { QueryNotice } from '../../components/QueryNotice';
 import { formatDay, fromDay } from '../../lib/dates';
+import { useBreaks } from '../breaks/useBreaks';
 import { SessionForm } from './SessionForm';
 import { SessionRunning } from './SessionRunning';
 import { useWallet, type Entry } from './useWallet';
@@ -8,6 +9,7 @@ import styles from './WalletPage.module.css';
 
 export function WalletPage() {
   const wallet = useWallet();
+  const breaks = useBreaks();
 
   if (!wallet.data) {
     return (
@@ -41,6 +43,9 @@ export function WalletPage() {
         </div>
       </dl>
 
+      {!session && breaks.data?.now?.kind === 'vacation' && (
+        <p className={styles.note}>You are on vacation, so every app opens without a session.</p>
+      )}
       {!session && <SessionForm wallet={wallet.data} />}
 
       {creations.length > 0 && (

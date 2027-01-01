@@ -62,6 +62,13 @@ function describe(name: string, params: URLSearchParams) {
         to: '/wallet',
         action: 'Open the wallet',
       };
+    case 'choice':
+      return {
+        heading,
+        text: 'Your session is for other apps. To change that, end it and start a new one.',
+        to: '/wallet',
+        action: 'Open the wallet',
+      };
     default:
       return { heading, text: 'You asked for a pause here, so you could choose what comes next.', ...today };
   }

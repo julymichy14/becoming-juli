@@ -47,7 +47,7 @@ export function SessionForm({ wallet }: { wallet: WalletData }) {
     const apps = form.getAll('app').map(String);
 
     if (creating && !purpose) return setError('Write what you want to make.');
-    if (creating && apps.length === 0) return setError('Choose at least one app.');
+    if (apps.length === 0) return setError('Choose at least one app.');
     setError('');
     try {
       await start.mutateAsync({
@@ -82,20 +82,17 @@ export function SessionForm({ wallet }: { wallet: WalletData }) {
         </label>
       </fieldset>
 
-      {creating && (
-        <>
-          <Field label="What you want to make" name="purpose" maxLength={200} required autoComplete="off" />
-          <fieldset className={formStyles.group}>
-            <legend>Apps you need for it</legend>
-            {[...appNames].map(([app, name]) => (
-              <label key={app} className={formStyles.option}>
-                <input type="checkbox" name="app" value={app} />
-                <span>{name}</span>
-              </label>
-            ))}
-          </fieldset>
-        </>
-      )}
+      {creating && <Field label="What you want to make" name="purpose" maxLength={200} required autoComplete="off" />}
+      <fieldset className={formStyles.group}>
+        <legend>{creating ? 'Apps you need for it' : 'Apps to open'}</legend>
+        {[...appNames].map(([app, name]) => (
+          <label key={app} className={formStyles.option}>
+            <input type="checkbox" name="app" value={app} />
+            <span>{name}</span>
+          </label>
+        ))}
+        <p className={formStyles.hint}>Apps you leave out keep following their own rule.</p>
+      </fieldset>
 
       <Field
         label="Minutes"

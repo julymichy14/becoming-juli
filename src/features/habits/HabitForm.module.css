@@ -108,6 +108,7 @@
   accent-color: var(--sage-deep);
 }
 
+.hint,
 .option small {
   display: block;
   color: var(--ink-soft);

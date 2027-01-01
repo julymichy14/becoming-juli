@@ -14,6 +14,7 @@ vi.mock('../lib/supabase', () => {
   const answer = (data: unknown) => Promise.resolve({ data, error: null });
   const query = {
     eq: () => query,
+    gte: () => query,
     order: () => Object.assign(answer([]), { limit: () => answer([]) }),
     single: () => answer({ timezone: 'UTC', daily_limit_minutes: 60, rollover_cap_minutes: 60 }),
     maybeSingle: () => answer(null),
@@ -53,6 +54,8 @@ test.each([
   ['/wallet', 'Minutes you earn, then choose to spend', 'Wallet'],
   ['/growth', 'Look back without keeping score', 'Growth'],
   ['/journal', 'A quiet place to write', 'Journal'],
+  ['/journal/new', 'What is on your mind?', 'New entry'],
+  ['/breaks', 'Rest is part of it', 'Breaks'],
   ['/settings', 'Settings', 'Settings'],
   ['/apps', 'What comes before each app', 'Your apps'],
   ['/connect', 'Connect your iPhone', 'Connect your iPhone'],

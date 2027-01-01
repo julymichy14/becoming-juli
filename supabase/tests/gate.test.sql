@@ -1,6 +1,6 @@
 -- Run with: npm run test:db. Everything is rolled back at the end.
 begin;
-select plan(64);
+select plan(65);
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-00000000000a', 'a@example.test'),
   ('00000000-0000-0000-0000-00000000000b', 'b@example.test');
@@ -98,7 +98,8 @@ select is(pg_temp.answer('youtube'), 'allow', 'habit first: opens without a sess
 select is(pg_temp.answer('instagram'), 'redirect session', 'strict: now only a session is missing');
 
 -- A session
-select public.start_session(:s1, 'leisure', 10);
+select public.start_session(:s1, 'leisure', 10, '', '{instagram}');
+select is(pg_temp.answer('tiktok'), 'redirect choice', 'an app you did not choose stays waiting');
 select is(pg_temp.ask('youtube') ? 'remind_at', false, 'an app that needs no session asks for no reminder');
 select is(pg_temp.ask('session'), '{"answer": "allow"}', 'nothing happens while it is going');
 select set_config('test.first', pg_temp.ask('instagram')::text, true);
@@ -126,7 +127,7 @@ select pg_temp.pass(900);
 select is(pg_temp.ask('session'), '{"answer": "allow"}', 'a reminder that comes much too late does nothing');
 
 -- Ended early: its reminder is left over
-select public.start_session(:s2, 'leisure', 10);
+select public.start_session(:s2, 'leisure', 10, '', '{instagram}');
 select pg_temp.ask('reminded');
 select public.end_session(:s2);
 select pg_temp.pass(1);
@@ -135,7 +136,7 @@ select is(pg_temp.ask('session'), '{"answer": "allow"}', 'a leftover reminder do
 -- Creator Mode
 select public.start_session(:s3, 'creator', 5, 'A reel', '{instagram}');
 select is(pg_temp.answer('instagram'), 'allow', 'creating: the app you need opens');
-select is(pg_temp.answer('tiktok'), 'redirect session', 'the others do not');
+select is(pg_temp.answer('tiktok'), 'redirect choice', 'the others do not');
 select pg_temp.pass(301);
 select is(pg_temp.ask('session'), '{"answer": "allow"}', 'a session without a reminder leaves it to the message');
 reset role;

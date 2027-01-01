@@ -1,5 +1,6 @@
 import { Page } from '../../components/Page';
 import { RowLink } from '../../components/RowLink';
+import { DownloadSection } from './DownloadSection';
 import { NotificationSection } from '../notifications/NotificationSection';
 import { AccountSection } from './AccountSection';
 import styles from './SettingsPage.module.css';
@@ -15,6 +16,7 @@ export function SettingsPage() {
       <TimezoneSection />
       <WalletSection />
       <NotificationSection />
+      <DownloadSection />
       <section className={styles.section}>
         <h2>What redirection can do</h2>
         <p>

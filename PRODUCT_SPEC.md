@@ -28,6 +28,7 @@ Help one person choose intentional growth before scrolling. The first version ha
 - The wallet starts at zero: habits finished before it existed earn nothing.
 - Undoing a habit takes its minutes back. If they are already spent, it stays done.
 - One session at a time, on all devices together.
+- **Every session is for the apps you choose** (owner's choice). They open until it ends, whatever their rule. Apps you leave out keep following their own rule. To change the apps, end the session and start another.
 - **No session starts before today's required habits are done** (owner's choice), for social media and for creating. With no required habits today, sessions are open.
 - Editable starting values: 60-minute daily limit, 60-minute rollover cap, 10-minute reward.
 - Minutes are "minutes you set aside", never a measurement of use.
@@ -73,8 +74,20 @@ Start a session with a purpose, a duration and the apps you need. From Phase 6, 
 It records an intention. The app says plainly that it cannot tell creating from scrolling.
 
 ## Breaks
-- **Rest day:** no habits are required. Modes that need a wallet session still do.
-- **Vacation:** every app opens. Neither counts as a missed day.
+- **Rest day:** one day on which no habits are required. Modes that need a wallet session still do, and apps that wait for a chosen habit open.
+- **Vacation:** no habits are required and every app opens, from the first day to the last.
+- Both can start today or later, never in the past, and two cannot overlap. Neither counts as a missed day.
+- Habits stay on Today as optional, and still earn minutes.
+- Ending a break early makes today a normal day again. Days of it that have passed stay a break.
+
+## Journal
+- Optional, and never earns or costs minutes. As many entries as you like, each with the day it was written. A question to start from is offered, never required.
+- Leaving with unsaved words asks first. Putting the app away saves them, because an iPhone may close it.
+- An entry changed on another device is never overwritten; your words stay on the screen to copy.
+- Private to the account, but not end-to-end encrypted. The app says so.
+
+## Your data
+Settings can save one file (JSON) with habits, history, wallet, breaks, journal and app rules. It holds no tokens or device addresses. The app cannot load it back in.
 
 ## How redirection works on iPhone
 1. You add one Shortcuts automation per app, each passing that app's name to one shared shortcut.

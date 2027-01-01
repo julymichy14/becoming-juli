@@ -3,6 +3,31 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 export type Database = {
   public: {
     Tables: {
+      breaks: {
+        Row: {
+          ends_on: string;
+          id: string;
+          kind: string;
+          starts_on: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          ends_on: string;
+          id: string;
+          kind: string;
+          starts_on: string;
+          user_id: string;
+        };
+        Update: {
+          ends_on?: string;
+          id?: string;
+          kind?: string;
+          starts_on?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
       focus_timers: {
         Row: {
           day: string;
@@ -248,6 +273,40 @@ export type Database = {
         };
         Relationships: [];
       };
+      journal_entries: {
+        Row: {
+          body: string;
+          created_at: string;
+          day: string;
+          id: string;
+          prompt: string;
+          updated_at: string;
+          user_id: string;
+          version: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          body: string;
+          created_at?: string;
+          day: string;
+          id: string;
+          prompt?: string;
+          updated_at?: string;
+          user_id: string;
+          version: string;
+        };
+        Update: {
+          body?: string;
+          created_at?: string;
+          day?: string;
+          id?: string;
+          prompt?: string;
+          updated_at?: string;
+          user_id?: string;
+          version?: string;
+        };
+        Relationships: [];
+      };
       profiles: {
         Row: {
           created_at: string;
@@ -433,15 +492,29 @@ export type Database = {
           target_minutes: number;
         }[];
       };
+      delete_entry: { Args: { p_id: string }; Returns: undefined };
       delete_habit: { Args: { p_id: string }; Returns: undefined };
       disconnect_device: { Args: { p_id: string }; Returns: undefined };
+      end_break: { Args: { p_id: string }; Returns: undefined };
       end_session: { Args: { p_id: string }; Returns: undefined };
       ensure_today: { Args: Record<PropertyKey, never>; Returns: string };
+      export_my_data: { Args: Record<PropertyKey, never>; Returns: Json };
       gate_status: { Args: { p_app: string; p_token: string }; Returns: Json };
       open_anyway: { Args: { p_code: string }; Returns: boolean };
       pause_timer: { Args: { p_day: string; p_id: string }; Returns: undefined };
       remove_push_device: { Args: { p_endpoint: string }; Returns: undefined };
       resume_timer: { Args: { p_day: string; p_id: string }; Returns: undefined };
+      save_entry: {
+        Args: {
+          p_body: string;
+          p_id: string;
+          p_is_new: boolean;
+          p_known: string[];
+          p_prompt: string;
+          p_version: string;
+        };
+        Returns: undefined;
+      };
       save_gate_app: { Args: { p_app: string; p_habit_ids?: string[]; p_mode: string }; Returns: undefined };
       save_habit: {
         Args: {
@@ -468,6 +541,10 @@ export type Database = {
       };
       start_timer: { Args: { p_day: string; p_id: string }; Returns: undefined };
       stop_timer: { Args: { p_day: string; p_id: string }; Returns: undefined };
+      take_break: {
+        Args: { p_ends_on: string; p_id: string; p_kind: string; p_starts_on: string };
+        Returns: undefined;
+      };
       undo_completion: { Args: { p_day: string; p_id: string }; Returns: undefined };
       wallet_today: {
         Args: Record<PropertyKey, never>;

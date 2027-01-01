@@ -67,6 +67,7 @@ test('from a locked app to an open one, as the shortcut sees it', async ({ page,
   await open(needsSession.page);
   await expect(safari.getByRole('link', { name: 'Open the wallet' })).toBeVisible();
   await page.goto('./#/wallet');
+  await page.getByLabel('Instagram').check();
   await page.getByRole('button', { name: 'Start', exact: true }).click();
   await expect(page.getByRole('timer')).toBeVisible();
   const opened = await askGate(token, 'instagram');
@@ -74,6 +75,10 @@ test('from a locked app to an open one, as the shortcut sees it', async ({ page,
   expect((await askGate(token, 'instagram')).remind_at).toBeUndefined();
   expect(opened.answer).toBe('allow');
   expect(Date.parse(opened.remind_at ?? '')).toBeGreaterThan(Date.now());
+  const other = await askGate(token, 'tiktok'); // not chosen
+  await open(other.page);
+  await expect(safari.getByText('Your session is for other apps.')).toBeVisible();
+  await expectAccessible(safari);
   await safari.close();
 
   // Removing the connection

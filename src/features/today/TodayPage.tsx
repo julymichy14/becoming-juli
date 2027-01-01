@@ -4,6 +4,7 @@ import { Page } from '../../components/Page';
 import { QueryNotice } from '../../components/QueryNotice';
 import { RowLink } from '../../components/RowLink';
 import { formatDay, fromDay } from '../../lib/dates';
+import { describeBreak, useBreaks } from '../breaks/useBreaks';
 import { TimeLeft } from '../focus/TimeLeft';
 import { useTodaysHabits } from '../habits/useHabits';
 import { TodayHabit } from './TodayHabit';
@@ -14,6 +15,7 @@ export type RowNote = { name: string; draft?: string; problem?: string };
 
 export function TodayPage() {
   const today = useTodaysHabits();
+  const breaks = useBreaks();
   const [notes, setNotes] = useState<Record<string, RowNote>>({});
 
   if (!today.data) {
@@ -31,7 +33,9 @@ export function TodayPage() {
       ? 'A clear page for today'
       : done === habits.length
         ? 'Everything is in bloom'
-        : 'Your habits for today';
+        : breaks.data?.now
+          ? 'Nothing is asked of you today'
+          : 'Your habits for today';
   const leftBehind = Object.entries(notes).filter(
     ([id, note]) => (note.problem || note.draft?.trim()) && !habits.some((habit) => habit.habit_id === id),
   );
@@ -86,6 +90,11 @@ export function TodayPage() {
           </ul>
         </>
       )}
+      <RowLink
+        to="/breaks"
+        title={breaks.data?.now ? describeBreak(breaks.data.now) : 'Take a break'}
+        detail={breaks.data?.now ? 'Change it, or plan another.' : 'Plan a rest day or a vacation.'}
+      />
       <RowLink to="/journal" title="Journal" detail="A few lines about your day, only if you want to." />
     </Page>
   );

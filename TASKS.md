@@ -83,4 +83,18 @@
 - [x] Code and security review: 5 findings, all fixed
 - [x] Owner approved updating the online database and the live site
 - [x] Migration applied online and compared with the tested one
-- [ ] Shortcut and automations set up on the owner's iPhone, and the full check passes
+- [x] Shortcut and automations set up on the owner's iPhone: all five apps and a session work
+
+## Phase 7
+- [x] Every session opens only the chosen apps (owner's choice)
+- [x] Rest days and vacations, with access tests
+- [x] Journal: write, change, delete, with protection against losing words
+- [x] Download my data, moved up from Phase 8
+- [x] Code and security review: 9 findings, all handled
+- [x] Owner approved updating the online database and the live site
+- [x] Migration applied online and compared with the tested one
+- [ ] Owner fully closes and reopens the installed app, because the old version cannot start a session any more
+- [ ] Owner checks it on iPhone
+
+## Next
+- New look: make the design richer and more beautiful (owner's wish), before the Growth charts

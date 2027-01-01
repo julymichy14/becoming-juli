@@ -24,7 +24,7 @@ export function SessionRunning({ session, offline }: { session: Session; offline
       ) : (
         <>
           <p>
-            {session.isCreator && `For ${session.apps.map((app) => appNames.get(app) ?? app).join(', ')}. `}
+            {session.apps.length > 0 && `For ${session.apps.map((app) => appNames.get(app) ?? app).join(', ')}. `}
             Nothing closes when this ends. Stopping is your choice.
           </p>
           <Button

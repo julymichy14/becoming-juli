@@ -1,7 +1,18 @@
 import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const pages = ['today', 'habits', 'wallet', 'growth', 'journal', 'settings', 'gate?app=tiktok', 'missing'];
+const pages = [
+  'today',
+  'habits',
+  'wallet',
+  'growth',
+  'journal',
+  'journal/new',
+  'breaks',
+  'settings',
+  'gate?app=tiktok',
+  'missing',
+];
 
 for (const path of pages) {
   test(`${path}: accessible, and never scrolls sideways`, async ({ page }) => {

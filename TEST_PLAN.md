@@ -61,13 +61,20 @@ Part B, using a temporary page, since removed:
 - [ ] Turn it off: no message
 
 ## Gate checklist (Phase 6)
-- [ ] The guide's action names match the iPhone
-- [ ] Instagram with habits open: redirected, and the page says habits come first
-- [ ] Habits done, no session: redirected, and the page offers the wallet
-- [ ] Session running: Instagram stays open, and one reminder with the right time is added
+- [x] The guide's action names match the iPhone
+- [x] Instagram with habits open: redirected, and the page says habits come first
+- [x] Habits done, no session: redirected, and the page offers the wallet
+- [x] Session running: Instagram stays open, and one reminder with the right time is added
 - [ ] The reminder opens the pause page, and no silent message comes as well
 - [ ] WhatsApp: waits for its habit, "Open anyway" works for 5 minutes, then it waits again
 - [ ] No connection: the app stays open
+
+## Journal and breaks checklist (Phase 7)
+- [ ] Session for one app only: it opens, another app shows that the session is for other apps
+- [ ] Rest day: WhatsApp opens, Instagram still asks for a session
+- [ ] Vacation: every app opens; ending it brings the rules back
+- [ ] Journal: type, switch to another app, come back: the words are there
+- [ ] Download my data on iPhone: the file can be saved
 
 ## Full check (Phase 6)
 Session end: with both automations on, stay in Instagram until the session ends → pause page opens → return to Instagram by its icon, the app switcher and the back link → each one redirects.
