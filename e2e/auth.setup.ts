@@ -9,5 +9,8 @@ setup('sign in', async ({ page }) => {
   await page.getByLabel('Password').fill(password);
   await page.getByRole('button', { name: 'Sign in' }).click();
   await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible();
+  // Keep the garden still in the other tests: on a slow computer the walking animals make them slow too.
+  // garden.spec.ts tests the moving garden.
+  await page.evaluate(() => localStorage.setItem('still-garden', 'yes'));
   await page.context().storageState({ path: 'e2e/.auth/session.json' });
 });

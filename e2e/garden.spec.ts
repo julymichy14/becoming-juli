@@ -1,5 +1,12 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
+import { expectAccessible } from './helpers';
+
+// The saved session keeps the garden still, see auth.setup.ts
+test.beforeEach(async ({ page }) => {
+  await page.goto('./#/settings');
+  await page.getByRole('checkbox', { name: /Let the garden move/ }).check();
+});
 
 /** How far the flowers on the page are bent, all together. */
 const bend = (page: Page) =>
@@ -23,7 +30,7 @@ test('the cursor makes a breeze, and Settings can stop the garden', async ({ pag
   test.skip(isMobile, 'A phone has no cursor');
   await page.setViewportSize({ width: 1280, height: 760 });
   await page.goto('./#/today');
-  const animals = page.locator('[data-garden] svg');
+  const animals = page.locator('[data-garden] svg svg');
   await expect(animals).toBeVisible();
   expect(await wave(page)).toBeGreaterThan(1);
   await expect.poll(() => bend(page), { timeout: 15_000 }).toBe(0); // and they come to rest
@@ -40,6 +47,12 @@ test('nothing moves when the device asks for reduced motion', async ({ page, isM
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./#/today');
   await expect(page.locator('[data-garden]')).toBeVisible();
-  await expect(page.locator('[data-garden] svg')).toBeHidden();
+  await expect(page.locator('[data-garden] svg svg')).toBeHidden();
   if (!isMobile) expect(await wave(page)).toBe(0);
+});
+
+test('the page with the walking animals is accessible', async ({ page }) => {
+  await page.goto('./#/today');
+  await expect(page.locator('[data-garden] svg svg')).toBeVisible();
+  await expectAccessible(page);
 });

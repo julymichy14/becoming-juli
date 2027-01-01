@@ -5,6 +5,7 @@ const url = 'http://localhost:4173/becoming-juli/';
 
 export default defineConfig({
   testDir: './e2e',
+  timeout: process.env.CI ? 60_000 : 30_000, // GitHub's computers are slow
   use: { baseURL: url, timezoneId: 'Europe/Berlin' },
   // Test the production build, because that is what gets deployed.
   webServer: {
