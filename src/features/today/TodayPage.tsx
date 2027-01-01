@@ -5,6 +5,7 @@ import { QueryNotice } from '../../components/QueryNotice';
 import { RowLink } from '../../components/RowLink';
 import { daysBetween, formatDay, formatWeek, fromDay } from '../../lib/dates';
 import { describeBreak, useBreaks } from '../breaks/useBreaks';
+import { useChurch } from '../church/useChurch';
 import { ColorTask } from '../color/ColorTask';
 import { useColorToday } from '../color/useColor';
 import { Agenda } from '../day/Agenda';
@@ -27,6 +28,7 @@ export function TodayPage() {
   const breaks = useBreaks();
   const profile = useProfile();
   const color = useColorToday().data;
+  const church = useChurch().data;
   const letter = useLetters().data?.[0];
   const holds = useHolds().data ?? [];
   const priorities = usePriorities(today.data?.day).data ?? [];
@@ -51,6 +53,15 @@ export function TodayPage() {
           ? 'Nothing is asked of you today'
           : 'Your habits for today';
   const verse = verseFor(day);
+  // At the top while it goes on and on Sundays before 18:00, otherwise among the other rows
+  const churchFirst = Boolean(church?.until) || (fromDay(day).getDay() === 0 && church?.late === false);
+  const churchRow = (
+    <RowLink
+      to="/church"
+      title="Church time"
+      detail={church?.until ? 'Your apps wait until 18:00.' : 'Let your apps wait until 18:00.'}
+    />
+  );
   const leftBehind = Object.entries(notes).filter(
     ([id, note]) => (note.problem || note.draft?.trim()) && !habits.some((habit) => habit.habit_id === id),
   );
@@ -96,6 +107,7 @@ export function TodayPage() {
       {timer && timer.day !== day && (
         <RowLink to={`/focus/${timer.habitId}/${timer.day}`} title={timer.name} detail={<TimeLeft timer={timer} />} />
       )}
+      {churchFirst && churchRow}
       <ColorTask day={day} />
       <Agenda title="What matters today" priorities={priorities} />
       {habits.length === 0 ? (
@@ -139,6 +151,7 @@ export function TodayPage() {
         title={breaks.data?.now ? describeBreak(breaks.data.now) : 'Take a break'}
         detail={breaks.data?.now ? 'Change it, or plan another.' : 'Plan a rest day or a vacation.'}
       />
+      {!churchFirst && churchRow}
       {color && !color.started && (
         <RowLink to="/color" title="My Year in Color" detail="One color and a few words, every evening at 21:00." />
       )}

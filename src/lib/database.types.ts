@@ -19,6 +19,20 @@ export type Database = {
                   Relationships: [
                     
                   ]
+                },"church_locks": {
+                  Row: {
+                    "ends_at": string,"started_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "ends_at": string,"started_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "ends_at"?: string,"started_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"color_days": {
                   Row: {
                     "created_at": string,"day": string,"grateful": string | null,"mood": string,"note": string,"user_id": string
@@ -123,14 +137,14 @@ isOneToOne: false
                   ]
                 },"gate_passes": {
                   Row: {
-                    "app": string,"code_hash": string,"created_at": string,"open_until": string | null,"user_id": string
+                    "app": string,"code_hash": string,"created_at": string,"open_until": string | null,"pause_opened_at": string | null,"reminded_at": string | null,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "app": string,"code_hash": string,"created_at"?: string,"open_until"?: string | null,"user_id": string
+                    "app": string,"code_hash": string,"created_at"?: string,"open_until"?: string | null,"pause_opened_at"?: string | null,"reminded_at"?: string | null,"user_id": string
                   }
                   Update: {
-                    "app"?: string,"code_hash"?: string,"created_at"?: string,"open_until"?: string | null,"user_id"?: string
+                    "app"?: string,"code_hash"?: string,"created_at"?: string,"open_until"?: string | null,"pause_opened_at"?: string | null,"reminded_at"?: string | null,"user_id"?: string
                   }
                   Relationships: [
                     
@@ -346,6 +360,11 @@ isOneToOne: false
 "check_priority":
 { Args: { "p_done": boolean,"p_id": string }; Returns: undefined
                            },
+"church_now":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "late": boolean,"undo_until": string,"until": string
+            }[]
+                           },
 "claim_ended_sessions":
 { Args: Record<PropertyKey, never>; Returns: {
               "endpoint": string
@@ -506,6 +525,9 @@ isOneToOne: false
 "set_journal_key":
 { Args: { "p_key": string }; Returns: undefined
                            },
+"start_church":
+{ Args: Record<PropertyKey, never>; Returns: undefined
+                           },
 "start_color":
 { Args: Record<PropertyKey, never>; Returns: undefined
                            },
@@ -523,6 +545,9 @@ isOneToOne: false
                            },
 "take_break":
 { Args: { "p_ends_on": string,"p_id": string,"p_kind": string,"p_starts_on": string }; Returns: undefined
+                           },
+"undo_church":
+{ Args: Record<PropertyKey, never>; Returns: undefined
                            },
 "undo_completion":
 { Args: { "p_day": string,"p_id": string }; Returns: undefined

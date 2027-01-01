@@ -184,3 +184,12 @@ Offline sync, other notifications such as habit reminders, "X times a week" sche
 - "Only for a while" gives a habit a first and a last day. Afterwards it stays in the list as "Over", with its history.
 - A habit belongs to its day. If that day ends without it, it comes back on the next planned day and is not carried over.
 - On other days it is not in Today, holds nothing and counts nowhere.
+
+## Church time (Phase 17)
+- You start it yourself, before 18:00. Until 18:00 of that day every connected app is redirected, also apps that are always free, and also on rest days and vacations. Then the usual rules are back.
+- A running session ends and its whole minutes go back to the wallet. No session can start.
+- It can be undone for 5 minutes. After that it stays until 18:00.
+- WhatsApp: "Open anyway" for 5 minutes, then 10 minutes of waiting, as often as needed. The pause page says from when.
+- Redirection happens when an app opens. For WhatsApp left open, the shortcut adds the same reminder as for a session, rounded up to a whole minute, and it opens the pause page.
+- Order at the gate: My Year in Color, then a habit that holds the app, then church time. So a missing color or a held WhatsApp still has no "Open anyway".
+- As with all redirection, it is a pause you chose: Shortcuts can be turned off, and phone calls are never affected.

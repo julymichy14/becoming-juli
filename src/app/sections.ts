@@ -50,6 +50,7 @@ export function pagesIn(section: Section, today: string): { to: string; name: st
         { to: '/day', name: 'My day', begins: '/day/' },
         { to: '/color', name: 'Year in Color' },
         { to: '/breaks', name: 'Breaks' },
+        { to: '/church', name: 'Church' },
       ];
     case 'growth':
       return [

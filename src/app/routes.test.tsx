@@ -84,6 +84,7 @@ test.each([
   ['/journal/key', 'A key for your journal', 'Journal key'],
   ['/color', 'My Year in Color', 'My Year in Color'],
   ['/breaks', 'Rest is part of it', 'Breaks'],
+  ['/church', 'Be here for a while', 'Church time'],
   ['/settings', 'Settings', 'Settings'],
   ['/apps', 'What comes before each app', 'Your apps'],
   ['/connect', 'Connect your iPhone', 'Connect your iPhone'],
@@ -115,6 +116,18 @@ describe('gate', () => {
     open('/gate?needs=color');
     expect(screen.getByRole('heading', { name: 'Your day is waiting for its color' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Color the day' })).toHaveAttribute('href', '/color');
+  });
+
+  test('during church time it says when WhatsApp can be opened again', () => {
+    open('/gate?app=whatsapp&needs=church&again=11:45');
+    expect(screen.getByText('It is church time until 18:00. Be here for a while.')).toBeInTheDocument();
+    expect(screen.getByText(/From 11:45 you can open WhatsApp/)).toBeInTheDocument();
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+  });
+
+  test('and only if it is a time', () => {
+    open('/gate?app=whatsapp&needs=church&again=call+me');
+    expect(screen.queryByText(/call me/)).not.toBeInTheDocument();
   });
 
   test('says that a session is over', () => {

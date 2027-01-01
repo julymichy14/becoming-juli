@@ -22,7 +22,7 @@ test('from a locked app to an open one, as the shortcut sees it', async ({ page,
   await page.getByLabel('Devotional').check();
   await expectAccessible(page);
   await page.getByRole('button', { name: 'Save for WhatsApp' }).click();
-  await expect(page.getByRole('button', { name: 'Save for WhatsApp' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Cancel' })).toHaveCount(0); // it stays until the rule is saved
   await page.reload();
   await expect(page.getByLabel('Devotional')).toBeChecked();
 

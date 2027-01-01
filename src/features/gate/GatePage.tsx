@@ -18,6 +18,8 @@ export function GatePage() {
   const app = appNames.get(params.get('app') ?? '');
   const name = app ?? 'That app';
   const pass = params.get('pass') ?? '';
+  const church = params.get('needs') === 'church';
+  const again = church && app ? /^\d\d:\d\d$/.exec(params.get('again') ?? '')?.[0] : undefined;
   const { heading, text, to, action } = describe(name, params, Boolean(app));
 
   const count = usePriorityCount().data;
@@ -32,7 +34,12 @@ export function GatePage() {
       <div>
         <h1>{heading}</h1>
         <p className={styles.text}>{text}</p>
-        {count && count.total > 0 && (
+        {again && (
+          <p className={styles.agenda}>
+            From {again} you can open {app} for 5 minutes again, if something is urgent. Phone calls always work.
+          </p>
+        )}
+        {!church && count && count.total > 0 && (
           <p className={styles.agenda}>
             {count.open === 0 ? (
               'Everything you planned for today is done.'
@@ -83,6 +90,13 @@ function describe(name: string, params: URLSearchParams, known: boolean) {
         heading: known ? heading : 'One habit comes first',
         text: 'You chose a habit that has to be done first. Today shows which one.',
         ...today,
+      };
+    case 'church':
+      return {
+        heading,
+        text: 'It is church time until 18:00. Be here for a while.',
+        to: '/church',
+        action: 'Church time',
       };
     case 'session':
       return {

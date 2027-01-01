@@ -1,5 +1,6 @@
 import { Navigate, type RouteObject } from 'react-router';
 import { RequireAccount } from '../features/auth/RequireAccount';
+import { ChurchPage } from '../features/church/ChurchPage';
 import { ColorPage } from '../features/color/ColorPage';
 import { DayPage } from '../features/day/DayPage';
 import { EveningPage } from '../features/day/EveningPage';
@@ -64,6 +65,7 @@ export const routes: RouteObject[] = [
       { path: '/day/evening', element: <EveningPage /> },
       { path: '/color', element: <ColorPage /> },
       { path: '/breaks', element: <BreaksPage /> },
+      { path: '/church', element: <ChurchPage /> },
       { path: '/apps', element: <AppsPage /> },
       { path: '/connect', element: <ConnectPage /> },
       { path: '/settings', element: <SettingsPage /> },

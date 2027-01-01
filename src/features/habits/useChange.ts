@@ -51,6 +51,12 @@ export function describeChangeError(error: unknown) {
       return 'This sheet was changed on another device. Copy your words, then open the page again.';
     case 'color_first':
       return 'Color the day first, in My Year in Color.';
+    case 'church_time':
+      return 'It is church time until 18:00. Your minutes wait for you.';
+    case 'church_late':
+      return 'It is past 18:00, so church time is over for today.';
+    case 'church_firm':
+      return 'The 5 minutes to undo it have passed. It goes on until 18:00.';
     case 'color_early':
       return 'That day gets its color at 21:00.';
     case 'grateful_needed':

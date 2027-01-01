@@ -141,3 +141,9 @@ On the iPhone:
 ## How often checklist (Phase 16)
 - [ ] iPhone: the menus and date fields are easy to use
 - [ ] The Monthly Review is in Today on the first Monday, and not on the day before or after
+
+## Church time checklist (Phase 17)
+- [ ] iPhone: after starting it, Instagram and WhatsApp open the pause page
+- [ ] WhatsApp opens for 5 minutes. Left open, the reminder brings the pause page
+- [ ] Right after that, the pause page says from when it can be opened again
+- [ ] After 18:00 the usual rules are back

@@ -143,3 +143,28 @@ test('priorities come from Claude by paste, and notes only go along when you say
   await copy.click();
   await expect.poll(() => page.title()).toContain('A private thought');
 });
+
+test('priorities written quickly are all kept, and words that were not saved come back', async ({ page }, info) => {
+  await signInToNewAccount(page, info, 'quick');
+  await page.goto('./#/day');
+  const field = page.getByLabel('Add a priority');
+  const add = page.getByRole('button', { name: 'Add', exact: true });
+  await page.route('**/rpc/add_priority', async (route) => {
+    await new Promise((done) => setTimeout(done, 1000)); // a slow connection
+    await route.continue();
+  });
+  for (const words of ['Edit the reel', 'Study']) {
+    await field.fill(words);
+    await add.click();
+  }
+  await field.fill('Call home');
+  await expect(page.getByRole('checkbox', { name: 'Edit the reel' })).toBeVisible();
+  await expect(page.getByRole('checkbox', { name: 'Study' })).toBeVisible();
+  await expect(field).toHaveValue('Call home');
+
+  await page.unroute('**/rpc/add_priority');
+  await page.route('**/rpc/add_priority', (route) => route.abort());
+  await add.click();
+  await expect(page.getByRole('alert')).toContainText('“Call home”');
+  await expect(field).toHaveValue('Call home');
+});

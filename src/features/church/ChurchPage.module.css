@@ -1,0 +1,16 @@
+.church {
+  display: grid;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.church h2 {
+  margin-top: 14px;
+  padding-top: 20px;
+  border-top: 1.5px dashed var(--rule);
+}
+
+.church .now {
+  font-size: 1.1875rem;
+  font-weight: 600;
+}

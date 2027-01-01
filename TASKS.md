@@ -213,5 +213,14 @@ Later, if pasting is annoying: a private connector, so Claude can add priorities
 - [ ] Owner tries it
 - [x] Owner approves updating the online database and the live site
 
+## Phase 17: Church time (approved, being built)
+- [x] One button: every connected app waits until 18:00 of that day, and a running session ends with its whole minutes back
+- [x] WhatsApp opens for 5 minutes when something is urgent, then waits 10 minutes before the next time
+- [x] The reminder that ends a session also ends those 5 minutes, with the same shortcut
+- [x] A tap by mistake can be undone for 5 minutes
+- [x] Fixed on the way: a second priority written quickly in My day was lost while the first was being saved
+- [ ] Owner tries it
+- [ ] Owner approves updating the online database and the live site
+
 ## Next
 - Ideas to choose from: vision board, letters to my future self, seasonal themes, photo memories

@@ -49,20 +49,21 @@ export function DayPage() {
 
 function AddPriority({ day }: { day: string }) {
   const add = useAddPriority();
-  const [id, setId] = useState(() => crypto.randomUUID()); // kept until it is saved, so a retry adds it once
-  const [words, setWords] = useState('');
+  // The id stays with its words, so a retry after a lost reply adds them once
+  const [draft, setDraft] = useState(() => ({ id: crypto.randomUUID() as string, words: '' }));
   const [error, setError] = useState('');
 
   async function submit(event: FormEvent) {
     event.preventDefault();
-    if (add.isPending || !words.trim()) return;
+    if (!draft.words.trim()) return;
     setError('');
+    // Empty at once, not after saving: by then you may be writing the next one
+    setDraft({ id: crypto.randomUUID(), words: '' });
     try {
-      await add.mutateAsync({ id, day, words });
-      setId(crypto.randomUUID());
-      setWords('');
+      await add.mutateAsync({ ...draft, day });
     } catch (e) {
-      setError(describeChangeError(e));
+      setDraft((now) => (now.words.trim() ? now : draft));
+      setError(`“${draft.words.trim()}”: ${describeChangeError(e)}`);
     }
   }
 
@@ -73,8 +74,8 @@ function AddPriority({ day }: { day: string }) {
         maxLength={200}
         autoComplete="off"
         enterKeyHint="done"
-        value={words}
-        onChange={(event) => setWords(event.target.value)}
+        value={draft.words}
+        onChange={(event) => setDraft({ ...draft, words: event.target.value })}
       />
       <Button type="submit" variant="pill">
         Add
