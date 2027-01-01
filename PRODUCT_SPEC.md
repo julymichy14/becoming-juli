@@ -28,6 +28,7 @@ Help one person choose intentional growth before scrolling. The first version ha
 - The wallet starts at zero: habits finished before it existed earn nothing.
 - Undoing a habit takes its minutes back. If they are already spent, it stays done.
 - One session at a time, on all devices together.
+- **No session starts before today's required habits are done** (owner's choice), for social media and for creating. With no required habits today, sessions are open.
 - Editable starting values: 60-minute daily limit, 60-minute rollover cap, 10-minute reward.
 - Minutes are "minutes you set aside", never a measurement of use.
 
@@ -54,6 +55,8 @@ A default mode applies to every app, and each app can override it.
 | Specific Habits | The habits you picked for that app are done |
 | Free | Always |
 
+**Owner's setup for Phase 6:** Instagram, TikTok, Pinterest and YouTube use Strict. WhatsApp uses Specific Habits with one chosen habit, and needs no minutes.
+
 **Specific Habits** is chosen per app and ignores the wallet. Example: a messaging app opens once a habit you picked is done.
 - If none of the picked habits is scheduled today, the app opens.
 - If a picked habit is paused, archived or deleted, it no longer counts. If none are left, the app opens.
@@ -63,7 +66,7 @@ A default mode applies to every app, and each app can override it.
 ## Creator Mode
 Start a session with a purpose, a duration and the apps you need. From Phase 6, those apps open until it ends. Sessions also have their own list on the wallet page.
 
-**Owner's choice:** it starts only when today's required habits are done, and it costs minutes and counts toward the daily limit like any session.
+**Owner's choice:** like every session, it waits for today's required habits. It costs minutes and counts toward the daily limit like any session.
 
 It records an intention. The app says plainly that it cannot tell creating from scrolling.
 

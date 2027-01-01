@@ -65,7 +65,9 @@
 - [ ] Session-end notification, optional and quiet
 - [x] Owner approved updating the online database and the live site with the wallet
 - [x] Migration applied online and compared with the tested one
-- [ ] Wallet checked on iPhone and Mac
+- [x] Wallet checked by the owner: everything asked for worked
+- [x] Social media sessions also wait for required habits (owner's choice)
+- [x] Owner approved publishing that change; applied online and compared
 
 ## Needed from the owner
 - Before Phase 6: decide on "Open anyway for 5 minutes"

@@ -17,6 +17,15 @@ export function SessionForm({ wallet }: { wallet: WalletData }) {
   const { balance, spent_today, daily_limit, required_left } = wallet;
   const available = Math.min(balance, daily_limit - spent_today);
 
+  if (required_left > 0) {
+    return (
+      <RowLink
+        to="/today"
+        title="Today’s habits"
+        detail={`Finish the required ones first, then you can set minutes aside. ${required_left} to go.`}
+      />
+    );
+  }
   if (balance <= 0) {
     return <RowLink to="/today" title="Today’s habits" detail="Finish one to add its minutes here." />;
   }
@@ -63,19 +72,11 @@ export function SessionForm({ wallet }: { wallet: WalletData }) {
           <span>Social media</span>
         </label>
         <label className={formStyles.option}>
-          <input
-            type="radio"
-            name="kind"
-            checked={creating}
-            disabled={required_left > 0 && !creating}
-            onChange={() => setCreating(true)}
-          />
+          <input type="radio" name="kind" checked={creating} onChange={() => setCreating(true)} />
           <span>
             Creating something
             <small>
-              {required_left > 0
-                ? `Opens when today’s required habits are done. ${required_left} to go.`
-                : 'Say what you want to make. The app cannot tell creating from scrolling, so this is a promise to yourself.'}
+              Say what you want to make. The app cannot tell creating from scrolling, so this is a promise to yourself.
             </small>
           </span>
         </label>

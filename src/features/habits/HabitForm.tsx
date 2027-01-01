@@ -134,7 +134,7 @@ export function HabitForm({ habit }: { habit?: Habit }) {
           <input type="checkbox" name="required" defaultChecked={habit?.required ?? true} />
           <span>
             Required
-            <small>Once redirection is set up, required habits come before your apps. Optional ones never do.</small>
+            <small>Required habits come before setting minutes aside. Optional ones never do.</small>
           </span>
         </label>
       </fieldset>

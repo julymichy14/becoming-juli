@@ -48,9 +48,9 @@ Part B, using a temporary page, since removed:
 - [ ] Nothing rings at the end
 
 ## Wallet checklist (Phase 5)
-- [ ] Finish a habit: its minutes appear in the wallet
-- [ ] Start a session, end it early: whole unused minutes come back
-- [ ] Start on iPhone: the Mac shows the same session
+- [x] Finish a habit: its minutes appear in the wallet
+- [x] Start a session, end it early: whole unused minutes come back
+- [x] Start on iPhone: the Mac shows the same session
 - [ ] The next morning: the balance is at most the carry-over cap, and the daily limit starts over
 
 ## Full check (Phase 6)

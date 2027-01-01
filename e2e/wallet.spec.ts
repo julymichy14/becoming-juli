@@ -58,14 +58,16 @@ test('a session that runs out gives the form back', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Today’s habits' })).toBeVisible({ timeout: 10_000 });
 });
 
-test('creating waits for required habits, then needs a purpose and an app', async ({ page }) => {
+test('every session waits for required habits, and creating needs a purpose and an app', async ({ page }) => {
   await addHabit(page, 'Draw');
   await page.goto('./#/today');
   await page.getByRole('button', { name: 'Mark done: Read' }).click();
   await expect(page.getByRole('status')).toHaveText('1 of 2 done');
   await page.goto('./#/wallet');
   await expect(page.getByText('1 to go.')).toBeVisible();
-  await expect(page.getByLabel('Creating something')).toBeDisabled();
+  await expect(page.getByText('10 min', { exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Start', exact: true })).toHaveCount(0);
+  await expectAccessible(page);
   await page.goto('./#/today');
   await page.getByRole('button', { name: 'Mark done: Draw' }).click();
   await expect(page.getByRole('status')).toHaveText('2 of 2 done');

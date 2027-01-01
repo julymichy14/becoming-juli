@@ -1,6 +1,6 @@
 -- Run with: npm run test:db. Everything is rolled back at the end.
 begin;
-select plan(58);
+select plan(59);
 
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-00000000000a', 'a@example.test'),
@@ -134,6 +134,8 @@ select throws_ok(format($$ select public.start_session(%L, 'creator', 5, 'Post a
 select pg_temp.save(:must, 'Devotional', 10, needed => true);
 select throws_ok(format($$ select public.start_session(%L, 'creator', 5, 'Post a reel', '{instagram}') $$, :s3), 'P0001', 'habits_first',
   'required habits come before creating');
+select throws_ok(format($$ select public.start_session(%L, 'leisure', 5) $$, :s3), 'P0001', 'habits_first',
+  'and before social media');
 select pg_temp.finish(:must);
 select public.start_session(:s3, 'creator', 5, ' Post a reel ', '{instagram}');
 select results_eq('select purpose, apps, round(seconds_left) from public.current_session()',
