@@ -171,14 +171,14 @@ isOneToOne: false
                   ]
                 },"habits": {
                   Row: {
-                    "category": string,"created_at": string,"description": string,"duration_minutes": number,"hold_apps": (string)[],"hold_from": string | null,"hold_habits": (string)[],"hold_minutes": boolean,"hold_on_breaks": boolean,"id": string,"name": string,"plant": string,"required": boolean,"reward_minutes": number,"status": string,"updated_at": string,"user_id": string,"verification": string,"weekdays": (number)[]
+                    "category": string,"created_at": string,"description": string,"duration_minutes": number,"ends_on": string | null,"hold_apps": (string)[],"hold_from": string | null,"hold_habits": (string)[],"hold_minutes": boolean,"hold_on_breaks": boolean,"id": string,"name": string,"plant": string,"repeat_day": number | null,"repeat_every": number | null,"repeat_month": number | null,"repeat_week": number | null,"repeats": string,"required": boolean,"reward_minutes": number,"starts_on": string | null,"status": string,"updated_at": string,"user_id": string,"verification": string,"weekdays": (number)[]
                   }
                   ComputedFields: never
                   Insert: {
-                    "category"?: string,"created_at"?: string,"description"?: string,"duration_minutes": number,"hold_apps"?: (string)[],"hold_from"?: string | null,"hold_habits"?: (string)[],"hold_minutes"?: boolean,"hold_on_breaks"?: boolean,"id"?: string,"name": string,"plant": string,"required": boolean,"reward_minutes": number,"status"?: string,"updated_at"?: string,"user_id": string,"verification": string,"weekdays": (number)[]
+                    "category"?: string,"created_at"?: string,"description"?: string,"duration_minutes": number,"ends_on"?: string | null,"hold_apps"?: (string)[],"hold_from"?: string | null,"hold_habits"?: (string)[],"hold_minutes"?: boolean,"hold_on_breaks"?: boolean,"id"?: string,"name": string,"plant": string,"repeat_day"?: number | null,"repeat_every"?: number | null,"repeat_month"?: number | null,"repeat_week"?: number | null,"repeats"?: string,"required": boolean,"reward_minutes": number,"starts_on"?: string | null,"status"?: string,"updated_at"?: string,"user_id": string,"verification": string,"weekdays": (number)[]
                   }
                   Update: {
-                    "category"?: string,"created_at"?: string,"description"?: string,"duration_minutes"?: number,"hold_apps"?: (string)[],"hold_from"?: string | null,"hold_habits"?: (string)[],"hold_minutes"?: boolean,"hold_on_breaks"?: boolean,"id"?: string,"name"?: string,"plant"?: string,"required"?: boolean,"reward_minutes"?: number,"status"?: string,"updated_at"?: string,"user_id"?: string,"verification"?: string,"weekdays"?: (number)[]
+                    "category"?: string,"created_at"?: string,"description"?: string,"duration_minutes"?: number,"ends_on"?: string | null,"hold_apps"?: (string)[],"hold_from"?: string | null,"hold_habits"?: (string)[],"hold_minutes"?: boolean,"hold_on_breaks"?: boolean,"id"?: string,"name"?: string,"plant"?: string,"repeat_day"?: number | null,"repeat_every"?: number | null,"repeat_month"?: number | null,"repeat_week"?: number | null,"repeats"?: string,"required"?: boolean,"reward_minutes"?: number,"starts_on"?: string | null,"status"?: string,"updated_at"?: string,"user_id"?: string,"verification"?: string,"weekdays"?: (number)[]
                   }
                   Relationships: [
                     
@@ -450,6 +450,11 @@ isOneToOne: false
 "move_priorities":
 { Args: { "p_day": string,"p_ids": (string)[] }; Returns: undefined
                            },
+"next_days":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "day": string,"habit_id": string
+            }[]
+                           },
 "open_anyway":
 { Args: { "p_code": string }; Returns: boolean
                            },
@@ -484,7 +489,7 @@ isOneToOne: false
 { Args: { "p_app": string,"p_habit_ids"?: (string)[],"p_mode": string }; Returns: undefined
                            },
 "save_habit":
-{ Args: { "p_category"?: string,"p_description"?: string,"p_duration_minutes": number,"p_hold_apps"?: (string)[],"p_hold_from"?: string,"p_hold_habits"?: (string)[],"p_hold_minutes"?: boolean,"p_hold_on_breaks"?: boolean,"p_id": string,"p_is_new"?: boolean,"p_name": string,"p_plant": string,"p_required": boolean,"p_reward_minutes": number,"p_verification": string,"p_weekdays": (number)[] }; Returns: string
+{ Args: { "p_category"?: string,"p_description"?: string,"p_duration_minutes": number,"p_ends_on"?: string,"p_hold_apps"?: (string)[],"p_hold_from"?: string,"p_hold_habits"?: (string)[],"p_hold_minutes"?: boolean,"p_hold_on_breaks"?: boolean,"p_id": string,"p_is_new"?: boolean,"p_name": string,"p_plant": string,"p_repeat_day"?: number,"p_repeat_every"?: number,"p_repeat_month"?: number,"p_repeat_week"?: number,"p_repeats"?: string,"p_required": boolean,"p_reward_minutes": number,"p_starts_on"?: string,"p_verification": string,"p_weekdays": (number)[] }; Returns: string
                            },
 "save_limits":
 { Args: { "p_daily_limit"?: number,"p_rollover_cap"?: number }; Returns: undefined

@@ -137,3 +137,7 @@ On the iPhone:
 - [ ] iPhone: the twelve sentences are easy to answer with one thumb
 - [ ] iPhone: apps stay closed until the color, the words and the gratitude are saved, and then come back
 - [ ] Growth shows this month's gratitude, with the right number
+
+## How often checklist (Phase 16)
+- [ ] iPhone: the menus and date fields are easy to use
+- [ ] The Monthly Review is in Today on the first Monday, and not on the day before or after

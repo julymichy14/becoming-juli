@@ -20,7 +20,7 @@ async function fetchHabits() {
   const { data, error } = await supabase
     .from('habits')
     .select(
-      'id, name, plant, category, description, duration_minutes, weekdays, verification, required, reward_minutes, status, hold_from, hold_apps, hold_habits, hold_minutes, hold_on_breaks',
+      'id, name, plant, category, description, duration_minutes, weekdays, verification, required, reward_minutes, status, hold_from, hold_apps, hold_habits, hold_minutes, hold_on_breaks, repeats, repeat_week, repeat_day, repeat_month, repeat_every, starts_on, ends_on',
     )
     .order('name');
   if (error) throw error;
@@ -53,6 +53,20 @@ async function fetchToday() {
 export function useHabits() {
   const { user } = useAuth();
   return useQuery({ queryKey: ['habits', user?.id], queryFn: fetchHabits });
+}
+
+/** The next day of each habit that does not simply come every week. Empty when it is over. */
+export function useNextDays() {
+  const { user } = useAuth();
+  return useQuery({
+    queryKey: ['habits', user?.id, 'next'],
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc('next_days');
+      if (error) throw error;
+      // The types cannot know that a day can be empty.
+      return new Map((data as { habit_id: string; day: string | null }[]).map(({ habit_id, day }) => [habit_id, day]));
+    },
+  });
 }
 
 export function useTodaysHabits() {

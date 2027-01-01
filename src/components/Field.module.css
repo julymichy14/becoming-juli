@@ -22,3 +22,13 @@
   color: var(--ink-soft);
   font-size: 0.9375rem;
 }
+
+/* Safari draws its own, much lower list button. This one is as tall as the other fields. */
+.select {
+  padding-right: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%2340583f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.5 1.5 4.5 5 4.5-5'/%3E%3C/svg%3E");
+  background-position: right 13px center;
+  background-size: 12px 8px;
+  background-repeat: no-repeat;
+  appearance: none;
+}

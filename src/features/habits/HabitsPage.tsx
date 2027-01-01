@@ -7,8 +7,8 @@ import { Plant } from '../../components/Plant';
 import { QueryNotice } from '../../components/QueryNotice';
 import styles from './HabitsPage.module.css';
 import { starts } from './starts';
-import { describeDays } from './schedule';
-import { plantKind, useHabits, type HabitStatus } from './useHabits';
+import { describePlan, describeNext } from './schedule';
+import { plantKind, useHabits, useNextDays, type HabitStatus } from './useHabits';
 
 const groups: { status: HabitStatus; title: string }[] = [
   { status: 'active', title: 'Growing now' },
@@ -18,6 +18,7 @@ const groups: { status: HabitStatus; title: string }[] = [
 
 export function HabitsPage() {
   const habits = useHabits();
+  const next = useNextDays().data;
 
   return (
     <Page name="Habits" heading="Habits that are entirely yours" note="what you are growing" flower="olive">
@@ -49,7 +50,8 @@ export function HabitsPage() {
                           <span className={styles.name}>{habit.name}</span>
                           <span className={styles.detail}>
                             {[
-                              describeDays(habit.weekdays),
+                              describePlan(habit),
+                              status === 'active' && describeNext(next?.get(habit.id)),
                               `${habit.duration_minutes} min`,
                               habit.required ? 'Required' : 'Optional',
                               habit.category,
@@ -70,7 +72,7 @@ export function HabitsPage() {
             Add a habit
           </Link>
           {starts
-            .filter(({ values }) => !habits.data.some((habit) => habit.verification === values.verification))
+            .filter(({ taken }) => !habits.data.some(taken))
             .map(({ key, title, detail }) => (
               <RowLink key={key} to={`/habits/new?start=${key}`} title={title} detail={detail} />
             ))}

@@ -7,7 +7,8 @@ import { Plant } from '../../components/Plant';
 import { flowers, plantKinds, stages, type PlantKind } from '../../lib/flora';
 import styles from './HabitForm.module.css';
 import { HoldFields } from './HoldFields';
-import { weekdays } from './schedule';
+import { readPlan } from './schedule';
+import { ScheduleFields } from './ScheduleFields';
 import { plantKind, useSaveHabit, type Habit } from './useHabits';
 import { describeChangeError } from './useChange';
 
@@ -32,7 +33,8 @@ export function HabitForm({ habit, start }: { habit?: Habit; start?: HabitStart 
     const text = (name: string) => String(form.get(name) ?? '').trim();
 
     if (!text('name')) return setError('Give your habit a name.');
-    if (!form.has('weekday')) return setError('Choose at least one day.');
+    const plan = readPlan(form);
+    if (typeof plan === 'string') return setError(plan);
     const holds = form.has('holds');
     const holdApps = form.getAll('hold-app').map(String);
     const holdHabits = form.getAll('hold-habit').map(String);
@@ -47,7 +49,7 @@ export function HabitForm({ habit, start }: { habit?: Habit; start?: HabitStart 
         p_name: text('name'),
         p_plant: plant,
         p_duration_minutes: Number(text('duration')),
-        p_weekdays: form.getAll('weekday').map(Number),
+        ...plan,
         p_verification: text('verification'),
         p_required: form.has('required'),
         p_reward_minutes: Number(text('reward')),
@@ -96,23 +98,7 @@ export function HabitForm({ habit, start }: { habit?: Habit; start?: HabitStart 
         </div>
       </fieldset>
 
-      <fieldset className={styles.group}>
-        <legend>Days</legend>
-        <div className={styles.days}>
-          {weekdays.map(({ value, short, long }) => (
-            <label key={value} className={styles.day}>
-              <input
-                type="checkbox"
-                name="weekday"
-                value={value}
-                aria-label={long}
-                defaultChecked={first?.weekdays?.includes(value) ?? true}
-              />
-              {short}
-            </label>
-          ))}
-        </div>
-      </fieldset>
+      <ScheduleFields first={first} />
 
       <Field
         label="How many minutes it takes"

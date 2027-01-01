@@ -1,4 +1,4 @@
-import { useId, type InputHTMLAttributes, type TextareaHTMLAttributes } from 'react';
+import { useId, type InputHTMLAttributes, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
 import styles from './Field.module.css';
 
 type Props = InputHTMLAttributes<HTMLInputElement> & { label: string; hint?: string };
@@ -27,6 +27,19 @@ export function TextArea({ label, ...textarea }: TextAreaProps) {
     <div className={styles.field}>
       <label htmlFor={id}>{label}</label>
       <textarea id={id} rows={3} className={styles.input} {...textarea} />
+    </div>
+  );
+}
+
+type SelectProps = SelectHTMLAttributes<HTMLSelectElement> & { label: string };
+
+/** One choice from a short list, with the phone's own picker. */
+export function Select({ label, ...select }: SelectProps) {
+  const id = useId();
+  return (
+    <div className={styles.field}>
+      <label htmlFor={id}>{label}</label>
+      <select id={id} className={`${styles.input} ${styles.select}`} {...select} />
     </div>
   );
 }

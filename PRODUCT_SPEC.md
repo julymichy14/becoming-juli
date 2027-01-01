@@ -177,3 +177,10 @@ Offline sync, other notifications such as habit reminders, "X times a week" sche
 - This app never talks to Claude and sends it nothing. It shows a message, copies it when you ask, and links to Claude.
 - The morning message has the priorities you already wrote. The evening message has what is done and open, and your notes only if you tick them. The journal, color notes and wallet are never in it.
 - A pasted answer becomes one priority for each line. You see the list and choose before anything is added. A day has room for 10.
+
+## How often a habit comes back (Phase 16)
+- Every week on chosen days; every month on a weekday (first to fourth, or last) or on a date; once a year; or every few days, weeks or months counted from a first day.
+- The 29th, 30th and 31st fall on the last day of a shorter month, so no month is skipped.
+- "Only for a while" gives a habit a first and a last day. Afterwards it stays in the list as "Over", with its history.
+- A habit belongs to its day. If that day ends without it, it comes back on the next planned day and is not carried over.
+- On other days it is not in Today, holds nothing and counts nowhere.

@@ -204,5 +204,14 @@ Later, if pasting is annoying: a private connector, so Claude can add priorities
 - [ ] Owner tries it
 - [ ] Owner approves updating the online database and the live site
 
+## Phase 16: How often a habit comes back (approved, being built)
+- [x] Every week, every month (by weekday or by date), once a year, or every few days, weeks or months
+- [x] A first and a last day, for a challenge or a course
+- [x] One database function decides if a day is planned, so Today, the gate, letters and statistics agree
+- [x] The list of habits shows the next day
+- [x] "Monthly Review" as a start to fill in, on the first Monday of the month
+- [ ] Owner tries it
+- [ ] Owner approves updating the online database and the live site
+
 ## Next
 - Ideas to choose from: vision board, letters to my future self, seasonal themes, photo memories
