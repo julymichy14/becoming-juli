@@ -179,9 +179,17 @@ Decided with the owner:
 - [x] Owner approves updating the online database and the live site
 - [ ] Owner adds an automation at 21:30, a copy of the one at 21:01
 
-## Phase 14: Claude prepares the briefs (planned)
-- A button copies a ready message, with the day's notes in the evening, and opens Claude. Claude can also prepare the brief on a schedule.
-- Mail and calendars are connected in Claude and never in this app. No paid API.
+## Phase 14: Claude prepares the briefs (planned, waiting for approval)
+Mail and calendars are connected in Claude and never in this app. No paid API, no new tables.
+- [ ] My day: "Prepare it with Claude" copies a message and opens Claude
+- [ ] My day: "Paste from Claude" turns lines into priorities. You see and choose them before they are added
+- [ ] Look back: "Talk it through with Claude" shows what it will copy (priorities, and notes only if you tick them), then copies it
+- [ ] Never in the message: the journal, color notes or anything from the wallet
+- [ ] The briefs in Claude end with short lines that can be pasted
+- [ ] Owner schedules both briefs in Claude: ready at 7:00, and shortly before 21:30
+
+Why copy and paste: Claude documents links that fill in a message only for its Code tab on a phone. Text in a link would also stay in the browser history.
+Later, if pasting is annoying: a private connector, so Claude can add priorities by itself. That needs its own security review.
 
 ## Next
 - Ideas to choose from: vision board, letters to my future self, seasonal themes, photo memories
