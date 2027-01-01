@@ -212,11 +212,19 @@
     padding: 10px max(56px, calc((50vw - 700px) / 2)) 10px max(44px, calc((50vw - 700px) / 2));
   }
 
-  /* The padding leaves room for outlines and shadows. Gap and both paddings are equal, so a page is one width. */
-  .view {
+  /* A page may be a third taller than what you see, so there is always a little to scroll and never a lot. */
+  .scroller {
+    container-type: size;
     flex: 1;
     min-height: 0;
     margin: 0 -12px;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+  }
+
+  /* The padding leaves room for outlines and shadows. Gap and both paddings are equal, so a page is one width. */
+  .view {
+    max-height: 133cqh;
     padding: 12px 12px 4px;
     columns: 1;
     column-gap: 24px;
@@ -261,42 +269,52 @@
   }
 }
 
-/* Watercolor, where there is room to see it. The section's own color is the paint, on a lighter paper of the same
-   color. So no spot is ever darker than the plain color, and every text stays readable. */
-@media (min-width: 700px) {
-  .sheet {
-    isolation: isolate;
-    background: var(--grain) color-mix(in oklab, var(--section) 45%, var(--page));
-  }
+/* Watercolor. The section's own color is the paint, on a lighter paper of the same color. So no spot is ever darker
+   than the plain color, and every text stays readable. */
+.sheet {
+  isolation: isolate;
+  background: var(--grain) color-mix(in oklab, var(--section) 45%, var(--page));
+}
 
-  .sheet::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    background: var(--section);
-    mask: url('../assets/watercolor-pool.webp') center / cover no-repeat;
-    pointer-events: none;
-  }
+.sheet::before,
+.page::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--section);
+  pointer-events: none;
+}
+
+/* The top is always full of paint, because the iPhone's status bar above it has the plain color. */
+.sheet::before {
+  mask:
+    linear-gradient(#000 calc(env(safe-area-inset-top) + 8px), transparent calc(env(safe-area-inset-top) + 110px)),
+    url('../assets/watercolor-pool.webp') center / cover no-repeat;
+}
+
+.page {
+  position: relative;
+  isolation: isolate;
+}
+
+/* While scrolling, a stain now and then, at one side and then the other */
+.page::before {
+  --stain: url('../assets/watercolor-spot.webp');
+  mask:
+    var(--stain) right -110px top 90px / 340px no-repeat,
+    var(--stain) left -150px top 620px / 380px no-repeat,
+    var(--stain) right -130px top 1180px / 400px no-repeat,
+    var(--stain) left -120px top 1800px / 340px no-repeat,
+    var(--stain) right -110px top 2420px / 360px no-repeat;
+  opacity: 0.6;
 }
 
 @media (min-width: 1000px) and (min-height: 600px) {
-  .page {
-    position: relative;
-    isolation: isolate;
-  }
-
   .page::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    right: 0;
-    bottom: 0;
+    inset: auto 0 0 auto;
     width: min(100%, 620px);
     aspect-ratio: 9 / 7;
-    background: var(--section);
     mask: url('../assets/watercolor-corner.webp') right bottom / 100% 100% no-repeat;
-    opacity: 0.6;
-    pointer-events: none;
   }
 }

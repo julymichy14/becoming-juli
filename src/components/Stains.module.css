@@ -1,0 +1,28 @@
+/* Two loose watercolor stains behind a page that stands alone: signing in, and the pause */
+.stains {
+  isolation: isolate;
+}
+
+.stains::before,
+.stains::after {
+  content: '';
+  position: fixed;
+  z-index: -1;
+  width: 430px;
+  aspect-ratio: 8 / 7;
+  background: var(--today);
+  mask: url('../assets/watercolor-spot.webp') center / 100% 100% no-repeat;
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.stains::before {
+  top: -40px;
+  right: -130px;
+}
+
+.stains::after {
+  bottom: -30px;
+  left: -150px;
+  background: var(--wallet);
+}

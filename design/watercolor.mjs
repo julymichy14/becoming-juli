@@ -101,7 +101,7 @@ const pictures = {
       [lavender, spots(820, 130, 420, 160, 22, 33)],
     ],
   ),
-  // Of these two only the shape is used; CSS gives them the color of the open section
+  // Of the others only the shape is used; CSS gives them the color of the open section
   corner: paint(
     900,
     700,
@@ -122,6 +122,16 @@ const pictures = {
     ],
     [['#000000', spots(620, 210, 420, 220, 30, 8)]],
   ),
+  // One loose stain, for here and there
+  spot: paint(
+    800,
+    700,
+    [
+      ['#000000', 400, 330, 270, 200, 0.85],
+      ['#000000', 290, 450, 170, 130, 0.6],
+    ],
+    [['#000000', spots(430, 380, 330, 280, 30, 12)]],
+  ),
 };
 
 // Node cannot write WebP by itself, a browser can.
@@ -129,13 +139,15 @@ const browser = await chromium.launch();
 const page = await browser.newPage();
 for (const [name, { width, height, data }] of Object.entries(pictures)) {
   const url = await page.evaluate(
-    ([width, height, text]) => {
+    ([width, height, text, size]) => {
       const canvas = Object.assign(document.createElement('canvas'), { width, height });
+      const small = Object.assign(document.createElement('canvas'), { width: width * size, height: height * size });
       const bytes = Uint8ClampedArray.from(atob(text), (c) => c.charCodeAt(0));
       canvas.getContext('2d').putImageData(new ImageData(bytes, width, height), 0, 0);
-      return canvas.toDataURL('image/webp', 0.72);
+      small.getContext('2d').drawImage(canvas, 0, 0, small.width, small.height);
+      return small.toDataURL('image/webp', 0.7);
     },
-    [width, height, Buffer.from(data).toString('base64')],
+    [width, height, Buffer.from(data).toString('base64'), name === 'sky' ? 1 : 0.7],
   );
   await writeFile(
     new URL(`../src/assets/watercolor-${name}.webp`, import.meta.url),

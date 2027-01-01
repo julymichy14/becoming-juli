@@ -26,11 +26,20 @@ test('on a computer the book fits the window, and its pages turn', async ({ page
   await page.keyboard.press('ArrowLeft');
   await expect(number).toHaveText(/^1 of/);
 
-  // One swipe on a trackpad is many events, and turns one page
+  // The page scrolls a little first. One swipe on a trackpad is many events, and turns one page
   await name.hover();
   if (isMobile)
     await next.click(); // no trackpad there
-  else for (let i = 0; i < 5; i++) await page.mouse.wheel(0, 40);
+  else {
+    const swipe = async () => {
+      for (let i = 0; i < 5; i++) await page.mouse.wheel(0, 120);
+      await page.waitForTimeout(400); // the swipe is over
+    };
+    await swipe();
+    await expect(number).toHaveText(/^1 of/);
+    await expect(name).not.toBeInViewport();
+    await swipe();
+  }
   await expect(number).toHaveText(/^2 of/);
 
   // A field on another page brings its page along, also for the Tab key

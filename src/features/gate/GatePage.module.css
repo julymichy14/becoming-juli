@@ -1,4 +1,5 @@
 .gate {
+  composes: stains from '../../components/Stains.module.css';
   display: flex;
   flex-direction: column;
   gap: 24px;
