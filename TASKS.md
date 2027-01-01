@@ -188,7 +188,7 @@ Mail and calendars are connected in Claude and never in this app. No paid API, n
 - [x] The briefs in Claude end with short lines that can be pasted
 - [x] The color of the day lives only in this app, and only the top three tasks are copied into it (owner's choices)
 - [ ] Owner tries it
-- [ ] Owner approves updating the live site
+- [x] Owner approves updating the live site
 - [ ] Owner schedules both briefs in Claude: ready at 7:00, and shortly before 21:30
 
 Why copy and paste: Claude documents links that fill in a message only for its Code tab on a phone. Text in a link would also stay in the browser history.
