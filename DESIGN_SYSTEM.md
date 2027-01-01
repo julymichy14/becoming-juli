@@ -10,7 +10,7 @@ Defined once, in `src/styles/tokens.css`. `tokens.test.ts` checks that every tex
 | Token | Use |
 |---|---|
 | `--cream`, `--page`, `--cream-deep` | Page, lighter paper for fields, pressed areas |
-| `--desk` | The dark garden behind the book, with flowers looking over its edge. The book fills the rest of the window |
+| `--desk` | The paper behind the book, with watercolor stains and flowers looking over its edge. The book fills the rest of the window |
 | `--today`, `--habits`, `--wallet`, `--growth`, `--journal`, `--settings` | The colored paper and tab of each section: pink, sage, lavender, butter, beige, parchment |
 | `--rule` | Dashed dividing lines |
 | `--ink`, `--ink-soft`, `--plum` | Main text, secondary text, handwriting |
@@ -19,6 +19,8 @@ Defined once, in `src/styles/tokens.css`. `tokens.test.ts` checks that every tex
 | `--grain` | Faint paper texture |
 
 `Layout` sets `--section` to the color of the open section.
+
+The watercolor (`src/assets/watercolor-*.webp`) is painted by `node design/watercolor.mjs`. On the pages it is only a shape, and `--section` is the paint. So no spot is darker than the section's own color, and all text stays readable.
 
 ## Type
 - **Sorts Mill Goudy** for headings and habit names. **Figtree** for reading and controls. **La Belle Aurore** for a few handwritten words, never for instructions.

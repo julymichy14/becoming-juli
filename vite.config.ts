@@ -47,7 +47,7 @@ export default defineConfig(({ mode, command }) => {
         // A new version waits until the app is closed, so it never reloads while you are typing.
         registerType: 'prompt',
         injectRegister: 'script-defer',
-        workbox: { globPatterns: ['**/*.{js,css,html,woff2,png}'], importScripts: ['push.js'] },
+        workbox: { globPatterns: ['**/*.{js,css,html,woff2,png,webp}'], importScripts: ['push.js'] },
         manifest: {
           name: 'Becoming You',
           short_name: 'Becoming You',

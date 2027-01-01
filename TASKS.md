@@ -152,6 +152,7 @@
 ## The book on a computer
 - [x] The book fits the window and its pages turn, instead of growing down (owner's wish)
 - [x] The book fills the whole screen, with flowers behind it, and a group is never cut if it fits on a page (owner's wishes)
+- [x] Watercolor behind the tabs and on the pages, instead of dark green (owner's wish)
 - [x] The year in color lies down on the wide left page
 - [ ] Owner approves updating the live site
 

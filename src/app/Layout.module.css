@@ -90,7 +90,11 @@
     min-height: 100dvh;
     position: relative;
     padding-top: calc(10px + env(safe-area-inset-top));
-    background: var(--grain) var(--desk);
+    /* The first layer is a veil that keeps the paint pale */
+    background:
+      linear-gradient(rgb(251 245 234 / 0.5), rgb(251 245 234 / 0.5)),
+      url('../assets/watercolor-sky.webp') top center / max(100%, 1400px) 150px no-repeat,
+      var(--grain) var(--desk);
   }
 
   .top {
@@ -102,13 +106,12 @@
   }
 
   .wordmark {
-    color: var(--cream);
     font: 1.6875rem/1.1 var(--serif);
   }
 
   .wordmark span {
     margin-left: 8px;
-    color: var(--today);
+    color: var(--plum);
     font: 1.4375rem/1 var(--hand);
     white-space: nowrap;
   }
@@ -119,7 +122,7 @@
     width: var(--tap);
     height: var(--tap);
     border-radius: 50%;
-    color: var(--cream);
+    color: var(--ink);
   }
 
   .nav {
@@ -183,11 +186,6 @@
     background: var(--grain) var(--cream);
   }
 
-  /* The usual green outline would be lost on the green garden */
-  .settings:focus-visible {
-    outline-color: var(--cream);
-  }
-
   .link:focus-visible {
     outline-offset: -5px;
   }
@@ -235,7 +233,7 @@
   }
 
   .settings:hover {
-    background: rgb(255 255 255 / 0.16);
+    background: rgb(255 255 255 / 0.5);
   }
 }
 

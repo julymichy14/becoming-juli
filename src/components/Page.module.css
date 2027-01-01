@@ -260,3 +260,43 @@
     visibility: hidden;
   }
 }
+
+/* Watercolor, where there is room to see it. The section's own color is the paint, on a lighter paper of the same
+   color. So no spot is ever darker than the plain color, and every text stays readable. */
+@media (min-width: 700px) {
+  .sheet {
+    isolation: isolate;
+    background: var(--grain) color-mix(in oklab, var(--section) 45%, var(--page));
+  }
+
+  .sheet::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: var(--section);
+    mask: url('../assets/watercolor-pool.webp') center / cover no-repeat;
+    pointer-events: none;
+  }
+}
+
+@media (min-width: 1000px) and (min-height: 600px) {
+  .page {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .page::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    right: 0;
+    bottom: 0;
+    width: min(100%, 620px);
+    aspect-ratio: 9 / 7;
+    background: var(--section);
+    mask: url('../assets/watercolor-corner.webp') right bottom / 100% 100% no-repeat;
+    opacity: 0.6;
+    pointer-events: none;
+  }
+}
