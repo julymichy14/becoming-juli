@@ -9,3 +9,10 @@
 .section p {
   color: var(--ink-soft);
 }
+
+.form {
+  display: grid;
+  gap: 18px;
+  max-width: 30rem;
+  margin-top: 8px;
+}

@@ -141,7 +141,7 @@ export function HabitForm({ habit }: { habit?: Habit }) {
 
       <Field
         label="Minutes it earns"
-        hint="These begin to count when the wallet opens in Phase 5."
+        hint="Added to your wallet when you finish it."
         name="reward"
         type="number"
         inputMode="numeric"

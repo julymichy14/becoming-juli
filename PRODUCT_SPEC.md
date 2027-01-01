@@ -23,7 +23,11 @@ Help one person choose intentional growth before scrolling. The first version ha
 
 ## Social Media Wallet
 - Completed habits earn minutes. Starting a session spends them, up to the balance and the daily limit.
-- Ending early refunds unused whole minutes. Unused balance carries over up to a cap.
+- Ending early refunds unused whole minutes. Unused balance carries over up to a cap, applied when a new day begins. Minutes that arrive late for an earlier day, such as a refund after midnight, follow the same cap.
+- The balance is never stored. Every change is a line, like a bank statement, and the balance is their sum.
+- The wallet starts at zero: habits finished before it existed earn nothing.
+- Undoing a habit takes its minutes back. If they are already spent, it stays done.
+- One session at a time, on all devices together.
 - Editable starting values: 60-minute daily limit, 60-minute rollover cap, 10-minute reward.
 - Minutes are "minutes you set aside", never a measurement of use.
 
@@ -57,9 +61,11 @@ A default mode applies to every app, and each app can override it.
 **To confirm before Phase 6:** an "Open anyway for 5 minutes" choice on the gate page. Testing showed that every new open redirects again, so without it the only ways in are meeting the rule or turning the automation off. Proposed: on for messaging apps, so messages stay reachable, and off by default for other apps.
 
 ## Creator Mode
-Start a session with a purpose, a duration and the apps you need. Those apps open until it ends. Sessions are listed separately from the wallet.
+Start a session with a purpose, a duration and the apps you need. From Phase 6, those apps open until it ends. Sessions also have their own list on the wallet page.
 
-**To confirm before Phase 5:** whether it bypasses unfinished habits (proposed: yes) and costs minutes (proposed: no).
+**Owner's choice:** it starts only when today's required habits are done, and it costs minutes and counts toward the daily limit like any session.
+
+It records an intention. The app says plainly that it cannot tell creating from scrolling.
 
 ## Breaks
 - **Rest day:** no habits are required. Modes that need a wallet session still do.

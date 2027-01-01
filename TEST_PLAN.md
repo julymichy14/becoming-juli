@@ -42,10 +42,16 @@ Part B, using a temporary page, since removed:
 - [x] Content clears the notch and home indicator
 
 ## Timer checklist (Phase 4)
-- [ ] Start a timer, lock the iPhone for a few minutes, unlock: the time is right
+- [x] Start a timer, lock the iPhone for a few minutes, unlock: the time is right
 - [ ] Start a timer, close the app completely, reopen after the end: the habit is done
-- [ ] Start on iPhone, pause on Mac
+- [x] Start on iPhone, pause on Mac: works, with a delay. Now checks every 5 seconds instead of 15
 - [ ] Nothing rings at the end
+
+## Wallet checklist (Phase 5)
+- [ ] Finish a habit: its minutes appear in the wallet
+- [ ] Start a session, end it early: whole unused minutes come back
+- [ ] Start on iPhone: the Mac shows the same session
+- [ ] The next morning: the balance is at most the carry-over cap, and the daily limit starts over
 
 ## Full check (Phase 6)
 Session end: with both automations on, stay in Instagram until the session ends → pause page opens → return to Instagram by its icon, the app switcher and the back link → each one redirects.

@@ -176,12 +176,105 @@ export type Database = {
         };
         Relationships: [];
       };
+      wallet_entries: {
+        Row: {
+          created_at: string;
+          day: string;
+          habit_id: string | null;
+          id: number;
+          kind: string;
+          label: string;
+          minutes: number;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          day: string;
+          habit_id?: string | null;
+          id?: never;
+          kind: string;
+          label?: string;
+          minutes: number;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          day?: string;
+          habit_id?: string | null;
+          id?: never;
+          kind?: string;
+          label?: string;
+          minutes?: number;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'wallet_entries_habit_id_fkey';
+            columns: ['habit_id'];
+            isOneToOne: false;
+            referencedRelation: 'habits';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      wallet_sessions: {
+        Row: {
+          apps: string[];
+          day: string;
+          ends_at: string;
+          id: string;
+          kind: string;
+          planned_minutes: number;
+          purpose: string;
+          started_at: string;
+          used_minutes: number;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          apps?: string[];
+          day: string;
+          ends_at: string;
+          id: string;
+          kind: string;
+          planned_minutes: number;
+          purpose?: string;
+          started_at?: string;
+          used_minutes: number;
+          user_id: string;
+        };
+        Update: {
+          apps?: string[];
+          day?: string;
+          ends_at?: string;
+          id?: string;
+          kind?: string;
+          planned_minutes?: number;
+          purpose?: string;
+          started_at?: string;
+          used_minutes?: number;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
     };
     Views: {
       [_ in never]: never;
     };
     Functions: {
       complete_habit: { Args: { p_day: string; p_id: string; p_reflection?: string }; Returns: undefined };
+      current_session: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          apps: string[];
+          id: string;
+          kind: string;
+          planned_minutes: number;
+          purpose: string;
+          seconds_left: number;
+        }[];
+      };
       current_timer: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -194,6 +287,7 @@ export type Database = {
         }[];
       };
       delete_habit: { Args: { p_id: string }; Returns: undefined };
+      end_session: { Args: { p_id: string }; Returns: undefined };
       ensure_today: { Args: Record<PropertyKey, never>; Returns: string };
       pause_timer: { Args: { p_day: string; p_id: string }; Returns: undefined };
       resume_timer: { Args: { p_day: string; p_id: string }; Returns: undefined };
@@ -213,10 +307,25 @@ export type Database = {
         };
         Returns: string;
       };
+      save_limits: { Args: { p_daily_limit?: number; p_rollover_cap?: number }; Returns: undefined };
       set_habit_status: { Args: { p_id: string; p_status: string }; Returns: undefined };
+      start_session: {
+        Args: { p_apps?: string[]; p_id: string; p_kind: string; p_minutes: number; p_purpose?: string };
+        Returns: undefined;
+      };
       start_timer: { Args: { p_day: string; p_id: string }; Returns: undefined };
       stop_timer: { Args: { p_day: string; p_id: string }; Returns: undefined };
       undo_completion: { Args: { p_day: string; p_id: string }; Returns: undefined };
+      wallet_today: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          balance: number;
+          daily_limit: number;
+          required_left: number;
+          rollover_cap: number;
+          spent_today: number;
+        }[];
+      };
     };
     Enums: {
       [_ in never]: never;

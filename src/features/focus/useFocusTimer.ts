@@ -6,7 +6,7 @@ import { useChange } from '../habits/useChange';
 import type { TodayData } from '../habits/useHabits';
 
 /** While a timer is going, look this often whether another device changed it. */
-export const timerCheckMs = 15_000;
+export const timerCheckMs = 5_000;
 
 export type FocusTimer = NonNullable<Awaited<ReturnType<typeof fetchTimer>>>;
 
@@ -70,7 +70,7 @@ export function useFocus(habitId: string, day: string) {
 }
 
 /** When the time is up, ask the database, which then marks the habit done. Keeps asking until it answers. */
-export function useReloadAtEnd(timer: FocusTimer | null | undefined) {
+export function useReloadAtEnd(timer: Pick<FocusTimer, 'endsAt'> | null | undefined) {
   const queryClient = useQueryClient();
   const endsAt = timer?.endsAt;
   useEffect(() => {
@@ -86,7 +86,7 @@ export function useReloadAtEnd(timer: FocusTimer | null | undefined) {
 }
 
 /** Milliseconds left, refreshed while running. Worked out from the end time, so it cannot drift. */
-export function useMsLeft({ endsAt, msLeft }: FocusTimer) {
+export function useMsLeft({ endsAt, msLeft }: Pick<FocusTimer, 'endsAt' | 'msLeft'>) {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     if (!endsAt) return;

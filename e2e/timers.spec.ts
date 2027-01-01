@@ -32,7 +32,7 @@ test('a timer goes on through a reload and on another device, then finishes the 
   await other.getByRole('button', { name: 'Open timer: Read' }).click();
   await other.getByRole('button', { name: 'Resume' }).click();
   // The first device notices by itself
-  await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible({ timeout: 8_000 });
   await expect(other.getByRole('button', { name: 'Pause' })).toBeVisible();
 
   // It ends in front of you on one device, and was already over when the other looks again

@@ -53,7 +53,19 @@
 - [x] Code and security review: 10 findings, all fixed
 - [x] Owner approved updating the online database and the live site
 - [x] Migration applied online and compared with the tested one
-- [ ] Timer checked on iPhone: locked, force-quit, and picked up on the Mac
+- [x] Timer checked on iPhone: locked, and paused from another device
+- [ ] Timer checked on iPhone: app fully closed until after the end
+
+## Phase 5
+- [x] `wallet_entries` and `wallet_sessions` tables, rules and access tests
+- [x] Wallet page: balance, sessions, ending early, latest changes
+- [x] Creator Mode: after required habits, costs minutes (owner's choice)
+- [x] Daily limit and carry-over cap in Settings
+- [x] Code and security review of the wallet: 6 findings, all fixed
+- [ ] Session-end notification, optional and quiet
+- [x] Owner approved updating the online database and the live site with the wallet
+- [x] Migration applied online and compared with the tested one
+- [ ] Wallet checked on iPhone and Mac
 
 ## Needed from the owner
 - Before Phase 6: decide on "Open anyway for 5 minutes"

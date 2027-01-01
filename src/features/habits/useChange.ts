@@ -31,6 +31,18 @@ export function describeChangeError(error: unknown) {
       return 'Write a few words first.';
     case 'other_timer':
       return 'Another timer is going. Finish or stop it first.';
+    case 'minutes_spent':
+      return 'The minutes it earned are already spent, so it stays done.';
+    case 'other_session':
+      return 'Another session is going. End it first.';
+    case 'session_over':
+      return 'An earlier try did start, and that session is over. Press Start for a new one.';
+    case 'habits_first':
+      return 'Finish today’s required habits first.';
+    case 'not_enough_minutes':
+      return 'Your wallet has fewer minutes than that now.';
+    case 'over_limit':
+      return 'That is more than your daily limit allows.';
     case 'not_found':
       return 'That habit has changed or is gone, so nothing was saved.';
     default:

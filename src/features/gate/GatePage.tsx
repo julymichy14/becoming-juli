@@ -2,17 +2,8 @@ import { useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import buttonStyles from '../../components/Button.module.css';
 import { Plant } from '../../components/Plant';
+import { appNames } from '../../lib/apps';
 import styles from './GatePage.module.css';
-
-// Only names on this list are shown, so a crafted link cannot put its own words on the page.
-// A Map, not an object, so a key like "constructor" is not found by accident.
-const appNames = new Map([
-  ['instagram', 'Instagram'],
-  ['tiktok', 'TikTok'],
-  ['pinterest', 'Pinterest'],
-  ['youtube', 'YouTube'],
-  ['whatsapp', 'WhatsApp'],
-]);
 
 /**
  * Where the iPhone shortcut sends you. It may open in Safari, where you are not
@@ -20,6 +11,7 @@ const appNames = new Map([
  */
 export function GatePage() {
   const [params] = useSearchParams();
+  // Only names on this list are shown, so a crafted link cannot put its own words on the page.
   const app = appNames.get(params.get('app') ?? '') ?? 'That app';
 
   useEffect(() => {

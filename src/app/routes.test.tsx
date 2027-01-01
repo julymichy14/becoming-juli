@@ -14,8 +14,8 @@ vi.mock('../lib/supabase', () => {
   const answer = (data: unknown) => Promise.resolve({ data, error: null });
   const query = {
     eq: () => query,
-    order: () => answer([]),
-    single: () => answer({ timezone: 'UTC' }),
+    order: () => Object.assign(answer([]), { limit: () => answer([]) }),
+    single: () => answer({ timezone: 'UTC', daily_limit_minutes: 60, rollover_cap_minutes: 60 }),
     maybeSingle: () => answer(null),
   };
   return {
@@ -23,7 +23,10 @@ vi.mock('../lib/supabase', () => {
     supabase: {
       auth: { onAuthStateChange: vi.fn() },
       from: () => ({ select: () => query }),
-      rpc: (name: string) => answer(name === 'ensure_today' ? '2026-12-31' : []),
+      rpc: (name: string) =>
+        Object.assign(answer(name === 'ensure_today' ? '2026-12-31' : []), {
+          single: () => answer({ balance: 0, spent_today: 0, daily_limit: 60, rollover_cap: 60, required_left: 0 }),
+        }),
     },
   };
 });

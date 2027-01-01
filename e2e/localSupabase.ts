@@ -37,3 +37,17 @@ export async function endTimerIn(email: string, seconds: number) {
   if (error) throw error;
   if (changed.length !== 1) throw new Error('There was no running timer to change');
 }
+
+/** Time passes: the session of this account now ends in a few seconds. */
+export async function endSessionIn(email: string, seconds: number) {
+  const { data } = await admin.auth.admin.listUsers({ perPage: 1000 });
+  const user = data.users.find((u) => u.email === email);
+  const { data: changed, error } = await admin
+    .from('wallet_sessions')
+    .update({ ends_at: new Date(Date.now() + seconds * 1000).toISOString() })
+    .eq('user_id', user?.id ?? '')
+    .gt('ends_at', new Date().toISOString())
+    .select('id');
+  if (error) throw error;
+  if (changed.length !== 1) throw new Error('There was no session to change');
+}
