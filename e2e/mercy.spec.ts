@@ -18,10 +18,16 @@ test('from 23:00 to midnight every app opens', async ({ page }, info) => {
   await expect(page.getByRole('heading', { name: 'Mercy hour' })).toHaveCount(0);
 
   await makeIt(email, 'mercy');
-  expect(await askGate(token, 'whatsapp')).toEqual({ answer: 'allow' });
+  const open = await askGate(token, 'whatsapp');
+  expect(open.answer).toBe('allow');
+  expect(Date.parse(open.remind_at ?? '') - Date.now()).toBeLessThanOrEqual(3_600_000); // midnight
+  await askGate(token, 'reminded');
   expect(await askGate(token, 'instagram')).toEqual({ answer: 'allow' });
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Mercy hour' })).toBeVisible();
+  await expectAccessible(page);
+  await page.goto('./#/gate?mercy=over');
+  await expect(page.getByRole('heading', { name: 'The mercy hour is over' })).toBeVisible();
   await expectAccessible(page);
   await page.goto('./#/wallet');
   await expect(page.getByRole('heading', { name: 'Mercy hour' })).toBeVisible();

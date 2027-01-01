@@ -225,6 +225,7 @@ Later, if pasting is annoying: a private connector, so Claude can add priorities
 ## Phase 18: Mercy hour, and the NIV (online)
 - [x] From 23:00 to midnight every app opens without minutes, whatever is missing. At midnight all rules are back
 - [x] Today and the wallet say so, and reminders from sessions stay quiet in that hour
+- [x] At midnight a reminder takes you out of an app that is still open, with the same shortcut
 - [x] Daily verses from the New International Version, checked word for word, with the notice its publisher asks for
 - [x] Church time stands first on Today on Saturdays
 - [ ] Owner tries it

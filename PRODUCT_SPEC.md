@@ -197,4 +197,5 @@ Offline sync, other notifications such as habit reminders, "X times a week" sche
 ## Mercy hour (Phase 18)
 - **Owner's rule:** from 23:00 to midnight in your timezone every connected app opens, also when habits, My Year in Color or a hold are missing. This changes the earlier rule that the color has no exceptions.
 - No session is needed and no minutes are used. The wallet, the habits and the color keep their own rules.
-- At midnight everything waits again, also for a color that is still missing. An app that is already open then stays open, because redirection happens only when an app opens. No reminder is sent, so nobody is woken up.
+- At midnight everything waits again, also for a color that is still missing. An app that is still open is left too (owner's choice): the shortcut adds a reminder for 00:00, as it does for a session, and that opens the pause page once. It does nothing if the app may stay open, such as on a vacation.
+- Limits: the reminder is added when an app is opened after 23:00, or when a session ends in that hour. It can make a sound, and a locked iPhone may not open the page until it is unlocked.

@@ -72,6 +72,13 @@ function describe(name: string, params: URLSearchParams, known: boolean) {
       ...today,
     };
   }
+  if (params.get('mercy') === 'over') {
+    return {
+      heading: 'The mercy hour is over',
+      text: 'It is midnight, and a new day begins. Your apps wait for your habits again. Sleep well.',
+      ...today,
+    };
+  }
   const heading = `${name} can wait a moment`;
   switch (params.get('needs')) {
     case 'habits':

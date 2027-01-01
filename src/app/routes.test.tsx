@@ -130,6 +130,11 @@ describe('gate', () => {
     expect(screen.queryByText(/call me/)).not.toBeInTheDocument();
   });
 
+  test('says that the mercy hour is over', () => {
+    open('/gate?mercy=over');
+    expect(screen.getByRole('heading', { name: 'The mercy hour is over' })).toBeInTheDocument();
+  });
+
   test('says that a session is over', () => {
     open('/gate?session=over');
     expect(screen.getByRole('heading', { name: 'Your minutes are up' })).toBeInTheDocument();

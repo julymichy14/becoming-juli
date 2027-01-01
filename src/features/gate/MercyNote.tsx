@@ -6,7 +6,10 @@ export function MercyNote() {
   return (
     <section className={styles.mercy}>
       <h2>Mercy hour</h2>
-      <p>Every app is open until midnight, without using your minutes. Then a new day begins.</p>
+      <p>
+        Every app is open until midnight, without using your minutes. At midnight a reminder takes you out, and they
+        wait for your habits again.
+      </p>
     </section>
   );
 }

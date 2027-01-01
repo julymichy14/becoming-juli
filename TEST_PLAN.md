@@ -150,4 +150,5 @@ On the iPhone:
 
 ## Mercy hour checklist (Phase 18)
 - [ ] iPhone after 23:00: a locked app opens
+- [ ] iPhone: open an app after 23:00 and stay. At 00:00 the pause page opens
 - [ ] iPhone after midnight: opening it again brings the pause page

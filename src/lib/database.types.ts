@@ -239,6 +239,20 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"mercy_ends": {
+                  Row: {
+                    "app": string,"confirmed_at": string | null,"ends_at": string,"opened_at": string | null,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "app": string,"confirmed_at"?: string | null,"ends_at": string,"opened_at"?: string | null,"user_id": string
+                  }
+                  Update: {
+                    "app"?: string,"confirmed_at"?: string | null,"ends_at"?: string,"opened_at"?: string | null,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"priorities": {
                   Row: {
                     "created_at": string,"day": string,"done_at": string | null,"id": string,"user_id": string,"words": string
