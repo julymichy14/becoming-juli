@@ -162,9 +162,9 @@
 - [x] A hedgehog, a rabbit and butterflies visit Today (owner's idea)
 - [x] A switch in Settings to keep the garden still
 - [x] The pause and sign-in pages are painted from top to bottom (owner's wish)
-- [ ] Owner approves updating the live site
+- [x] Owner approved updating the live site
 
-## Phase 13: briefs and habits that hold (planned, waiting for the owner's approval)
+## Phase 13: briefs and habits that hold (approved, being built)
 Decided with the owner:
 - Any habit can hold: from its own time of day, the apps chosen for it, and other chosen habits, wait until it is done. A habit that is never chosen never waits.
 - Each holding habit also says whether the minutes wait, and whether it holds on rest days and vacations.
