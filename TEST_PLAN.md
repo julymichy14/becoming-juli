@@ -128,7 +128,7 @@ On the iPhone:
 - [ ] A note written on the iPhone is on the Mac after opening My day again
 
 ## Briefs with Claude checklist (Phase 14)
-- [ ] iPhone: "Copy the message", then "Open Claude": the message can be pasted there
+- [x] iPhone: "Copy the message", then "Open Claude": the message can be pasted there
 - [ ] iPhone: the block "For the app" from the brief can be pasted in My day, and becomes one priority for each line
 - [ ] The evening message has your notes only when they are ticked
 - [ ] A scheduled brief is ready in Claude at 7:00 while the Mac is off
