@@ -54,6 +54,34 @@ test('opens without a connection after the first visit', async ({ page, context,
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Habits that are entirely yours');
 });
 
+test('a message from the server becomes one silent notification', async ({ page, context, browserName }) => {
+  test.skip(browserName === 'webkit', 'Only Chromium lets a test deliver a message; check on the iPhone');
+  const devtools = await context.newCDPSession(page);
+  const registrationId = new Promise<string>((found) =>
+    devtools.on('ServiceWorker.workerRegistrationUpdated', ({ registrations: [first] }) => {
+      if (first) found(first.registrationId);
+    }),
+  );
+  await devtools.send('ServiceWorker.enable');
+  await page.goto('./');
+  await page.evaluate(() => navigator.serviceWorker.ready);
+
+  // A browser without a window refuses all notifications, so write down what was asked for instead.
+  const [worker] = context.serviceWorkers();
+  await worker?.evaluate(() => {
+    const scope = globalThis as unknown as { registration: ServiceWorkerRegistration; asked: unknown[] };
+    scope.asked = [];
+    scope.registration.showNotification = async (title, options) => {
+      scope.asked.push({ title, silent: options?.silent });
+    };
+  });
+  const { origin } = new URL(page.url());
+  await devtools.send('ServiceWorker.deliverPushMessage', { origin, registrationId: await registrationId, data: '' });
+  await expect
+    .poll(() => worker?.evaluate(() => (globalThis as unknown as { asked: unknown[] }).asked))
+    .toEqual([{ title: 'Your minutes are up', silent: true }]);
+});
+
 test('offline with an expired session: still opens signed in, without waiting', async ({
   page,
   context,

@@ -39,13 +39,14 @@ jobs:
             "VITE_SUPABASE_URL=\(.API_URL)", "VITE_SUPABASE_PUBLISHABLE_KEY=\(.PUBLISHABLE_KEY)"' > .env.local
       - run: npm run test:e2e # builds the site first
 
-      # Build again with the real address. Both values are public by design.
+      # Build again with the real address. These values are public by design.
       - name: Build the live site
         if: github.ref == 'refs/heads/main'
         run: rm .env.local && npm run build
         env:
           VITE_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+          VITE_PUSH_PUBLIC_KEY: ${{ vars.PUSH_PUBLIC_KEY }}
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main'
         with:

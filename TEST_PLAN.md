@@ -53,6 +53,13 @@ Part B, using a temporary page, since removed:
 - [x] Start on iPhone: the Mac shows the same session
 - [ ] The next morning: the balance is at most the carry-over cap, and the daily limit starts over
 
+## Notification checklist (Phase 5)
+- [ ] Settings in the installed iPhone app: "Tell me when it ends" asks for permission
+- [ ] Start a 1-minute session, lock the phone: one silent message, within about a minute of the end
+- [ ] Tapping it opens the pause page
+- [ ] End a session early: no message
+- [ ] Turn it off: no message
+
 ## Full check (Phase 6)
 Session end: with both automations on, stay in Instagram until the session ends → pause page opens → return to Instagram by its icon, the app switcher and the back link → each one redirects.
 

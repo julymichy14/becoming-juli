@@ -47,7 +47,7 @@ export default defineConfig(({ mode, command }) => {
         // A new version waits until the app is closed, so it never reloads while you are typing.
         registerType: 'prompt',
         injectRegister: 'script-defer',
-        workbox: { globPatterns: ['**/*.{js,css,html,woff2,png}'] },
+        workbox: { globPatterns: ['**/*.{js,css,html,woff2,png}'], importScripts: ['push.js'] },
         manifest: {
           name: 'Becoming Juli',
           short_name: 'Becoming Juli',
@@ -67,9 +67,9 @@ export default defineConfig(({ mode, command }) => {
     test: {
       environment: 'jsdom',
       globals: true,
-      env: { VITE_SUPABASE_URL: 'http://localhost:1', VITE_SUPABASE_PUBLISHABLE_KEY: 'test' },
+      env: { VITE_SUPABASE_URL: 'http://localhost:1', VITE_SUPABASE_PUBLISHABLE_KEY: 'test', VITE_PUSH_PUBLIC_KEY: 'test' },
       setupFiles: './src/test-setup.ts',
-      include: ['src/**/*.test.{ts,tsx}'],
+      include: ['src/**/*.test.{ts,tsx}', 'supabase/functions/**/*.test.ts'],
     },
   };
 });

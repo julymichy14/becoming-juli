@@ -13,6 +13,7 @@ export function GatePage() {
   const [params] = useSearchParams();
   // Only names on this list are shown, so a crafted link cannot put its own words on the page.
   const app = appNames.get(params.get('app') ?? '') ?? 'That app';
+  const isOver = params.get('session') === 'over'; // from the notification
 
   useEffect(() => {
     document.title = 'A pause · Becoming Juli';
@@ -22,8 +23,12 @@ export function GatePage() {
     <main className={styles.gate}>
       <Plant kind="fern" className={styles.plant} />
       <div>
-        <h1>{app} can wait a moment</h1>
-        <p className={styles.text}>You asked for a pause here, so you could choose what comes next.</p>
+        <h1>{isOver ? 'Your minutes are up' : `${app} can wait a moment`}</h1>
+        <p className={styles.text}>
+          {isOver
+            ? 'The time you set aside has ended. What would you like next?'
+            : 'You asked for a pause here, so you could choose what comes next.'}
+        </p>
       </div>
       <div className={styles.actions}>
         <Link to="/today" className={buttonStyles.main}>

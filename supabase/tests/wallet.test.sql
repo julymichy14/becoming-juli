@@ -19,20 +19,20 @@ create function pg_temp.balance() returns integer language sql as $$ select bala
 -- now() stands still in a test, so let time pass by moving ends closer.
 create function pg_temp.pass(seconds integer) returns void language sql security definer as $$
   update public.wallet_sessions set started_at = started_at - make_interval(secs => seconds),
-    ends_at = ends_at - make_interval(secs => seconds);
-  update public.focus_timers set ends_at = ends_at - make_interval(secs => seconds) $$;
+    ends_at = ends_at - make_interval(secs => seconds) where user_id = '00000000-0000-0000-0000-00000000000a';
+  update public.focus_timers set ends_at = ends_at - make_interval(secs => seconds) where user_id = '00000000-0000-0000-0000-00000000000a' $$;
 -- As if the last visit was some days ago. Finished habits and the wallet move back with it.
 create function pg_temp.sleep(days integer) returns void language sql security definer as $$
-  update public.profiles set days_filled_through = days_filled_through - days where user_id::text like '%a';
+  update public.profiles set days_filled_through = days_filled_through - days where user_id = '00000000-0000-0000-0000-00000000000a';
   -- Far away first, so that no two days meet on the way.
-  update public.habit_days set day = day - 1000;
-  update public.habit_days set day = day + 1000 - days;
-  update public.wallet_sessions set day = day - days;
-  update public.wallet_entries set day = day - days $$;
+  update public.habit_days set day = day - 1000 where user_id = '00000000-0000-0000-0000-00000000000a';
+  update public.habit_days set day = day + 1000 - days where user_id = '00000000-0000-0000-0000-00000000000a';
+  update public.wallet_sessions set day = day - days where user_id = '00000000-0000-0000-0000-00000000000a';
+  update public.wallet_entries set day = day - days where user_id = '00000000-0000-0000-0000-00000000000a' $$;
 create function pg_temp.timer_from_yesterday() returns void language sql security definer as $$
   insert into public.focus_timers (user_id, habit_id, day, target_minutes, ends_at)
     select user_id, habit_id, day, 20, now() from public.habit_days
-      where name = 'Draw' and day = pg_temp.today() - 1 $$;
+      where name = 'Draw' and day = pg_temp.today() - 1 and user_id = '00000000-0000-0000-0000-00000000000a' $$;
 grant execute on function pg_temp.timer_from_yesterday(), pg_temp.today(), pg_temp.become(text), pg_temp.save(uuid, text, integer, text, boolean),
   pg_temp.finish(uuid), pg_temp.undo(uuid), pg_temp.balance(), pg_temp.pass(integer), pg_temp.sleep(integer) to authenticated;
 

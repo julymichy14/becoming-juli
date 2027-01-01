@@ -78,6 +78,11 @@ describe('gate', () => {
     expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
   });
 
+  test('says that a session is over', () => {
+    open('/gate?session=over');
+    expect(screen.getByRole('heading', { name: 'Your minutes are up' })).toBeInTheDocument();
+  });
+
   test.each(['/gate', '/gate?app=Send+money+to+me', '/gate?app=constructor'])(
     '%s never shows text from the link',
     (path) => {

@@ -35,6 +35,8 @@ Help one person choose intentional growth before scrolling. The first version ha
 ### When a session ends (Phase 5)
 - The installed app sends one quiet notification: your minutes are up. **No alarms**, sounds that repeat, or timers in the Clock app.
 - It is optional. iPhone asks for permission only after you tap a button in the installed app.
+- The message is sent empty, so Apple or Google learn only that one was sent. The words are in the app.
+- Ending a session yourself sends nothing, and neither does one you already followed with a new session. Signing out makes the device quiet.
 - It is sent by a scheduled job in Supabase, so it needs a connection and may arrive up to about a minute late.
 - **Tapping it opens the pause page.** It cannot open by itself: on the owner's iPhone the installed app sent a notification, but Shortcuts did not offer web apps as a notification trigger.
 - **Reminders workaround (owner's choice, proven on the owner's iPhone; Phase 6, with the gate shortcut):** when an app is allowed to open during a session, the shortcut adds a reminder for the session's end. An automation reacts to that Reminders notification and opens the pause page. Uses official actions only.

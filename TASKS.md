@@ -62,7 +62,12 @@
 - [x] Creator Mode: after required habits, costs minutes (owner's choice)
 - [x] Daily limit and carry-over cap in Settings
 - [x] Code and security review of the wallet: 6 findings, all fixed
-- [ ] Session-end notification, optional and quiet
+- [x] Session-end notification built and tested locally: optional and quiet
+- [x] Code and security review of the notification: 9 findings, all fixed
+- [x] Owner approved putting the notification online
+- [x] Function, database changes and address set online and compared
+- [ ] Owner adds the private key in Supabase
+- [ ] Notification arrives on the owner's iPhone
 - [x] Owner approved updating the online database and the live site with the wallet
 - [x] Migration applied online and compared with the tested one
 - [x] Wallet checked by the owner: everything asked for worked

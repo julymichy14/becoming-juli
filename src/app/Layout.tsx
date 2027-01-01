@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router';
 import { Icon, type IconName } from '../components/Icon';
+import { SessionOver } from '../features/notifications/SessionOver';
+import { usePush } from '../features/notifications/usePush';
 import styles from './Layout.module.css';
 
 const links: { to: string; label: string; icon: IconName; macOnly?: boolean }[] = [
@@ -17,6 +19,7 @@ export function Layout() {
   const main = useRef<HTMLElement>(null);
   const { pathname } = useLocation();
   const lastPath = useRef(pathname);
+  usePush();
 
   // A browser moves focus when a page loads. We never load a new page, so after
   // each navigation we move it ourselves; screen readers then start at the content.
@@ -29,6 +32,7 @@ export function Layout() {
   return (
     <div className={styles.shell}>
       <main ref={main} tabIndex={-1} className={styles.main}>
+        <SessionOver />
         <Outlet />
       </main>
       <nav className={styles.nav} aria-label="Main">

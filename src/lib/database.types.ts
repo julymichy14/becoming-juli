@@ -176,6 +176,25 @@ export type Database = {
         };
         Relationships: [];
       };
+      push_devices: {
+        Row: {
+          created_at: string;
+          endpoint: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          endpoint: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          endpoint?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
       wallet_entries: {
         Row: {
           created_at: string;
@@ -225,6 +244,7 @@ export type Database = {
           ends_at: string;
           id: string;
           kind: string;
+          notified_at: string | null;
           planned_minutes: number;
           purpose: string;
           started_at: string;
@@ -238,6 +258,7 @@ export type Database = {
           ends_at: string;
           id: string;
           kind: string;
+          notified_at?: string | null;
           planned_minutes: number;
           purpose?: string;
           started_at?: string;
@@ -250,6 +271,7 @@ export type Database = {
           ends_at?: string;
           id?: string;
           kind?: string;
+          notified_at?: string | null;
           planned_minutes?: number;
           purpose?: string;
           started_at?: string;
@@ -263,6 +285,12 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      claim_ended_sessions: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          endpoint: string;
+        }[];
+      };
       complete_habit: { Args: { p_day: string; p_id: string; p_reflection?: string }; Returns: undefined };
       current_session: {
         Args: Record<PropertyKey, never>;
@@ -290,6 +318,7 @@ export type Database = {
       end_session: { Args: { p_id: string }; Returns: undefined };
       ensure_today: { Args: Record<PropertyKey, never>; Returns: string };
       pause_timer: { Args: { p_day: string; p_id: string }; Returns: undefined };
+      remove_push_device: { Args: { p_endpoint: string }; Returns: undefined };
       resume_timer: { Args: { p_day: string; p_id: string }; Returns: undefined };
       save_habit: {
         Args: {
@@ -308,6 +337,7 @@ export type Database = {
         Returns: string;
       };
       save_limits: { Args: { p_daily_limit?: number; p_rollover_cap?: number }; Returns: undefined };
+      save_push_device: { Args: { p_endpoint: string }; Returns: undefined };
       set_habit_status: { Args: { p_id: string; p_status: string }; Returns: undefined };
       start_session: {
         Args: { p_apps?: string[]; p_id: string; p_kind: string; p_minutes: number; p_purpose?: string };

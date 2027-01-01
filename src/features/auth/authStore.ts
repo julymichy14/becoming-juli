@@ -2,6 +2,7 @@ import type { Session } from '@supabase/supabase-js';
 import { useSyncExternalStore } from 'react';
 import { queryClient } from '../../lib/queryClient';
 import { sessionKey, supabase } from '../../lib/supabase';
+import { silenceDevice } from '../notifications/push';
 
 export type User = { id: string; email: string };
 type AuthState = {
@@ -67,7 +68,8 @@ supabase.auth.onAuthStateChange((event, session) => {
     case 'USER_UPDATED': // the new password was saved
       setState({ user: toUser(session), recovering: setRecovering(false), notice: '' });
       break;
-    case 'SIGNED_OUT':
+    case 'SIGNED_OUT': // by any route, also when the session was ended elsewhere
+      silenceDevice().catch(() => {});
       queryClient.clear();
       setState({ user: null, recovering: setRecovering(false), notice: '' });
       break;
