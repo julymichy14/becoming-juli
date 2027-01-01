@@ -1,10 +1,17 @@
 import { useEffect, useState } from 'react';
 import { Button } from '../../components/Button';
 import buttonStyles from '../../components/Button.module.css';
-import { formatWeek } from '../../lib/dates';
 import { bouquetBox } from '../../lib/flora';
-import { bouquetOf } from './Bouquet';
-import { totals, type Week } from './useLetters';
+import { inWords } from './blooms';
+
+export type Recap = {
+  /** Such as "December 28 to January 3" */
+  title: string;
+  blooms: number;
+  /** The bouquet, as SVG text from flora.ts */
+  drawing: string;
+  fileName: string;
+};
 
 const width = 1080;
 const height = 1350;
@@ -13,9 +20,9 @@ const height = 1350;
  * Draws the picture on this device. Nothing is uploaded. It has flowers, a number and dates,
  * but no habit names, so it can be shown to others.
  */
-async function drawPicture(week: Week) {
+async function drawPicture({ title, blooms, drawing, fileName }: Recap) {
   const box = bouquetBox;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${box.width * 4}" height="${box.height * 4}" viewBox="${box.x} ${box.y} ${box.width} ${box.height}" fill="none">${bouquetOf(week)}</svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${box.width * 4}" height="${box.height * 4}" viewBox="${box.x} ${box.y} ${box.width} ${box.height}" fill="none">${drawing}</svg>`;
   const bouquet = new Image();
   bouquet.src = `data:image/svg+xml,${encodeURIComponent(svg)}`;
   await Promise.all([
@@ -45,28 +52,27 @@ async function drawPicture(week: Week) {
     paint.fillStyle = color;
     paint.fillText(text, width / 2, y);
   };
-  const { done } = totals(week);
-  write(formatWeek(week.week), 168, '64px "Sorts Mill Goudy", serif', '#33462f');
-  write(`${done} ${done === 1 ? 'bloom' : 'blooms'}`, 1176, '68px "La Belle Aurore", cursive', '#7a3c49');
+  write(title, 168, '64px "Sorts Mill Goudy", serif', '#33462f');
+  write(inWords(blooms), 1176, '68px "La Belle Aurore", cursive', '#7a3c49');
   write('Becoming Juli', 1250, '36px "Sorts Mill Goudy", serif', '#46543f');
 
   const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));
   if (!blob) throw new Error('The picture came out empty');
-  return new File([blob], `bouquet-${week.week}.png`, { type: 'image/png' });
+  return new File([blob], `${fileName}.png`, { type: 'image/png' });
 }
 
 /**
  * On a phone this opens the share sheet, which can save to Photos. On a computer it downloads.
  * The picture is drawn beforehand, because an iPhone only shares right after a tap.
  */
-export function SavePicture({ week }: { week: Week }) {
+export function SavePicture({ title, blooms, drawing, fileName }: Recap) {
   const [picture, setPicture] = useState<{ file: File; url: string }>();
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     let url = '';
     let closed = false;
-    drawPicture(week).then(
+    drawPicture({ title, blooms, drawing, fileName }).then(
       (file) => {
         if (closed) return;
         url = URL.createObjectURL(file);
@@ -79,7 +85,7 @@ export function SavePicture({ week }: { week: Week }) {
       closed = true;
       URL.revokeObjectURL(url); // the browser keeps the picture in memory until then
     };
-  }, [week]);
+  }, [title, blooms, drawing, fileName]);
 
   async function share(file: File) {
     try {

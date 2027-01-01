@@ -1,9 +1,11 @@
 import { useEffect, type ReactNode } from 'react';
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
+import { pageAbove } from '../app/sections';
 import type { PlantKind } from '../lib/flora';
 import { Icon } from './Icon';
 import styles from './Page.module.css';
 import { Plant } from './Plant';
+import { SectionMenu } from './SectionMenu';
 
 type Props = {
   /** Short name for the top bar and the browser tab. */
@@ -22,6 +24,8 @@ type Props = {
 };
 
 export function Page({ name, bar = name, heading, note, lead, flower, children }: Props) {
+  const above = pageAbove(useLocation().pathname);
+
   useEffect(() => {
     document.title = `${name} · Becoming Juli`;
   }, [name]);
@@ -30,12 +34,22 @@ export function Page({ name, bar = name, heading, note, lead, flower, children }
     <div className={styles.spread}>
       <div className={styles.sheet}>
         <header className={styles.bar}>
-          <span>{bar}</span>
+          {above ? (
+            <Link to={above.to} className={styles.back} aria-label={`Back: ${above.name}`}>
+              <svg viewBox="0 0 12 20" aria-hidden="true">
+                <path d="M10 2 2 10l8 8" />
+              </svg>
+              {above.name}
+            </Link>
+          ) : (
+            <span>{bar}</span>
+          )}
           {/* Larger screens have Settings above the book, so CSS hides this link there. */}
           <Link to="/settings" className={styles.settings} aria-label="Settings">
             <Icon name="settings" />
           </Link>
         </header>
+        <SectionMenu />
         <h1>{heading}</h1>
         {note && <p className={styles.note}>{note}</p>}
         {lead}

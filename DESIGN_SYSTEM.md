@@ -35,9 +35,13 @@ Defined once, in `src/styles/tokens.css`. `tokens.test.ts` checks that every tex
 | Component | Use |
 |---|---|
 | `Page` | Both pages of the book: heading, handwritten `note`, `lead` or `flower` on the left, `children` on the right |
+| `SectionMenu` | The pages inside the open tab, at the top of `Page`. Swiped sideways on a phone, on two lines if needed on a Mac. `src/app/sections.ts` lists the pages and says where each back button goes |
 | `Plant` | One of 21 flowers as `seed`, `sprout`, `bud` or `bloom`. Drawings are in `src/lib/flora.ts` |
 | `Garden` | All of today's habits as plants |
 | `Bouquet` | One stem for every bloom of a week, drawn by `drawBouquet` in `src/lib/flora.ts` |
+| `Calendar` | A month of five-petal flowers that grow with the number of blooms |
+| `YearGrid` | A square for every day. The six mood colors in `src/features/color/moods.ts` stay different with color blindness; the list beside it says the same in words |
+| `UsageChart` | One color for all bars, the newest darker and bold, a number on each |
 | `EmptyState` | A plant and what will appear there |
 | `RowLink` | Full-width link to another page |
 | `Button` | `main` for the one main action, `pill` in a list, `quiet` for the rest |

@@ -1,10 +1,13 @@
 import { Page } from '../../components/Page';
 import { QueryNotice } from '../../components/QueryNotice';
+import { RowLink } from '../../components/RowLink';
 import { formatDay, fromDay } from '../../lib/dates';
 import { useBreaks } from '../breaks/useBreaks';
+import { Changes } from './Changes';
 import { SessionForm } from './SessionForm';
 import { SessionRunning } from './SessionRunning';
-import { useWallet, type Entry } from './useWallet';
+import { UsageChart } from './UsageChart';
+import { useWallet } from './useWallet';
 import styles from './WalletPage.module.css';
 
 export function WalletPage() {
@@ -19,7 +22,7 @@ export function WalletPage() {
     );
   }
 
-  const { balance, spent_today, daily_limit, session, entries, creations } = wallet.data;
+  const { day, held, balance, spent_today, daily_limit, session, entries, creations } = wallet.data;
   // Every session begins with one "spent" line, so the newest one belongs to the session that is going.
   const planned = -(entries.find((entry) => entry.kind === 'spent')?.minutes ?? 0);
   const heading = !session
@@ -54,10 +57,17 @@ export function WalletPage() {
       }
       flower={session ? undefined : 'lavender'}
     >
-      {!session && breaks.data?.now?.kind === 'vacation' && (
+      {held !== null && (
+        <RowLink
+          to="/color"
+          title="Color the day first"
+          detail={`Your ${held} min are safe. They come back as soon as the day has its color.`}
+        />
+      )}
+      {held === null && !session && breaks.data?.now?.kind === 'vacation' && (
         <p className={styles.note}>You are on vacation, so every app opens without a session.</p>
       )}
-      {!session && <SessionForm wallet={wallet.data} />}
+      {held === null && !session && <SessionForm wallet={wallet.data} />}
 
       {creations.length > 0 && (
         <section className={styles.section}>
@@ -76,40 +86,8 @@ export function WalletPage() {
         </section>
       )}
 
-      {entries.length > 0 && (
-        <section className={styles.section}>
-          <h2>Latest changes</h2>
-          <ul className={styles.list}>
-            {entries.map((entry) => (
-              <li key={entry.id}>
-                <span>
-                  {describe(entry)}
-                  <small>{formatDay(fromDay(entry.day))}</small>
-                </span>
-                <span className={styles.minutes}>
-                  {entry.minutes > 0 ? '+' : '−'}
-                  {Math.abs(entry.minutes)} min
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      <UsageChart />
+      <Changes entries={entries} today={day} />
     </Page>
   );
-}
-
-function describe({ kind, label }: Entry) {
-  switch (kind) {
-    case 'reversed':
-      return `${label}, undone`;
-    case 'spent':
-      return label || 'Social media';
-    case 'refunded':
-      return `${label || 'Social media'}, ended early`;
-    case 'expired':
-      return 'More than carries over';
-    default:
-      return label;
-  }
 }

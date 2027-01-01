@@ -43,6 +43,34 @@
   color: var(--ink);
 }
 
+.back {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  min-height: var(--tap);
+  margin-left: -6px;
+  padding: 0 12px 0 6px;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.back svg {
+  width: 10px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.back:active {
+  color: var(--plum);
+}
+
 .sheet h1 {
   overflow-wrap: anywhere;
 }

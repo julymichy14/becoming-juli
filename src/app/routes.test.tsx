@@ -15,6 +15,9 @@ vi.mock('../lib/supabase', () => {
   const query = {
     eq: () => query,
     gte: () => query,
+    lte: () => query,
+    lt: () => query,
+    not: () => query,
     order: () => Object.assign(answer([]), { limit: () => answer([]) }),
     single: () => answer({ timezone: 'UTC', daily_limit_minutes: 60, rollover_cap_minutes: 60 }),
     maybeSingle: () => answer(null),
@@ -25,9 +28,23 @@ vi.mock('../lib/supabase', () => {
       auth: { onAuthStateChange: vi.fn() },
       from: () => ({ select: () => query }),
       rpc: (name: string) =>
-        Object.assign(answer(name === 'ensure_today' ? '2026-12-31' : name === 'journal_lock' ? 'none' : []), {
-          single: () => answer({ balance: 0, spent_today: 0, daily_limit: 60, rollover_cap: 60, required_left: 0 }),
-        }),
+        Object.assign(
+          answer(
+            name === 'ensure_today'
+              ? '2026-12-31'
+              : name === 'month_totals'
+                ? [{ month: 1, earned: 0, used: 0, pages: 0 }]
+                : name === 'color_today'
+                  ? [{ started: null, latest: '2026-12-31', due: null }]
+                  : name === 'journal_lock'
+                    ? 'none'
+                    : [],
+          ),
+          {
+            single: () =>
+              answer({ balance: 0, spent_today: 0, daily_limit: 60, rollover_cap: 60, required_left: 0, held: null }),
+          },
+        ),
     },
   };
 });
@@ -55,9 +72,17 @@ test.each([
   ['/growth', 'Look back without keeping score', 'Growth'],
   ['/growth/2026-12-21', 'There is no letter for this week', 'Sunday Letter'],
   ['/growth/nope', 'There is no letter for this week', 'Sunday Letter'],
+  ['/growth/milestones', 'Milestones', 'Milestones'],
+  ['/growth/month/2026-12', 'December 2026', 'December 2026'],
+  ['/growth/month/2026-13', 'There is no such month', 'Month'],
+  ['/growth/year/2026', '2026 in bloom', '2026 in bloom'],
+  ['/growth/year/x', 'There is no such year', 'Year'],
+  ['/growth/year/2026/statistics', '2026 in statistics', '2026 in statistics'],
+  ['/growth/habit/gone', 'This habit has no story yet', 'Habit story'],
   ['/journal', 'A quiet place to write', 'Journal'],
   ['/journal/new', 'What is on your mind?', 'New entry'],
   ['/journal/key', 'A key for your journal', 'Journal key'],
+  ['/color', 'My Year in Color', 'My Year in Color'],
   ['/breaks', 'Rest is part of it', 'Breaks'],
   ['/settings', 'Settings', 'Settings'],
   ['/apps', 'What comes before each app', 'Your apps'],
@@ -84,6 +109,12 @@ describe('gate', () => {
     open('/gate?app=instagram');
     expect(screen.getByRole('heading', { name: 'Instagram can wait a moment' })).toBeInTheDocument();
     expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
+  });
+
+  test('asks for the color of the day', () => {
+    open('/gate?needs=color');
+    expect(screen.getByRole('heading', { name: 'Your day is waiting for its color' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Color the day' })).toHaveAttribute('href', '/color');
   });
 
   test('says that a session is over', () => {

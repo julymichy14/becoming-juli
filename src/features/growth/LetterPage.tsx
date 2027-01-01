@@ -5,7 +5,7 @@ import { RowLink } from '../../components/RowLink';
 import { formatWeek } from '../../lib/dates';
 import { flowers } from '../../lib/flora';
 import { useProfile } from '../settings/useProfile';
-import { Bouquet } from './Bouquet';
+import { Bouquet, bouquetOf } from './Bouquet';
 import styles from './Growth.module.css';
 import { byCategory, writeLetter } from './letter';
 import { SavePicture } from './SavePicture';
@@ -119,7 +119,12 @@ function Letter({ monday }: { monday: string }) {
       <div className={styles.save}>
         {done > 0 && (
           <>
-            <SavePicture week={week} />
+            <SavePicture
+              title={formatWeek(monday)}
+              blooms={done}
+              drawing={bouquetOf(week)}
+              fileName={`bouquet-${monday}`}
+            />
             <p className={styles.small}>The picture shows your flowers and the dates, not the names of your habits.</p>
           </>
         )}

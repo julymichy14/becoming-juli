@@ -124,7 +124,25 @@
 - [x] Removed two test pictures that Phase 9 had published by mistake
 - [x] Names in quotation marks are never spelling mistakes (owner's idea)
 - [x] Owner approved updating the online database and the live site
-- [ ] Owner tries the key and the German check on iPhone
+- [x] First publish was stopped by a test that was too quick; the test was corrected
+- [x] Owner checked German on the live app, and the minutes arrived
+- [ ] Owner tries the journal key on iPhone
+
+## Phase 11
+- [x] My Year in Color: a color and a few words every evening, kept by the database, with tests
+- [x] From 21:00 until it is done: wallet at zero and every connected app waits (owner's rule)
+- [x] Wallet: latest changes grouped by day, and a chart of the minutes used by day and by week
+- [x] Owner approved updating the online database and the live site
+- [x] Migration applied online and matches the tested one
+- [ ] Owner adds the 21:01 automation on iPhone
+
+## Phase 12
+- [x] Herbarium: month calendar, month and year pages with bouquets to save, habit stories, milestones
+- [x] A menu of subpages in Today, Growth and Settings, and a back button on every subpage
+- [x] Year statistics: best and hardest weeks, streaks, most joyful and stressed times (owner's idea)
+- [x] Flowers of a deleted habit are kept; its reflections are deleted
+- [x] Owner approved updating the online database and the live site
+- [x] Migration applied online and matches the tested one
 
 ## Next
-- Phase 11: Herbarium (Growth page)
+- Ideas to choose from: vision board, letters to my future self, seasonal themes, photo memories

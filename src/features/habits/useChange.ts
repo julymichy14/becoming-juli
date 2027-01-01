@@ -37,6 +37,12 @@ export function describeChangeError(error: unknown) {
       return 'Another session is going. End it first.';
     case 'session_over':
       return 'An earlier try did start, and that session is over. Press Start for a new one.';
+    case 'color_first':
+      return 'Color the day first, in My Year in Color.';
+    case 'color_early':
+      return 'That day gets its color at 21:00.';
+    case 'color_range':
+      return 'That day is before you began, so it stays empty.';
     case 'habits_first':
       return 'Finish today’s required habits first.';
     case 'not_enough_minutes':

@@ -1,6 +1,6 @@
 -- Run with: npm run test:db. Everything is rolled back at the end.
 begin;
-select plan(60);
+select plan(63);
 
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-00000000000a', 'a@example.test'),
@@ -63,7 +63,7 @@ select pg_temp.finish(:read);
 reset role;
 alter table public.habit_days enable trigger pay_habit;
 set local role authenticated;
-select results_eq('select * from public.wallet_today()', $$ values (0, 0, 60, 60, 0) $$, 'the wallet starts at zero');
+select results_eq('select * from public.wallet_today()', $$ values (0, 0, 60, 60, 0, null::integer) $$, 'the wallet starts at zero');
 select lives_ok(format('select pg_temp.undo(%L)', :read), 'undoing a habit from before the wallet works');
 select is(pg_temp.balance(), 0, 'and takes nothing away');
 
@@ -116,6 +116,8 @@ select public.end_session(:s1);
 select public.end_session(:s1);
 select pg_temp.pass(1);
 select results_eq('select balance, spent_today from public.wallet_today()', $$ values (32, 8) $$, 'whole unused minutes come back, once');
+select is((select minutes from public.used_by_day() order by day desc limit 1), 8, 'the chart counts only what was used');
+select ok((select count(*) between 50 and 56 and extract(isodow from min(day)) = 1 from public.used_by_day()), 'every day of eight weeks, from a Monday');
 select results_eq('select used_minutes from public.wallet_sessions', $$ values (8) $$, 'and the session shows what was used');
 select is_empty('select * from public.current_session()', 'it is over');
 
@@ -148,6 +150,7 @@ select pg_temp.become('b');
 select is_empty('select 1 from public.wallet_entries', 'B sees none of A''s entries');
 select is_empty('select 1 from public.wallet_sessions', 'B sees none of A''s sessions');
 select results_eq('select balance, spent_today from public.wallet_today()', $$ values (0, 0) $$, 'B has their own empty wallet');
+select is((select sum(minutes) from public.used_by_day()), 0::bigint, 'and sees none of A''s use');
 select public.end_session(:s3);
 select throws_ok(format($$ select public.start_session(%L, 'leisure', 1, '', '{instagram}') $$, :s4), 'P0001', 'not_enough_minutes', 'B cannot spend A''s minutes');
 select pg_temp.become('a');

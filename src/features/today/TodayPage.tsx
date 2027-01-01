@@ -5,6 +5,8 @@ import { QueryNotice } from '../../components/QueryNotice';
 import { RowLink } from '../../components/RowLink';
 import { daysBetween, formatDay, formatWeek, fromDay } from '../../lib/dates';
 import { describeBreak, useBreaks } from '../breaks/useBreaks';
+import { ColorTask } from '../color/ColorTask';
+import { useColorToday } from '../color/useColor';
 import { TimeLeft } from '../focus/TimeLeft';
 import { useTodaysHabits } from '../habits/useHabits';
 import { useProfile } from '../settings/useProfile';
@@ -21,6 +23,7 @@ export function TodayPage() {
   const today = useTodaysHabits();
   const breaks = useBreaks();
   const profile = useProfile();
+  const color = useColorToday().data;
   const letter = useLetters().data?.[0];
   const [notes, setNotes] = useState<Record<string, RowNote>>({});
 
@@ -88,6 +91,7 @@ export function TodayPage() {
       {timer && timer.day !== day && (
         <RowLink to={`/focus/${timer.habitId}/${timer.day}`} title={timer.name} detail={<TimeLeft timer={timer} />} />
       )}
+      <ColorTask day={day} />
       {habits.length === 0 ? (
         <>
           <EmptyState plant="olive">
@@ -126,6 +130,9 @@ export function TodayPage() {
         title={breaks.data?.now ? describeBreak(breaks.data.now) : 'Take a break'}
         detail={breaks.data?.now ? 'Change it, or plan another.' : 'Plan a rest day or a vacation.'}
       />
+      {color && !color.started && (
+        <RowLink to="/color" title="My Year in Color" detail="One color and a few words, every evening at 21:00." />
+      )}
       <RowLink to="/journal" title="Journal" detail="A few lines about your day. In German, they can earn minutes." />
     </Page>
   );

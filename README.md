@@ -4,7 +4,7 @@
 
 A mobile-first web app that puts intentional habits before social media. You choose your habits, finish them, earn minutes, and decide how to spend them.
 
-**Status:** Phase 10, a key for the journal and minutes for correct German.
+**Status:** Phase 12, My Year in Color and the Herbarium.
 
 **Live:** https://julymichy14.github.io/becoming-juli/
 

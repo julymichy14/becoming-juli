@@ -1,12 +1,18 @@
 import { Navigate, type RouteObject } from 'react-router';
 import { RequireAccount } from '../features/auth/RequireAccount';
+import { ColorPage } from '../features/color/ColorPage';
 import { FocusPage } from '../features/focus/FocusPage';
 import { AppsPage } from '../features/gate/AppsPage';
 import { BreaksPage } from '../features/breaks/BreaksPage';
 import { ConnectPage } from '../features/gate/ConnectPage';
 import { GatePage } from '../features/gate/GatePage';
 import { GrowthPage } from '../features/growth/GrowthPage';
+import { HabitStoryPage } from '../features/growth/HabitStoryPage';
 import { LetterPage } from '../features/growth/LetterPage';
+import { MilestonesPage } from '../features/growth/MilestonesPage';
+import { MonthPage } from '../features/growth/MonthPage';
+import { StatisticsPage } from '../features/growth/StatisticsPage';
+import { YearPage } from '../features/growth/YearPage';
 import { EditHabitPage } from '../features/habits/EditHabitPage';
 import { HabitsPage } from '../features/habits/HabitsPage';
 import { NewHabitPage } from '../features/habits/NewHabitPage';
@@ -38,6 +44,11 @@ export const routes: RouteObject[] = [
       { path: '/focus/:id/:day', element: <FocusPage /> },
       { path: '/wallet', element: <WalletPage /> },
       { path: '/growth', element: <GrowthPage /> },
+      { path: '/growth/milestones', element: <MilestonesPage /> },
+      { path: '/growth/month/:month', element: <MonthPage /> },
+      { path: '/growth/year/:year', element: <YearPage /> },
+      { path: '/growth/year/:year/statistics', element: <StatisticsPage /> },
+      { path: '/growth/habit/:id', element: <HabitStoryPage /> },
       { path: '/growth/:week', element: <LetterPage /> },
       {
         element: <JournalLock />,
@@ -47,6 +58,7 @@ export const routes: RouteObject[] = [
           { path: '/journal/:id', element: <EntryPage /> },
         ],
       },
+      { path: '/color', element: <ColorPage /> },
       { path: '/breaks', element: <BreaksPage /> },
       { path: '/apps', element: <AppsPage /> },
       { path: '/connect', element: <ConnectPage /> },

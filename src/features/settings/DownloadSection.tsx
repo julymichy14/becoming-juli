@@ -30,7 +30,7 @@ export function DownloadSection() {
     <section className={styles.section}>
       <h2>Your data</h2>
       <p>
-        One file with your habits, their history, wallet, breaks and journal. The free database has no backups you can
+        One file with your habits, their history, wallet, breaks, colors and journal. The free database has no backups you can
         reach, so save a copy now and then. It holds your private writing, so keep it somewhere safe.
       </p>
       <div className={styles.form}>

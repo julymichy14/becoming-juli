@@ -95,8 +95,35 @@ It records an intention. The app says plainly that it cannot tell creating from 
   - Words you are writing when it closes can still be saved.
 - Private to the account, but not end-to-end encrypted, also with a key. The app says so.
 
+## My Year in Color
+One color and a few words for every day, seen as a whole year. It is off until you start it.
+- Six colors: joyful, loved, calm, tired, sad, stressed. Both the color and the words are needed.
+- A day opens at 21:00 in your timezone, never earlier.
+- **Owner's rule:** from 21:00 until it is done, the wallet shows 0 minutes, no session can start and every connected app is redirected. That includes WhatsApp without "Open anyway", apps that are always free, running sessions, rest days and vacations. After midnight it keeps waiting for the day before.
+- The minutes are only hidden, never written off, so all of them are back at once.
+- Only the newest day locks. Older gaps can be filled in later, back to the day it began.
+- It can be stopped, but not while a day is missing. The colors stay.
+- An automation at 21:01 that sends `evening` to the shortcut opens the page by itself. It does nothing when the day has its color.
+- As with all redirection, it is a pause you set up: Shortcuts can be turned off, and phone calls are never affected.
+- The journal key does not cover these words.
+
+## Minutes used
+The wallet shows the minutes of each day of a week, or of the last eight weeks. This week is compared with the same days of the week before. It counts sessions, and says that it cannot see real screen time. Latest changes are grouped by day.
+
+## Herbarium
+Growth looks back without keeping score. Only the statistics page, which the owner asked for, has percentages and streaks.
+- **Month:** a calendar whose flowers are bigger when more bloomed. A day shows its habits, its color and what you wrote when you finished. Then a bouquet, numbers and the letters of that month.
+- **Year:** the same for a whole year, beginning with the month of the first bloom. A bouquet holds about 48 stems; above that, the stems are shared out in proportion, and the page says so.
+- **Statistics:** the best and hardest week, month and weekday, by the share of planned habits that were finished; the longest streak and the longest time without a bloom; how often each color came, with its strongest week and month; the months with the most minutes. They fill in during the year.
+  - Only weeks and months that are over are compared, with at least 3 or 7 days that had habits. Breaks never count. Today is not judged yet.
+- **Habit story:** done and planned, week by week. Breaks and pauses do not count.
+- **Milestones:** the date of the first, 10th, 25th bloom and so on, also for colors and journal pages. Only what was written down.
+- The journal shows only its number of pages here, so a closed journal stays closed.
+- Deleting a habit deletes its days and reflections. Its name, plant and planned or finished days are kept. Habits deleted before Phase 12 keep only their weekly bouquets.
+- Month and year bouquets can be saved as a picture, without habit names.
+
 ## Your data
-Settings can save one file (JSON) with habits, history, wallet, breaks, journal and app rules. It holds no tokens or device addresses. The app cannot load it back in.
+Settings can save one file (JSON) with habits, history, wallet, breaks, colors, journal and app rules. It holds no tokens or device addresses. The app cannot load it back in.
 
 ## How redirection works on iPhone
 1. You add one Shortcuts automation per app, each passing that app's name to one shared shortcut.
@@ -117,6 +144,7 @@ Limits, stated in the app too:
 ## Navigation
 - iPhone tabs: Today, Habits, Wallet, Growth, Journal.
 - Today also links to the Journal. Settings is a gear in the header.
+- Today, Growth and Settings have a small menu of their own pages at the top. Every page below the first has a back button to the page above it.
 - iPad and Mac: a journal with five divider tabs, including Journal. Settings is an icon at the top right.
 - Today greets you by the time of day, with your name if you give one. A daily Bible verse (King James Version) is off until you turn it on.
 - Each habit has one of 21 flowers: a seed, a sprout when its timer starts, a bud from half the time, and a bloom when done. Habits without a timer go from seed to bloom.

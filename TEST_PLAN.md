@@ -104,3 +104,17 @@ On the iPhone:
 - [ ] The key field shows the number pad
 - [ ] "Check my German" answers, and its minutes are in the Wallet
 - [ ] After "Lock my journal", closing and opening the app still asks for the key
+
+## My Year in Color checklist (Phase 11)
+Automatic: `supabase/tests/color.test.sql` (when it locks, what it locks, nothing is lost, privacy), `src/features/wallet/usage.test.ts` (comparing weeks) and `e2e/color.spec.ts`.
+
+On the iPhone:
+- [ ] After 21:00, Instagram and WhatsApp both open the pause page, and WhatsApp has no "Open anyway"
+- [ ] The automation at 21:01 opens the page by itself, also from inside an app
+- [ ] After saving the color, the minutes are back and the apps follow their own rules again
+
+## Herbarium checklist (Phase 12)
+Automatic: `supabase/tests/herbarium.test.sql` (counts, deleted habits, closed journal, privacy), `src/features/growth/blooms.test.ts` and `e2e/herbarium.spec.ts`.
+
+On the iPhone:
+- [ ] A month and a year can be saved to Photos

@@ -80,7 +80,8 @@ function HabitActions({ habit }: { habit: Habit }) {
       {confirming ? (
         <div>
           <p className={styles.warning}>
-            Delete {habit.name} and all its past days? This cannot be undone. Archiving keeps them.
+            Delete {habit.name}, with its days and everything you wrote about it? This cannot be undone. The flowers it
+            grew stay in your herbarium.
           </p>
           <div className={styles.choice}>
             {/* The pressed button just disappeared, so move focus on purpose, to the safe choice. */}
@@ -99,7 +100,7 @@ function HabitActions({ habit }: { habit: Habit }) {
           <Button variant="quiet" autoFocus={confirming === false} onClick={() => setConfirming(true)}>
             Delete this habit
           </Button>
-          <p>Removes it and its history.</p>
+          <p>Removes it and its reflections. Its flowers stay in Growth.</p>
         </div>
       )}
       {error && <p role="alert">{error}</p>}

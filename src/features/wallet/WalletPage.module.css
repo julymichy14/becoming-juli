@@ -182,3 +182,55 @@
   color: var(--ink-soft);
   font-size: 0.9375rem;
 }
+
+.day {
+  border-bottom: 1.5px dashed var(--rule);
+}
+
+.day summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--tap);
+  padding: 10px 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* "display: flex" hides the browser's own triangle */
+.day summary span::before {
+  content: '▸';
+  display: inline-block;
+  width: 1.2em;
+}
+
+.day[open] summary span::before {
+  content: '▾';
+}
+
+.day summary small {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+/* Lines up with the day's name when there is no room beside it */
+.day summary span {
+  margin-right: auto;
+}
+
+@media (max-width: 420px) {
+  .day summary small {
+    padding-left: 1.2em;
+  }
+}
+
+.day .list {
+  margin: 0 0 8px 1.2em;
+}
+
+.day .list li:last-child {
+  border: 0;
+}

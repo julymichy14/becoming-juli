@@ -1,0 +1,70 @@
+.calendar {
+  width: 100%;
+  margin-top: 16px;
+  border-collapse: separate;
+  border-spacing: 3px;
+  table-layout: fixed;
+}
+
+.calendar th {
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.calendar td {
+  padding: 0;
+}
+
+.calendar button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 52px;
+  padding: 4px 0 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: var(--page);
+  color: var(--ink);
+  font: 0.8125rem/1.1 var(--sans);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.calendar button:disabled {
+  background: none;
+  border-color: var(--rule);
+  cursor: default;
+}
+
+.calendar button[aria-current] {
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.calendar button[aria-pressed='true'] {
+  border-color: var(--sage-deep);
+  box-shadow: inset 0 0 0 1px var(--sage-deep);
+}
+
+.calendar svg {
+  width: 28px;
+  height: 28px;
+  margin-top: 1px;
+  fill: #c9687a;
+  stroke: var(--page);
+  stroke-width: 0.7;
+}
+
+.calendar circle {
+  fill: #7a3c49;
+}
+
+.calendar i {
+  display: block;
+  margin-top: 6px;
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+}

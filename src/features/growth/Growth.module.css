@@ -187,3 +187,169 @@
     top: 24px;
   }
 }
+
+/* The herbarium */
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  justify-content: space-between;
+}
+
+.turn a,
+.links a,
+.save a {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+}
+
+.day {
+  margin-top: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1.5px dashed var(--rule);
+  overflow-wrap: anywhere;
+}
+
+.day blockquote {
+  margin: 12px 0 0;
+  padding-left: 14px;
+  border-left: 3px solid var(--rose);
+  white-space: pre-line;
+}
+
+.day small {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+.mood {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  margin-top: 8px;
+}
+
+.mood span {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+}
+
+/* A page of a scrapbook: a taped card with a handwritten caption */
+.scrap {
+  position: relative;
+  max-width: 320px;
+  margin: 34px auto 10px;
+  padding: 18px 12px 14px;
+  background: var(--page);
+  box-shadow: 0 5px 12px -5px rgb(95 75 42 / 0.4);
+  text-align: center;
+  transform: rotate(-1.2deg);
+}
+
+.scrap::before,
+.scrap::after {
+  content: '';
+  position: absolute;
+  top: -9px;
+  left: 14px;
+  width: 64px;
+  height: 20px;
+  background: rgb(216 165 173 / 0.72);
+  transform: rotate(-8deg);
+}
+
+.scrap::after {
+  right: 14px;
+  left: auto;
+  background: rgb(185 172 201 / 0.72);
+  transform: rotate(7deg);
+}
+
+.scrap svg {
+  display: block;
+  width: 100%;
+  height: 280px;
+}
+
+.scrap figcaption {
+  color: var(--plum);
+  font: 1.5625rem/1.2 var(--hand);
+}
+
+.links,
+.plants {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plants a {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1.5px dashed var(--rule);
+  color: inherit;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.plants span {
+  min-width: 0;
+  font: 1.25rem/1.25 var(--serif);
+}
+
+.plants svg {
+  flex: none;
+  width: 40px;
+}
+
+.plants small {
+  display: block;
+  color: var(--ink-soft);
+  font: 0.9375rem/1.4 var(--sans);
+}
+
+.older summary {
+  min-height: var(--tap);
+  padding: 10px 0;
+  cursor: pointer;
+}
+
+/* Statistics */
+.facts {
+  margin: 8px 0 0;
+}
+
+.facts > div {
+  padding: 12px 0;
+  border-bottom: 1.5px dashed var(--rule);
+}
+
+.facts dt {
+  font-weight: 600;
+}
+
+.facts dd {
+  margin: 2px 0 0;
+  color: var(--ink-soft);
+}
+
+.facts .fact {
+  color: var(--ink);
+  font: 1.5rem/1.3 var(--serif);
+}
+
+.facts .moodBar {
+  margin: 6px 0;
+}
+
+.moodBar span {
+  display: block;
+  height: 12px;
+  border-radius: 0 4px 4px 0;
+}

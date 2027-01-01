@@ -28,6 +28,31 @@ export type Database = {
         };
         Relationships: [];
       };
+      color_days: {
+        Row: {
+          created_at: string;
+          day: string;
+          mood: string;
+          note: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          day: string;
+          mood: string;
+          note: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          day?: string;
+          mood?: string;
+          note?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
       focus_timers: {
         Row: {
           day: string;
@@ -366,8 +391,40 @@ export type Database = {
         };
         Relationships: [];
       };
+      kept_days: {
+        Row: {
+          category: string;
+          day: string;
+          done: boolean;
+          habit_id: string;
+          name: string;
+          plant: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          category: string;
+          day: string;
+          done: boolean;
+          habit_id: string;
+          name: string;
+          plant: string;
+          user_id: string;
+        };
+        Update: {
+          category?: string;
+          day?: string;
+          done?: boolean;
+          habit_id?: string;
+          name?: string;
+          plant?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
       profiles: {
         Row: {
+          color_from: string | null;
           created_at: string;
           daily_limit_minutes: number;
           days_filled_through: string | null;
@@ -381,6 +438,7 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
+          color_from?: string | null;
           created_at?: string;
           daily_limit_minutes?: number;
           days_filled_through?: string | null;
@@ -393,6 +451,7 @@ export type Database = {
           user_id: string;
         };
         Update: {
+          color_from?: string | null;
           created_at?: string;
           daily_limit_minutes?: number;
           days_filled_through?: string | null;
@@ -583,6 +642,13 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      bloom_year: {
+        Args: { p_year: number };
+        Returns: {
+          day: string;
+          habits: Json;
+        }[];
+      };
       claim_ended_sessions: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -590,6 +656,14 @@ export type Database = {
         }[];
       };
       close_journal: { Args: Record<PropertyKey, never>; Returns: undefined };
+      color_today: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          due: string;
+          latest: string;
+          started: string;
+        }[];
+      };
       complete_habit: { Args: { p_day: string; p_id: string; p_reflection?: string }; Returns: undefined };
       connect_device: {
         Args: { p_name: string };
@@ -620,6 +694,14 @@ export type Database = {
           target_minutes: number;
         }[];
       };
+      day_totals: {
+        Args: { p_year: number };
+        Returns: {
+          day: string;
+          done: number;
+          planned: number;
+        }[];
+      };
       delete_entry: { Args: { p_id: string }; Returns: undefined };
       delete_habit: { Args: { p_id: string }; Returns: undefined };
       disconnect_device: { Args: { p_id: string }; Returns: undefined };
@@ -637,6 +719,18 @@ export type Database = {
           today: string;
         }[];
       };
+      habit_story: {
+        Args: { p_habit: string };
+        Returns: {
+          done: number;
+          first_day: string;
+          name: string;
+          planned: number;
+          plant: string;
+          total: number;
+          week: string;
+        }[];
+      };
       journal_is_open: { Args: Record<PropertyKey, never>; Returns: boolean };
       journal_lock: { Args: Record<PropertyKey, never>; Returns: string };
       letters: {
@@ -650,6 +744,24 @@ export type Database = {
           week: string;
         }[];
       };
+      milestones: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          kind: string;
+          next: number;
+          reached: Json;
+          total: number;
+        }[];
+      };
+      month_totals: {
+        Args: { p_year: number };
+        Returns: {
+          earned: number;
+          month: number;
+          pages: number;
+          used: number;
+        }[];
+      };
       open_anyway: { Args: { p_code: string }; Returns: boolean };
       open_journal: { Args: { p_key: string }; Returns: string };
       pause_timer: { Args: { p_day: string; p_id: string }; Returns: undefined };
@@ -657,6 +769,7 @@ export type Database = {
       remove_journal_key: { Args: Record<PropertyKey, never>; Returns: undefined };
       remove_push_device: { Args: { p_endpoint: string }; Returns: undefined };
       resume_timer: { Args: { p_day: string; p_id: string }; Returns: undefined };
+      save_color: { Args: { p_day: string; p_mood: string; p_note: string }; Returns: undefined };
       save_entry: {
         Args: {
           p_body: string;
@@ -689,22 +802,32 @@ export type Database = {
       save_push_device: { Args: { p_endpoint: string }; Returns: undefined };
       set_habit_status: { Args: { p_id: string; p_status: string }; Returns: undefined };
       set_journal_key: { Args: { p_key: string }; Returns: undefined };
+      start_color: { Args: Record<PropertyKey, never>; Returns: undefined };
       start_session: {
         Args: { p_apps?: string[]; p_id: string; p_kind: string; p_minutes: number; p_purpose?: string };
         Returns: undefined;
       };
       start_timer: { Args: { p_day: string; p_id: string }; Returns: undefined };
+      stop_color: { Args: Record<PropertyKey, never>; Returns: undefined };
       stop_timer: { Args: { p_day: string; p_id: string }; Returns: undefined };
       take_break: {
         Args: { p_ends_on: string; p_id: string; p_kind: string; p_starts_on: string };
         Returns: undefined;
       };
       undo_completion: { Args: { p_day: string; p_id: string }; Returns: undefined };
+      used_by_day: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          day: string;
+          minutes: number;
+        }[];
+      };
       wallet_today: {
         Args: Record<PropertyKey, never>;
         Returns: {
           balance: number;
           daily_limit: number;
+          held: number;
           required_left: number;
           rollover_cap: number;
           spent_today: number;

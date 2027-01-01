@@ -12,7 +12,7 @@ test('from a locked app to an open one, as the shortcut sees it', async ({ page,
 
   // WhatsApp asks for one habit
   await page.goto('./#/settings');
-  await page.getByRole('link', { name: 'Your apps' }).click();
+  await page.getByRole('link', { name: /^Your apps What/ }).click();
   await expectAccessible(page);
   const menu = await page.getByLabel('WhatsApp opens after').boundingBox();
   expect(menu?.height).toBeGreaterThanOrEqual(44); // easy to tap

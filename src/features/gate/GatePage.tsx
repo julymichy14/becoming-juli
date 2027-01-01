@@ -16,7 +16,7 @@ export function GatePage() {
   const app = appNames.get(params.get('app') ?? '');
   const name = app ?? 'That app';
   const pass = params.get('pass') ?? '';
-  const { heading, text, to, action } = describe(name, params);
+  const { heading, text, to, action } = describe(name, params, Boolean(app));
 
   useEffect(() => {
     document.title = 'A pause · Becoming Juli';
@@ -40,7 +40,7 @@ export function GatePage() {
   );
 }
 
-function describe(name: string, params: URLSearchParams) {
+function describe(name: string, params: URLSearchParams, known: boolean) {
   const today = { to: '/today', action: 'See today' };
   if (params.get('session') === 'over') {
     return {
@@ -55,6 +55,13 @@ function describe(name: string, params: URLSearchParams) {
       return { heading, text: 'Today’s required habits come first.', ...today };
     case 'habit':
       return { heading, text: `The habit you chose for ${name} comes first.`, ...today };
+    case 'color':
+      return {
+        heading: known ? heading : 'Your day is waiting for its color', // at 21:00 no app was opened
+        text: 'My Year in Color comes first. Choose a color and write a few words, then everything opens again.',
+        to: '/color',
+        action: 'Color the day',
+      };
     case 'session':
       return {
         heading,

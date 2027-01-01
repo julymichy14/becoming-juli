@@ -127,3 +127,19 @@ export async function checkGermanHere(entry: string, headers: Record<string, str
     globalThis.fetch = real;
   }
 }
+
+/** Moves this account to a place on earth where it is now about noon or about 22:00. */
+export async function makeIt(email: string, time: 'noon' | 'evening') {
+  const hour = time === 'noon' ? 12 : 22;
+  // "Etc/GMT-3" is three hours ahead. From -11 to +12 they cover every hour once.
+  const offset = ((hour - new Date().getUTCHours() + 36) % 24) - 12;
+  const timezone = `Etc/GMT${offset > 0 ? '-' : '+'}${Math.abs(offset)}`;
+  const today = new Date(Date.now() + offset * 3_600_000).toISOString().slice(0, 10);
+  const { data } = await admin.auth.admin.listUsers({ perPage: 1000 });
+  const user = data.users.find((u) => u.email === email);
+  const { error } = await admin
+    .from('profiles')
+    .update({ timezone, days_filled_through: null, ...(time === 'evening' && { color_from: today }) })
+    .eq('user_id', user?.id ?? '');
+  if (error) throw error;
+}

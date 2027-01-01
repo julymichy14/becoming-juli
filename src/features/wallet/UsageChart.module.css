@@ -1,0 +1,76 @@
+.choice {
+  margin-top: 10px;
+}
+
+.week {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.bars {
+  display: flex;
+  gap: 4px;
+  height: 200px;
+  margin: 12px 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.bars li {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column-reverse; /* the day's name is read first and stands below */
+  min-width: 0;
+}
+
+.label {
+  padding-top: 6px;
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+  line-height: 1.25;
+  text-align: center;
+  white-space: pre-line;
+}
+
+.track {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  border-bottom: 1.5px solid var(--rule);
+}
+
+.number {
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.bar {
+  width: 100%;
+  max-width: 28px;
+  border-radius: 4px 4px 0 0;
+  background: var(--olive);
+}
+
+/* Today, or this week. Also bold, so it does not depend on color alone. */
+.bars li[data-now] .bar {
+  background: var(--sage-deep);
+}
+
+.bars li[data-now] .label {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

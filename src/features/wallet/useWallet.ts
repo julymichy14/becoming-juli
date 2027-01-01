@@ -30,12 +30,16 @@ async function fetchSession() {
 
 async function fetchWallet() {
   // First, so a new day has begun and a timer that ended has paid.
-  const { error: todayError } = await supabase.rpc('ensure_today');
+  const { data: day, error: todayError } = await supabase.rpc('ensure_today');
   if (todayError) throw todayError;
   const [wallet, session, entries, creations] = await Promise.all([
     supabase.rpc('wallet_today').single(),
     fetchSession(),
-    supabase.from('wallet_entries').select('id, day, kind, minutes, label').order('id', { ascending: false }).limit(20),
+    supabase
+      .from('wallet_entries')
+      .select('id, day, kind, minutes, label')
+      .order('id', { ascending: false })
+      .limit(200),
     supabase
       .from('wallet_sessions')
       .select('id, day, purpose, used_minutes')
@@ -46,7 +50,9 @@ async function fetchWallet() {
   if (wallet.error) throw wallet.error;
   if (entries.error) throw entries.error;
   if (creations.error) throw creations.error;
-  return { ...wallet.data, session, entries: entries.data, creations: creations.data };
+  // The types cannot know it, but "held" is empty unless My Year in Color is waiting.
+  const held = wallet.data.held as number | null;
+  return { ...wallet.data, held, day, session, entries: entries.data, creations: creations.data };
 }
 
 export function useWallet() {
