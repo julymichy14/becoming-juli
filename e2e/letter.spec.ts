@@ -39,6 +39,7 @@ test('a past week becomes a letter that outlives its habits', async ({ page }, i
   await page.getByRole('link', { name: 'Draw' }).click();
   await page.getByRole('button', { name: 'Delete' }).click();
   await page.getByRole('button', { name: /forever/ }).click();
+  await expect(page.getByRole('link', { name: 'Add a habit' })).toBeVisible(); // back on Habits, so it is deleted
   await expect(page.getByRole('link', { name: 'Draw' })).toHaveCount(0);
   await page.goto(`./#/growth/${mondayAgo(2)}`);
   await expect(page.getByText('This week, 9 of your 12 planned habits came into bloom.')).toBeVisible();
