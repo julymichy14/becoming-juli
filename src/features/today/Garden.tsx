@@ -1,6 +1,7 @@
 import { PlantDrawing } from '../../components/Plant';
 import { growthStage } from '../../lib/flora';
 import { useMsLeft, type FocusTimer } from '../focus/useFocusTimer';
+import { Visitors } from '../garden/Visitors';
 import { plantKind, type HabitDay } from '../habits/useHabits';
 import styles from './TodayPage.module.css';
 
@@ -67,6 +68,7 @@ export function Garden({ habits, timer }: { habits: HabitDay[]; timer: FocusTime
           </g>
         );
       })}
+      <Visitors width={width} ground={height - 5} />
     </svg>
   );
 }

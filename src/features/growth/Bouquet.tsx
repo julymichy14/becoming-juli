@@ -27,13 +27,9 @@ export function Bouquet({ week, className }: { week: Week; className?: string })
 export function Drawing({ drawing, className }: { drawing: string; className?: string }) {
   const { x, y, width, height } = bouquetBox;
   return (
-    <svg
-      viewBox={`${x} ${y} ${width} ${height}`}
-      className={className}
-      fill="none"
-      aria-hidden="true"
-      // Safe: this text comes only from flora.ts, never from anything a person typed.
-      dangerouslySetInnerHTML={{ __html: drawing }}
-    />
+    <svg viewBox={`${x} ${y} ${width} ${height}`} className={className} fill="none" aria-hidden="true">
+      {/* Safe: this text comes only from flora.ts, never from anything a person typed. */}
+      <g data-sway="20" dangerouslySetInnerHTML={{ __html: drawing }} />
+    </svg>
   );
 }

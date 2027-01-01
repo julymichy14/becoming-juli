@@ -66,7 +66,12 @@ export function Leaves({ children }: { children: ReactNode }) {
     const size = new ResizeObserver(measure);
     const content = new MutationObserver(measure);
     size.observe(box);
-    content.observe(box, { subtree: true, childList: true, characterData: true, attributes: true });
+    content.observe(box, {
+      subtree: true,
+      childList: true,
+      characterData: true,
+      attributeFilter: ['open', 'class', 'style', 'hidden'],
+    });
     box.addEventListener('scroll', measure);
     box.addEventListener('focusin', onFocus);
     void document.fonts.ready.then(measure);

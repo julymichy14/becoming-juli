@@ -1,0 +1,45 @@
+import { expect, test } from '@playwright/test';
+import type { Page } from '@playwright/test';
+
+/** How far the flowers on the page are bent, all together. */
+const bend = (page: Page) =>
+  page.evaluate(() =>
+    [...document.querySelectorAll('[data-sway]')]
+      .map((plant) => Number(/skewX\(([-\d.]+)/.exec(plant.getAttribute('transform') ?? '')?.[1] ?? 0))
+      .reduce((sum, degrees) => sum + Math.abs(degrees), 0),
+  );
+
+/** Moves the cursor over the flowers behind the book, and tells how far they bent at most. */
+async function wave(page: Page) {
+  let most = 0;
+  for (let i = 0; i < 12; i++) {
+    await page.mouse.move(i % 2 ? 1150 : 750, 60, { steps: 6 });
+    most = Math.max(most, await bend(page));
+  }
+  return most;
+}
+
+test('the cursor makes a breeze, and Settings can stop the garden', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'A phone has no cursor');
+  await page.setViewportSize({ width: 1280, height: 760 });
+  await page.goto('./#/today');
+  const animals = page.locator('[data-garden] svg');
+  await expect(animals).toBeVisible();
+  expect(await wave(page)).toBeGreaterThan(1);
+  await expect.poll(() => bend(page)).toBe(0); // and they come to rest
+
+  await page.goto('./#/settings');
+  await page.getByRole('checkbox', { name: /Let the garden move/ }).uncheck();
+  await page.goto('./#/today');
+  await page.reload(); // it is remembered
+  await expect(animals).toBeHidden();
+  expect(await wave(page)).toBe(0);
+});
+
+test('nothing moves when the device asks for reduced motion', async ({ page, isMobile }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./#/today');
+  await expect(page.locator('[data-garden]')).toBeVisible();
+  await expect(page.locator('[data-garden] svg')).toBeHidden();
+  if (!isMobile) expect(await wave(page)).toBe(0);
+});

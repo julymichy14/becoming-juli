@@ -1,6 +1,7 @@
 import { Page } from '../../components/Page';
 import { RowLink } from '../../components/RowLink';
 import { DownloadSection } from './DownloadSection';
+import { GardenSection } from '../garden/GardenSection';
 import { NotificationSection } from '../notifications/NotificationSection';
 import { AboutYouSection } from './AboutYouSection';
 import { AccountSection } from './AccountSection';
@@ -15,6 +16,7 @@ export function SettingsPage() {
       <RowLink to="/connect" title="Connect your iPhone" detail="Let a shortcut ask before an app opens." />
       <AccountSection />
       <AboutYouSection />
+      <GardenSection />
       <TimezoneSection />
       <WalletSection />
       <NotificationSection />

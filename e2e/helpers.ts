@@ -29,7 +29,15 @@ export async function addHabit(page: Page, name: string, finish = 'Mark it done'
 
 export async function expectAccessible(page: Page) {
   // Wait for the plant's color to settle, or its fading colors are measured halfway.
-  await page.evaluate(() => Promise.allSettled(document.getAnimations().map((animation) => animation.finished)));
+  // The animals in the garden never stop walking, so only wait for what has an end
+  await page.evaluate(() =>
+    Promise.allSettled(
+      document
+        .getAnimations()
+        .filter((animation) => animation.effect?.getComputedTiming().endTime !== Infinity)
+        .map((animation) => animation.finished),
+    ),
+  );
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   const size = page.viewportSize();
   await page.setViewportSize({ width: 320, height: 568 });

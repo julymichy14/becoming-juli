@@ -26,6 +26,7 @@ export function PlantDrawing({ kind, stage }: Omit<Props, 'className'>) {
   const [firstStage] = useState(stage);
   return (
     <g
+      data-sway="0" // see breeze.ts
       key={stage} // a new stage is a new drawing, which starts the animation
       className={stage === firstStage ? undefined : styles.grow}
       // Safe: this text comes only from flora.ts, never from anything a person typed.

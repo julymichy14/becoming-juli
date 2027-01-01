@@ -157,5 +157,12 @@
 - [x] The year in color lies down on the wide left page
 - [x] Owner approved updating the live site
 
+## A living garden
+- [x] On a computer, the cursor makes a breeze that bends the flowers (owner's idea)
+- [x] A hedgehog, a rabbit and butterflies visit Today (owner's idea)
+- [x] A switch in Settings to keep the garden still
+- [x] The pause and sign-in pages are painted from top to bottom (owner's wish)
+- [ ] Owner approves updating the live site
+
 ## Next
 - Ideas to choose from: vision board, letters to my future self, seasonal themes, photo memories

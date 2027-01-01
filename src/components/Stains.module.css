@@ -1,4 +1,4 @@
-/* Two loose watercolor stains behind a page that stands alone: signing in, and the pause */
+/* A page that stands alone, signing in or the pause, is painted from top to bottom */
 .stains {
   isolation: isolate;
 }
@@ -8,21 +8,16 @@
   content: '';
   position: fixed;
   z-index: -1;
-  width: 430px;
-  aspect-ratio: 8 / 7;
-  background: var(--today);
-  mask: url('../assets/watercolor-spot.webp') center / 100% 100% no-repeat;
-  opacity: 0.75;
+  inset: 0;
+  background: linear-gradient(155deg, var(--today) 22%, var(--wallet) 55%, var(--growth) 92%);
   pointer-events: none;
 }
 
+/* A pale wash of all three colors, and over it the same colors in full where the paint pooled */
 .stains::before {
-  top: -40px;
-  right: -130px;
+  opacity: 0.45;
 }
 
 .stains::after {
-  bottom: -30px;
-  left: -150px;
-  background: var(--wallet);
+  mask: url('../assets/watercolor-pool.webp') center / cover no-repeat;
 }

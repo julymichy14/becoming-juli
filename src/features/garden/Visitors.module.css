@@ -1,0 +1,166 @@
+/* One round takes 80 seconds: the hedgehog crosses, a quiet moment, the rabbit crosses, a quiet moment. */
+.hedgehog,
+.rabbit {
+  transform: translateX(-60px);
+  animation: hedgehog 80s linear 2s infinite;
+}
+
+.rabbit {
+  animation-name: rabbit;
+}
+
+@keyframes hedgehog {
+  0% {
+    transform: translateX(-40px);
+  }
+  15% {
+    transform: translateX(210px);
+  }
+  /* It stops to smell a flower */
+  19% {
+    transform: translateX(212px);
+  }
+  36%,
+  100% {
+    transform: translateX(530px);
+  }
+}
+
+@keyframes rabbit {
+  0%,
+  52% {
+    transform: translateX(-40px);
+  }
+  66%,
+  100% {
+    transform: translateX(530px);
+  }
+}
+
+.leg,
+.otherLeg {
+  animation: walk 380ms ease-in-out infinite alternate;
+}
+
+.otherLeg {
+  animation-direction: alternate-reverse;
+}
+
+@keyframes walk {
+  from {
+    transform: rotate(24deg);
+  }
+  to {
+    transform: rotate(-24deg);
+  }
+}
+
+.hop {
+  animation: hop 800ms infinite;
+}
+
+@keyframes hop {
+  0%,
+  22%,
+  100% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.5, 1);
+  }
+  58% {
+    transform: translateY(-17px) rotate(-5deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.4);
+  }
+}
+
+.butterfly {
+  animation: flutter 34s ease-in-out infinite;
+}
+
+.otherButterfly {
+  animation: otherFlutter 41s ease-in-out infinite;
+}
+
+@keyframes flutter {
+  0%,
+  100% {
+    transform: translate(-20px, 120px);
+  }
+  15% {
+    transform: translate(90px, 90px);
+  }
+  28% {
+    transform: translate(150px, 130px);
+  }
+  42% {
+    transform: translate(240px, 60px);
+  }
+  58% {
+    transform: translate(330px, 110px);
+  }
+  74% {
+    transform: translate(420px, 70px);
+  }
+  88% {
+    transform: translate(505px, 110px);
+  }
+  88.1% {
+    transform: translate(505px, -120px);
+  }
+  88.2%,
+  99.9% {
+    transform: translate(-20px, -120px);
+  }
+}
+
+@keyframes otherFlutter {
+  0%,
+  12% {
+    transform: translate(505px, 150px);
+  }
+  28% {
+    transform: translate(400px, 120px);
+  }
+  42% {
+    transform: translate(350px, 160px);
+  }
+  58% {
+    transform: translate(220px, 110px);
+  }
+  74% {
+    transform: translate(110px, 150px);
+  }
+  92% {
+    transform: translate(-25px, 100px);
+  }
+  92.1% {
+    transform: translate(-25px, -120px);
+  }
+  92.2%,
+  99.9% {
+    transform: translate(505px, -120px);
+  }
+  100% {
+    transform: translate(505px, 150px);
+  }
+}
+
+.wing {
+  animation: flap 210ms ease-in-out infinite alternate;
+}
+
+@keyframes flap {
+  to {
+    transform: scaleX(0.28);
+  }
+}
+
+/* Nobody comes by when things should stay still */
+:global([data-still]) .visitors {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .visitors {
+    display: none;
+  }
+}
