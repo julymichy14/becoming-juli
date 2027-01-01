@@ -4,6 +4,9 @@ select plan(65);
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-00000000000a', 'a@example.test'),
   ('00000000-0000-0000-0000-00000000000b', 'b@example.test');
+-- In the mercy hour every app opens, so then A and B live one hour behind, where it is the same date.
+update public.profiles set timezone = case when extract(hour from now() at time zone 'UTC') = 23 then 'Etc/GMT+1' else 'UTC' end
+  where user_id::text like '00000000-0000-0000-0000-00000000000_';
 create function pg_temp.become(who text) returns void language sql as $$
   select set_config('request.jwt.claims',
     format('{"sub": "00000000-0000-0000-0000-00000000000%s", "role": "authenticated"}', who), true) $$;

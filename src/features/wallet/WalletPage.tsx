@@ -2,6 +2,7 @@ import { Page } from '../../components/Page';
 import { QueryNotice } from '../../components/QueryNotice';
 import { RowLink } from '../../components/RowLink';
 import { formatDay, fromDay } from '../../lib/dates';
+import { MercyNote } from '../gate/MercyNote';
 import { useBreaks } from '../breaks/useBreaks';
 import { Agenda } from '../day/Agenda';
 import { usePriorities } from '../day/useDay';
@@ -60,6 +61,7 @@ export function WalletPage() {
       }
       flower={session ? undefined : 'lavender'}
     >
+      <MercyNote />
       {held !== null && (
         <RowLink
           to={held_by ? '/today' : '/color'}

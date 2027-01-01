@@ -2,12 +2,14 @@ import { Link } from 'react-router';
 import buttonStyles from '../../components/Button.module.css';
 import { formatDay, fromDay } from '../../lib/dates';
 import styles from './Color.module.css';
+import { useMercy } from '../gate/useMercy';
 import { moodOf } from './moods';
 import { useColorToday, useColorYear } from './useColor';
 
 /** The evening task on Today. It is crossed out once the day has its color. */
 export function ColorTask({ day }: { day: string }) {
   const today = useColorToday().data;
+  const mercy = useMercy().data;
   const entries = useColorYear(day.slice(0, 4)).data;
   if (!today?.started) return null;
   const entry = entries?.find((e) => e.day === day);
@@ -28,11 +30,13 @@ export function ColorTask({ day }: { day: string }) {
         <p>
           {mood
             ? `Done · ${mood.name}`
-            : due === day
-              ? 'Everything waits until you do this'
-              : due
-                ? `${formatDay(fromDay(due))} is missing, and everything waits for it`
-                : 'Opens at 21:00'}
+            : due && mercy
+              ? 'Your apps wait for it again at midnight'
+              : due === day
+                ? 'Everything waits until you do this'
+                : due
+                  ? `${formatDay(fromDay(due))} is missing, and everything waits for it`
+                  : 'Opens at 21:00'}
         </p>
       </div>
       <Link to="/color" className={buttonStyles.pill} aria-label={`${due ? 'Color it' : 'See'}: My Year in Color`}>

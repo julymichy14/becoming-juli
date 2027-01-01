@@ -147,3 +147,7 @@ On the iPhone:
 - [ ] WhatsApp opens for 5 minutes. Left open, the reminder brings the pause page
 - [ ] Right after that, the pause page says from when it can be opened again
 - [ ] After 18:00 the usual rules are back
+
+## Mercy hour checklist (Phase 18)
+- [ ] iPhone after 23:00: a locked app opens
+- [ ] iPhone after midnight: opening it again brings the pause page

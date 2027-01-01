@@ -41,7 +41,7 @@ set local role authenticated;
 select pg_temp.become('a');
 select set_config('test.token', (select token from public.connect_device('iPhone')), true);
 select public.save_gate_app('tiktok', 'free');
-select pg_temp.clock(21, 24);
+select pg_temp.clock(21, 23);
 select pg_temp.give(25);
 select is(pg_temp.answer('tiktok'), 'allow', 'not started: nothing locks');
 select results_eq('select balance, held from public.wallet_today()', 'values (25, null::integer)', 'and the wallet is open');
@@ -58,7 +58,7 @@ select public.start_session(:s1, 'leisure', 5, '', '{instagram}');
 select is(pg_temp.answer('instagram'), 'allow', 'a session opens Instagram');
 
 -- 21:00
-select pg_temp.clock(21, 24);
+select pg_temp.clock(21, 23);
 select pg_temp.began(0);
 select is((select due from public.color_today()), pg_temp.today(), 'in the evening today is missing');
 select results_eq('select balance, held from public.wallet_today()', 'values (0, 20)', 'the wallet shows zero, and what comes back');

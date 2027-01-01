@@ -149,7 +149,7 @@ Limits, stated in the app too:
 - Today also links to the Journal. Settings is a gear in the header.
 - Today, Growth and Settings have a small menu of their own pages at the top. Every page below the first has a back button to the page above it.
 - iPad and Mac: a journal with five divider tabs, including Journal. Settings is an icon at the top right.
-- Today greets you by the time of day, with your name if you give one. A daily Bible verse (King James Version) is off until you turn it on.
+- Today greets you by the time of day, with your name if you give one. A daily Bible verse (New International Version, with its notice in Settings) is off until you turn it on.
 - Each habit has one of 21 flowers: a seed, a sprout when its timer starts, a bud from half the time, and a bloom when done. Habits without a timer go from seed to bloom.
 
 ## Later
@@ -193,3 +193,8 @@ Offline sync, other notifications such as habit reminders, "X times a week" sche
 - Redirection happens when an app opens. For WhatsApp left open, the shortcut adds the same reminder as for a session, rounded up to a whole minute, and it opens the pause page.
 - Order at the gate: My Year in Color, then a habit that holds the app, then church time. So a missing color or a held WhatsApp still has no "Open anyway".
 - As with all redirection, it is a pause you chose: Shortcuts can be turned off, and phone calls are never affected.
+
+## Mercy hour (Phase 18)
+- **Owner's rule:** from 23:00 to midnight in your timezone every connected app opens, also when habits, My Year in Color or a hold are missing. This changes the earlier rule that the color has no exceptions.
+- No session is needed and no minutes are used. The wallet, the habits and the color keep their own rules.
+- At midnight everything waits again, also for a color that is still missing. An app that is already open then stays open, because redirection happens only when an app opens. No reminder is sent, so nobody is woken up.

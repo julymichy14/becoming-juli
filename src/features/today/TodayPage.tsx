@@ -13,6 +13,7 @@ import { useHolds, usePriorities, type Hold } from '../day/useDay';
 import { appNames } from '../../lib/apps';
 import { TimeLeft } from '../focus/TimeLeft';
 import { useTodaysHabits } from '../habits/useHabits';
+import { MercyNote } from '../gate/MercyNote';
 import { useProfile } from '../settings/useProfile';
 import { useLetters } from '../growth/useLetters';
 import { Garden } from './Garden';
@@ -53,8 +54,8 @@ export function TodayPage() {
           ? 'Nothing is asked of you today'
           : 'Your habits for today';
   const verse = verseFor(day);
-  // At the top while it goes on and on Sundays before 18:00, otherwise among the other rows
-  const churchFirst = Boolean(church?.until) || (fromDay(day).getDay() === 0 && church?.late === false);
+  // At the top while it goes on and on Saturdays before 18:00, when church is, otherwise among the other rows
+  const churchFirst = Boolean(church?.until) || (fromDay(day).getDay() === 6 && church?.late === false);
   const churchRow = (
     <RowLink
       to="/church"
@@ -107,6 +108,7 @@ export function TodayPage() {
       {timer && timer.day !== day && (
         <RowLink to={`/focus/${timer.habitId}/${timer.day}`} title={timer.name} detail={<TimeLeft timer={timer} />} />
       )}
+      <MercyNote />
       {churchFirst && churchRow}
       <ColorTask day={day} />
       <Agenda title="What matters today" priorities={priorities} />
@@ -142,7 +144,7 @@ export function TodayPage() {
       {profile.data?.show_verse && (
         <figure className={styles.verse}>
           <blockquote>{verse.words}</blockquote>
-          <figcaption>{verse.place}</figcaption>
+          <figcaption>{verse.place} (NIV)</figcaption>
         </figure>
       )}
       <RowLink to="/day" title="My day" detail="Your priorities, and a sheet for notes." />

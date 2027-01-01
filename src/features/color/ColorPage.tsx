@@ -122,7 +122,8 @@ function Start() {
       </p>
       <p>
         It comes with a rule: from 21:00 until you have done it, your wallet shows 0 minutes and every connected app
-        waits, WhatsApp too, also on rest days and vacations. Afterwards all your minutes are back.
+        waits, WhatsApp too, also on rest days and vacations. Afterwards all your minutes are back. Only from 23:00 to
+        midnight every app opens anyway.
       </p>
       <Button onClick={() => !start.isPending && start.mutate(undefined)}>
         {start.isPending ? 'Starting' : 'Start my year'}

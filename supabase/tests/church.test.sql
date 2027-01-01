@@ -24,7 +24,7 @@ create function pg_temp.pass(minutes integer) returns void language sql security
     open_until = open_until - make_interval(mins => minutes) $$;
 grant execute on function pg_temp.become(text), pg_temp.ask(text), pg_temp.answer(text), pg_temp.code(), pg_temp.pass(integer)
   to authenticated, anon;
-update public.profiles set timezone = pg_temp.zone(12);
+update public.profiles set timezone = pg_temp.zone(12) where user_id::text like '00000000-0000-0000-0000-00000000000_';
 insert into public.wallet_entries (user_id, day, kind, minutes, label)
   select user_id, (now() at time zone timezone)::date, 'earned', 40, 'x' from public.profiles;
 
@@ -98,7 +98,7 @@ select public.start_church();
 select lives_ok('select public.undo_church()', 'a tap by mistake can be undone');
 select is(pg_temp.answer('whatsapp'), 'allow', 'and everything is as before');
 reset role;
-update public.profiles set timezone = pg_temp.zone(19), days_filled_through = null;
+update public.profiles set timezone = pg_temp.zone(19), days_filled_through = null where user_id::text like '00000000-0000-0000-0000-00000000000_';
 set local role authenticated;
 select is((select late from public.church_now()), true, 'it is past 18:00');
 select throws_ok('select public.start_church()', 'P0001', 'church_late', 'so it cannot start');

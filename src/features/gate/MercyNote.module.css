@@ -1,0 +1,10 @@
+.mercy {
+  margin: 20px 0 8px;
+  padding: 16px 18px;
+  border-radius: var(--radius);
+  background: #e6dfee;
+}
+
+.mercy p {
+  margin-top: 4px;
+}

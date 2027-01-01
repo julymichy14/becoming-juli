@@ -222,5 +222,13 @@ Later, if pasting is annoying: a private connector, so Claude can add priorities
 - [ ] Owner tries it
 - [ ] Owner approves updating the online database and the live site
 
+## Phase 18: Mercy hour, and the NIV (approved, being built)
+- [x] From 23:00 to midnight every app opens without minutes, whatever is missing. At midnight all rules are back
+- [x] Today and the wallet say so, and reminders from sessions stay quiet in that hour
+- [x] Daily verses from the New International Version, checked word for word, with the notice its publisher asks for
+- [x] Church time stands first on Today on Saturdays
+- [ ] Owner tries it
+- [ ] Owner approves updating the online database and the live site
+
 ## Next
 - Ideas to choose from: vision board, letters to my future self, seasonal themes, photo memories

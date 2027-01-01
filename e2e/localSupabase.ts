@@ -128,9 +128,9 @@ export async function checkGermanHere(entry: string, headers: Record<string, str
   }
 }
 
-/** Moves this account to a place on earth where it is now about noon or about 22:00. */
-export async function makeIt(email: string, time: 'noon' | 'evening') {
-  const hour = time === 'noon' ? 12 : 22;
+/** Moves this account to a place on earth where it is now about noon, about 22:00 or in the mercy hour. */
+export async function makeIt(email: string, time: 'noon' | 'evening' | 'mercy') {
+  const hour = { noon: 12, evening: 22, mercy: 23 }[time];
   // "Etc/GMT-3" is three hours ahead. From -11 to +12 they cover every hour once.
   const offset = ((hour - new Date().getUTCHours() + 36) % 24) - 12;
   const timezone = `Etc/GMT${offset > 0 ? '-' : '+'}${Math.abs(offset)}`;

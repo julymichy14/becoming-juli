@@ -456,6 +456,9 @@ isOneToOne: false
               "can_change": boolean,"days": number,"habits": Json,"minutes_earned": number,"minutes_spent": number,"week": string
             }[]
                            },
+"mercy_now":
+{ Args: Record<PropertyKey, never>; Returns: boolean
+                           },
 "milestones":
 { Args: Record<PropertyKey, never>; Returns: {
               "kind": string,"next": number,"reached": Json,"total": number

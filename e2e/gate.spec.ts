@@ -1,12 +1,13 @@
 import { expect, test } from '@playwright/test';
 import { addHabit, expectAccessible, signInToNewAccount } from './helpers';
-import { askGate, endSessionIn } from './localSupabase';
+import { askGate, endSessionIn, makeIt } from './localSupabase';
 
 test.use({ storageState: { cookies: [], origins: [] }, serviceWorkers: 'block' });
 test.describe.configure({ timeout: 60_000 });
 
 test('from a locked app to an open one, as the shortcut sees it', async ({ page, browser }, info) => {
   const email = await signInToNewAccount(page, info, 'gate');
+  await makeIt(email, 'noon'); // in the mercy hour everything would be open
   await addHabit(page, 'Read');
   await addHabit(page, 'Devotional');
 

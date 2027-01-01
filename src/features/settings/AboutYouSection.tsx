@@ -50,7 +50,10 @@ export function AboutYouSection() {
           />
           <span>
             Show a Bible verse each day
-            <small>From the King James Version.</small>
+            <small>
+              Holy Bible, New International Version®, NIV® Copyright ©1973, 1978, 1984, 2011 by Biblica, Inc.® Used by
+              permission. All rights reserved worldwide.
+            </small>
           </span>
         </label>
         <Button type="submit">{save.isPending ? 'Saving' : 'Save'}</Button>
