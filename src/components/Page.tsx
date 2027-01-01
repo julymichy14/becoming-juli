@@ -27,7 +27,7 @@ export function Page({ name, bar = name, heading, note, lead, flower, children }
   const above = pageAbove(useLocation().pathname);
 
   useEffect(() => {
-    document.title = `${name} · Becoming Juli`;
+    document.title = `${name} · Becoming You`;
   }, [name]);
 
   return (

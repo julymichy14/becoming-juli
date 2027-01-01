@@ -134,7 +134,8 @@
 - [x] Wallet: latest changes grouped by day, and a chart of the minutes used by day and by week
 - [x] Owner approved updating the online database and the live site
 - [x] Migration applied online and matches the tested one
-- [ ] Owner adds the 21:01 automation on iPhone
+- [x] Owner added the 21:01 automation on iPhone
+- [ ] Owner checks it in the evening
 
 ## Phase 12
 - [x] Herbarium: month calendar, month and year pages with bouquets to save, habit stories, milestones
@@ -143,6 +144,10 @@
 - [x] Flowers of a deleted habit are kept; its reflections are deleted
 - [x] Owner approved updating the online database and the live site
 - [x] Migration applied online and matches the tested one
+
+## New name
+- [x] The app is called Becoming You. The web address and the shortcut keep their old names, so nothing has to be set up again
+- [ ] Owner approves updating the live site
 
 ## Next
 - Ideas to choose from: vision board, letters to my future self, seasonal themes, photo memories

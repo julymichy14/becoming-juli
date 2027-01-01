@@ -17,7 +17,7 @@ export function SignInPage() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    document.title = 'Sign in · Becoming Juli';
+    document.title = 'Sign in · Becoming You';
   }, []);
 
   async function submit(event: FormEvent) {

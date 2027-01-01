@@ -3,7 +3,7 @@ import { isAuthRetryableFetchError, type AuthError } from '@supabase/supabase-js
 /** Turns a sign-in service error into a sentence that says what to do next. */
 export function describeAuthError(error: AuthError) {
   if (isAuthRetryableFetchError(error))
-    return 'Becoming Juli could not be reached. Check your connection and try again.';
+    return 'Becoming You could not be reached. Check your connection and try again.';
   switch (error.code) {
     case 'invalid_credentials':
       return 'That email and password do not match. Check both and try again.';

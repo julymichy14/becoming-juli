@@ -54,7 +54,7 @@ export function describeChangeError(error: unknown) {
     case 'too_many_devices':
       return 'You have ten connections. Remove one first.';
     case 'app_needed':
-      return 'Choose at least one app. If you see no apps to choose, close Becoming Juli and open it again.';
+      return 'Choose at least one app. If you see no apps to choose, close Becoming You and open it again.';
     case 'break_past':
       return 'That day has passed. Choose today or later.';
     case 'break_dates':

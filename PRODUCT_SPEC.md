@@ -127,7 +127,7 @@ Settings can save one file (JSON) with habits, history, wallet, breaks, colors, 
 
 ## How redirection works on iPhone
 1. You add one Shortcuts automation per app, each passing that app's name to one shared shortcut.
-2. When the app opens, the shortcut asks Becoming Juli: allow or redirect.
+2. When the app opens, the shortcut asks Becoming You: allow or redirect.
 3. Allow does nothing. Redirect opens the gate page, which says what is still missing.
 
 The shortcut carries a token that can only ask this question. It is shown once, only its fingerprint is stored, and it can be removed in the app. An unknown token, an unknown app or any error leaves the app open, so a fault never locks you out.

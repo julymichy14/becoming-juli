@@ -43,7 +43,7 @@ test('writing, changing and deleting an entry, and a copy of everything', async 
     page.waitForEvent('download'),
     page.getByRole('link', { name: 'Save the file' }).click(),
   ]);
-  expect(download.suggestedFilename()).toMatch(/^becoming-juli-\d{4}-\d\d-\d\d\.json$/);
+  expect(download.suggestedFilename()).toMatch(/^becoming-you-\d{4}-\d\d-\d\d\.json$/);
   expect(await readFile(await download.path(), 'utf8')).toContain('Changed example words.');
 
   await page.goto('./#/journal');

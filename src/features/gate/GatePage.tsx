@@ -19,7 +19,7 @@ export function GatePage() {
   const { heading, text, to, action } = describe(name, params, Boolean(app));
 
   useEffect(() => {
-    document.title = 'A pause · Becoming Juli';
+    document.title = 'A pause · Becoming You';
   }, []);
 
   return (

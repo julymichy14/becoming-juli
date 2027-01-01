@@ -1,4 +1,4 @@
-# Becoming Juli
+# Becoming You
 
 *Build a life you love more than the screen you scroll.*
 
@@ -37,7 +37,7 @@ Browser tests need a one-time `npx playwright install webkit chromium`.
 
 ## What it cannot do
 
-On iPhone, Apple Shortcuts can send you to Becoming Juli when you open an app you chose. **This is voluntary redirection, not blocking.** You can turn it off, it cannot close another app, and it cannot measure real social media use.
+On iPhone, Apple Shortcuts can send you to Becoming You when you open an app you chose. **This is voluntary redirection, not blocking.** You can turn it off, it cannot close another app, and it cannot measure real social media use.
 
 ## Documents
 

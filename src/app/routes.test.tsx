@@ -91,7 +91,7 @@ test.each([
 ])('%s shows its page and title', async (path, heading, title) => {
   open(path);
   expect(await screen.findByRole('heading', { level: 1, name: heading })).toBeInTheDocument();
-  expect(document.title).toBe(`${title} · Becoming Juli`);
+  expect(document.title).toBe(`${title} · Becoming You`);
 });
 
 test('navigation marks the open page and moves focus to the content', async () => {

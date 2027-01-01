@@ -22,7 +22,7 @@ export function SettingsPage() {
       <section className={styles.section}>
         <h2>What redirection can do</h2>
         <p>
-          Apple Shortcuts can open Becoming Juli when you open an app you chose. It is a pause you set up for yourself,
+          Apple Shortcuts can open Becoming You when you open an app you chose. It is a pause you set up for yourself,
           and you can turn it off at any time.
         </p>
       </section>

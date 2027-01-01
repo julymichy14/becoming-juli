@@ -49,8 +49,8 @@ export default defineConfig(({ mode, command }) => {
         injectRegister: 'script-defer',
         workbox: { globPatterns: ['**/*.{js,css,html,woff2,png}'], importScripts: ['push.js'] },
         manifest: {
-          name: 'Becoming Juli',
-          short_name: 'Becoming Juli',
+          name: 'Becoming You',
+          short_name: 'Becoming You',
           description: 'Build a life you love more than the screen you scroll.',
           lang: 'en',
           display: 'standalone',

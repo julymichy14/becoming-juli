@@ -22,7 +22,7 @@ export function DownloadSection() {
     // A closed journal is left out of the copy. Say so, instead of saving a file that misses it.
     if ((data as { journal: unknown }).journal === null) return setState('closed');
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-    setFile({ url: URL.createObjectURL(blob), name: `becoming-juli-${day}.json` });
+    setFile({ url: URL.createObjectURL(blob), name: `becoming-you-${day}.json` });
     setState('ready');
   }
 

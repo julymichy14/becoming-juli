@@ -5,8 +5,8 @@ import { pushKey, turnOffPush, turnOnPush, type PushState } from './push';
 import { usePush } from './usePush';
 
 const explanations: Record<PushState['status'], string> = {
-  unsupported: 'Not available here. On iPhone, open Becoming Juli from its Home Screen icon.',
-  blocked: 'Notifications are turned off for Becoming Juli. You can allow them in your device’s settings.',
+  unsupported: 'Not available here. On iPhone, open Becoming You from its Home Screen icon.',
+  blocked: 'Notifications are turned off for Becoming You. You can allow them in your device’s settings.',
   off: 'One silent message when your minutes are up. No alarm, and it cannot close another app.',
   on: 'On for this device. One silent message, up to about a minute late.',
 };

@@ -16,7 +16,7 @@ export function NewPasswordPage() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    document.title = 'New password · Becoming Juli';
+    document.title = 'New password · Becoming You';
     // Where you land once the password is saved.
     void navigate('/today', { replace: true });
   }, [navigate]);

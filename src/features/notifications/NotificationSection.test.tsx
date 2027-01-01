@@ -57,7 +57,7 @@ test('asks only after a tap, then can be turned off again', async () => {
 
 test('explains a block, and an app that is not installed', async () => {
   open({ permission: 'denied' });
-  expect(await screen.findByText(/turned off for Becoming Juli/)).toBeInTheDocument();
+  expect(await screen.findByText(/turned off for Becoming You/)).toBeInTheDocument();
   open({ worker: false });
   expect(await screen.findByText(/Home Screen icon/, {}, { timeout: 7000 })).toBeInTheDocument();
   expect(screen.queryByRole('button')).not.toBeInTheDocument();

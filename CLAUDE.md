@@ -1,4 +1,4 @@
-# Working rules for Becoming Juli
+# Working rules for Becoming You
 
 The owner is a Computer Science student who wants to understand the code. Explain decisions in plain language and prefer simple code over clever code.
 

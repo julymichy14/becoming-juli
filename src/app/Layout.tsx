@@ -53,7 +53,7 @@ export function Layout() {
     <div ref={shell} className={styles.shell} data-section={section}>
       <header className={styles.top}>
         <p className={styles.wordmark}>
-          Becoming Juli <span>A life in bloom</span>
+          Becoming You <span>A life in bloom</span>
         </p>
         <Link to="/settings" className={styles.settings} aria-label="Settings">
           <Icon name="settings" />

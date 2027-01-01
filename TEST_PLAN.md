@@ -9,7 +9,7 @@
 
 ## iPhone shortcut checklist (Phase 1)
 - [x] App A answers `allow` and stays open
-- [x] App B answers `redirect` and Becoming Juli opens
+- [x] App B answers `redirect` and Becoming You opens
 - [x] Reopening redirects again each time, as designed; no endless loop reported
 - [ ] Time before redirect noted
 - [ ] Opens in Safari or the installed app: noted
@@ -29,12 +29,12 @@ Part A, no code, using a Reminders notification (decides the Reminders workaroun
 - [ ] It runs without asking first
 - [ ] Result with the phone locked: noted
 - [ ] A notification with different text does nothing
-- [x] Becoming Juli in the trigger's app list: **no**, before it had asked for notification permission
+- [x] Becoming You in the trigger's app list: **no**, before it had asked for notification permission
 
 Part B, using a temporary page, since removed:
 - [x] The installed app shows a notification on iPhone: **yes**
-- [x] After allowing notifications, Becoming Juli appears in the app list: **no**
-- Not possible: a notification from Becoming Juli cannot be chosen as the trigger
+- [x] After allowing notifications, Becoming You appears in the app list: **no**
+- Not possible: a notification from Becoming You cannot be chosen as the trigger
 
 ## Install checklist (after deploy)
 - [ ] Installs on iPhone and Mac, with the right icon and name

@@ -54,7 +54,7 @@ async function drawPicture({ title, blooms, drawing, fileName }: Recap) {
   };
   write(title, 168, '64px "Sorts Mill Goudy", serif', '#33462f');
   write(inWords(blooms), 1176, '68px "La Belle Aurore", cursive', '#7a3c49');
-  write('Becoming Juli', 1250, '36px "Sorts Mill Goudy", serif', '#46543f');
+  write('Becoming You', 1250, '36px "Sorts Mill Goudy", serif', '#46543f');
 
   const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));
   if (!blob) throw new Error('The picture came out empty');
