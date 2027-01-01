@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router';
 import { Icon, type IconName } from '../components/Icon';
+import { Plant } from '../components/Plant';
+import type { PlantKind } from '../lib/flora';
 import { SessionOver } from '../features/notifications/SessionOver';
 import { usePush } from '../features/notifications/usePush';
 import styles from './Layout.module.css';
@@ -12,6 +14,19 @@ const links: { to: string; label: string; icon: IconName }[] = [
   { to: '/wallet', label: 'Wallet', icon: 'wallet' },
   { to: '/growth', label: 'Growth', icon: 'growth' },
   { to: '/journal', label: 'Journal', icon: 'journal' },
+];
+
+const behind: PlantKind[] = [
+  'cosmos',
+  'lavender',
+  'peony',
+  'daisy',
+  'tulip',
+  'poppy',
+  'hydrangea',
+  'sunflower',
+  'rose',
+  'lily',
 ];
 
 /** The frame around every page: a bottom bar on iPhone, a journal with divider tabs on larger screens. */
@@ -73,6 +88,11 @@ export function Layout() {
           </NavLink>
         ))}
       </nav>
+      <div className={styles.flowers} aria-hidden="true">
+        {behind.map((kind) => (
+          <Plant key={kind} kind={kind} stage="bloom" />
+        ))}
+      </div>
       <div className={styles.book}>
         <main ref={main} tabIndex={-1} className={styles.main}>
           <SessionOver />

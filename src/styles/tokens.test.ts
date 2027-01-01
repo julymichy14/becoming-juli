@@ -17,21 +17,12 @@ const contrast = (a: string, b: string) => {
 };
 
 // The browser tests cannot measure text on textured paper, so the colors are checked here.
-const papers = [
-  'cream',
-  'cream-deep',
-  'page',
-  'desk',
-  'today',
-  'habits',
-  'wallet',
-  'growth',
-  'journal',
-  'settings',
-  'voucher',
-];
+const papers = ['cream', 'cream-deep', 'page', 'today', 'habits', 'wallet', 'growth', 'journal', 'settings', 'voucher'];
 test.each(['ink', 'ink-soft', 'plum', 'sage-deep'])('%s is readable on every paper', (text) => {
   for (const paper of papers) expect(contrast(text, paper), `${text} on ${paper}`).toBeGreaterThanOrEqual(4.6);
+});
+test('light text is readable on the dark garden behind the book', () => {
+  for (const text of ['cream', 'today']) expect(contrast(text, 'desk'), text).toBeGreaterThanOrEqual(4.6);
 });
 test('button text is readable', () => {
   expect(contrast('on-sage', 'sage-deep')).toBeGreaterThanOrEqual(4.6);

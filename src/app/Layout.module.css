@@ -35,7 +35,8 @@
 
 .top,
 .ribbon,
-.leaf {
+.leaf,
+.flowers {
   display: none;
 }
 
@@ -80,38 +81,34 @@
   background: var(--cream-deep);
 }
 
-/* iPad and Mac: a journal with divider tabs, lying on a desk */
+/* iPad and Mac: a journal with divider tabs, as large as the window */
 @media (min-width: 700px) {
   .shell {
     --top: var(--desk);
     display: flex;
     flex-direction: column;
     min-height: 100dvh;
-    padding: calc(18px + env(safe-area-inset-top)) calc(28px + env(safe-area-inset-right)) 40px
-      calc(28px + env(safe-area-inset-left));
+    position: relative;
+    padding-top: calc(10px + env(safe-area-inset-top));
     background: var(--grain) var(--desk);
-  }
-
-  .shell > * {
-    width: 100%;
-    max-width: 1240px;
-    margin-inline: auto;
   }
 
   .top {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 12px;
+    margin-bottom: 8px;
+    padding: 0 calc(28px + env(safe-area-inset-right)) 0 calc(40px + env(safe-area-inset-left));
   }
 
   .wordmark {
+    color: var(--cream);
     font: 1.6875rem/1.1 var(--serif);
   }
 
   .wordmark span {
     margin-left: 8px;
-    color: var(--plum);
+    color: var(--today);
     font: 1.4375rem/1 var(--hand);
     white-space: nowrap;
   }
@@ -122,7 +119,7 @@
     width: var(--tap);
     height: var(--tap);
     border-radius: 50%;
-    color: var(--ink);
+    color: var(--cream);
   }
 
   .nav {
@@ -172,10 +169,6 @@
     z-index: 3;
     display: flex;
     flex: 1;
-    padding: 0 12px 14px;
-    border-radius: 4px 4px 12px 12px;
-    background: var(--cover);
-    box-shadow: 0 26px 34px -16px rgb(61 42 26 / 0.66);
     perspective: 2200px;
   }
 
@@ -187,14 +180,39 @@
     min-height: 0;
     padding: 0;
     border-top: 12px solid var(--section);
-    border-radius: 0 0 5px 5px;
     background: var(--grain) var(--cream);
-    /* The edges of the pages underneath */
-    box-shadow:
-      -3px 2px 0 -1px #f4eddd,
-      -5px 4px 0 -1px #c5b797,
-      3px 2px 0 -1px #f4eddd,
-      5px 4px 0 -1px #c5b797;
+  }
+
+  /* The usual green outline would be lost on the green garden */
+  .settings:focus-visible {
+    outline-color: var(--cream);
+  }
+
+  .link:focus-visible {
+    outline-offset: -5px;
+  }
+
+  /* Flowers behind the book, looking out over its edge */
+  .flowers {
+    position: absolute;
+    top: 8px;
+    right: 96px;
+    left: 840px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 10px;
+    justify-content: flex-end;
+    height: 112px;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .flowers svg {
+    height: 128px;
+  }
+
+  .flowers svg:nth-child(even) {
+    margin-top: 16px;
   }
 
   .ribbon {
@@ -217,7 +235,7 @@
   }
 
   .settings:hover {
-    background: var(--cream-deep);
+    background: rgb(255 255 255 / 0.16);
   }
 }
 
@@ -225,7 +243,7 @@
 @media (min-width: 1000px) and (min-height: 600px) {
   .shell {
     height: 100dvh;
-    padding-bottom: 24px;
+    overflow: clip; /* a turning leaf reaches past the window for a moment */
   }
 
   .book {
@@ -239,9 +257,9 @@
     position: absolute;
     z-index: 5;
     top: 12px;
-    bottom: 14px;
+    bottom: 0;
     display: block;
-    width: calc(50% - 12px);
+    width: 50%;
     background: var(--grain) var(--page);
     pointer-events: none;
     visibility: hidden;

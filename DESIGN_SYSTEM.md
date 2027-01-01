@@ -10,7 +10,7 @@ Defined once, in `src/styles/tokens.css`. `tokens.test.ts` checks that every tex
 | Token | Use |
 |---|---|
 | `--cream`, `--page`, `--cream-deep` | Page, lighter paper for fields, pressed areas |
-| `--desk`, `--cover` | What the book lies on, and its cover |
+| `--desk` | The dark garden behind the book, with flowers looking over its edge. The book fills the rest of the window |
 | `--today`, `--habits`, `--wallet`, `--growth`, `--journal`, `--settings` | The colored paper and tab of each section: pink, sage, lavender, butter, beige, parchment |
 | `--rule` | Dashed dividing lines |
 | `--ink`, `--ink-soft`, `--plum` | Main text, secondary text, handwriting |

@@ -165,6 +165,7 @@
 
   .plants {
     display: block;
+    break-inside: avoid;
     margin-right: -8px;
   }
 
@@ -175,7 +176,7 @@
     vertical-align: top;
   }
 
-  .plant svg {
-    height: 68px;
+  .plants .plant svg {
+    height: 64px;
   }
 }

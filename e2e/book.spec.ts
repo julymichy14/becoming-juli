@@ -20,6 +20,9 @@ test('on a computer the book fits the window, and its pages turn', async ({ page
   await next.click();
   await expect(number).toHaveText(/^2 of/);
   await expect(name).not.toBeInViewport();
+  // A group is never cut when it fits on one page
+  for (const flower of ['Rose', 'Fern'])
+    await expect(page.getByText(flower, { exact: true })).toBeInViewport({ ratio: 1 });
   await page.keyboard.press('ArrowLeft');
   await expect(number).toHaveText(/^1 of/);
 

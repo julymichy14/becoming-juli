@@ -208,7 +208,8 @@
     flex-direction: column;
     min-width: 0;
     min-height: 0;
-    padding: 10px 56px 10px 44px;
+    /* On a very wide screen the lines do not get longer, only the margins */
+    padding: 10px max(56px, calc((50vw - 700px) / 2)) 10px max(44px, calc((50vw - 700px) / 2));
   }
 
   /* The padding leaves room for outlines and shadows. Gap and both paddings are equal, so a page is one width. */
@@ -223,7 +224,8 @@
     overflow: hidden;
   }
 
-  .view :is(li, p, figure, blockquote, tr, label, button, dl > div, a) {
+  /* What belongs together stays together: a day, a month, a section. Only what is taller than a page is cut. */
+  .view :is(section, details, li, p, figure, blockquote, tr, label, button, dl > div, a) {
     break-inside: avoid;
   }
 
