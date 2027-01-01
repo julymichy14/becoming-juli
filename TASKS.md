@@ -194,5 +194,13 @@ Mail and calendars are connected in Claude and never in this app. No paid API, n
 Why copy and paste: Claude documents links that fill in a message only for its Code tab on a phone. Text in a link would also stay in the browser history.
 Later, if pasting is annoying: a private connector, so Claude can add priorities by itself. That needs its own security review.
 
+## Phase 15: A small test for the color, and gratitude (planned, waiting for approval)
+- [ ] Six short statements about the day, one for each color, each answered from "not at all" to "a lot". The strongest one is suggested, and the owner always decides
+- [ ] A tie shows both colors, and a day without strong answers suggests none. The answers are not stored
+- [ ] The evening page also asks for one thing to be grateful for
+- [ ] The month and the year count them and show the words again. An empty day is never counted against anyone
+- [ ] New column with database tests, also for a second user, and in the data export
+- [ ] The app says it is a help to reflect, made for this app, and not a medical test
+
 ## Next
 - Ideas to choose from: vision board, letters to my future self, seasonal themes, photo memories
