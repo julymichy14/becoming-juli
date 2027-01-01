@@ -47,6 +47,24 @@
   background: var(--cream-deep);
 }
 
+.preview {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  text-align: center;
+  text-transform: capitalize;
+}
+
+.preview svg {
+  height: 124px;
+  margin: 0 auto 6px;
+}
+
+.meaning {
+  margin: 14px 0 16px;
+}
+
 .plants {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -55,14 +73,13 @@
 
 .plant {
   padding: 8px 2px;
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
+  line-height: 1.25;
 }
 
 .plant svg {
-  display: block;
-  width: 56px;
-  max-width: 100%;
-  margin: 0 auto 4px;
+  height: 84px;
+  margin: 0 auto 6px;
 }
 
 /* A thicker edge and bold name as well as color, so the choice is clear without seeing color. */

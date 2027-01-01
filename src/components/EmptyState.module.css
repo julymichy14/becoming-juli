@@ -1,15 +1,15 @@
 .empty {
   display: grid;
-  grid-template-columns: 112px 1fr;
+  grid-template-columns: 84px 1fr;
   gap: 20px;
   align-items: center;
   margin-top: 28px;
   padding: 20px 0;
-  border-block: 1px solid var(--rule);
+  border-block: 1.5px dashed var(--rule);
 }
 
 .plant {
-  width: 112px;
+  width: 84px;
 }
 
 .text {

@@ -1,9 +1,37 @@
+/* iPhone: a sheet of colored paper with a torn lower edge, then the page */
+.sheet {
+  --rule: #5b5a4480; /* darker, to be seen on colored paper */
+  position: relative;
+  padding: calc(8px + env(safe-area-inset-top)) var(--gutter) 12px;
+  background: var(--grain) var(--section);
+}
+
+.sheet::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: calc(100% - 1px);
+  right: 0;
+  left: 0;
+  height: 14px;
+  background: var(--edge, var(--section));
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 14' preserveAspectRatio='none'%3E%3Cpath d='M0 0H390V6L385 5.0L379 8.8L372 6.6L364 5.5L355 9.3L345 9.6L340 4.8L334 3.8L327 6.4L319 4.0L310 -0.2L300 1.6L295 4.9L289 2.8L282 1.7L274 6.4L265 9.0L255 6.0L250 6.1L244 9.9L237 8.6L229 3.8L220 4.1L210 6.2L205 2.8L199 -0.5L192 2.6L184 5.0L175 2.3L165 2.6L160 7.7L154 8.8L147 5.6L139 6.9L130 10.1L120 7.3L115 3.1L109 4.6L102 5.8L94 1.5L85 -0.3L75 3.6L70 4.8L64 2.0L57 3.7L49 8.8L40 8.3L30 5.4L25 7.7L19 10.0L12 6.0L4 2.7L0 5.0Z'/%3E%3C/svg%3E")
+    0 0 / 100% 100%;
+  pointer-events: none;
+}
+
+/* The garden reaches the edge, so there the grass is what is torn. */
+.sheet:has([data-garden]) {
+  --edge: var(--olive);
+  padding-bottom: 0;
+}
+
 .bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   min-height: var(--tap);
-  margin-bottom: 14px;
+  margin-bottom: 4px;
 }
 
 .settings {
@@ -15,8 +43,106 @@
   color: var(--ink);
 }
 
-@media (min-width: 800px) {
+.sheet h1 {
+  overflow-wrap: anywhere;
+}
+
+.note {
+  margin-top: 6px;
+  color: var(--plum);
+  font: 1.5625rem/1.2 var(--hand);
+}
+
+.flower {
+  display: none;
+}
+
+.page {
+  padding: 8px var(--gutter) 0;
+}
+
+@media (min-width: 700px) {
+  .spread {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  .sheet {
+    padding: 14px 40px 24px;
+  }
+
+  .sheet h1 {
+    font-size: 2.625rem;
+    line-height: 1.06;
+  }
+
   .settings {
     display: none;
+  }
+
+  .page {
+    flex: 1;
+    padding: 12px 56px 40px 40px;
+  }
+}
+
+/* The open book */
+@media (min-width: 1000px) {
+  .spread {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .sheet {
+    display: flex;
+    flex-direction: column;
+    padding: 18px 40px 32px;
+    border-radius: 0 0 0 5px;
+  }
+
+  .sheet::after {
+    display: none;
+  }
+
+  .page {
+    padding: 22px 56px 40px 44px;
+  }
+
+  /* The fold in the middle */
+  .spread::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 76px;
+    margin-left: -38px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgb(77 59 34 / 0.2) 48%,
+      rgb(77 59 34 / 0.32) 50%,
+      rgb(77 59 34 / 0.18) 52%,
+      transparent
+    );
+    pointer-events: none;
+  }
+
+  .flower {
+    display: flex;
+    flex: 1;
+    align-items: flex-end;
+    justify-content: center;
+    min-height: 260px;
+    padding-top: 24px;
+  }
+
+  /* Beside a long form, the flower stays in view while you scroll. */
+  .flower svg {
+    position: sticky;
+    bottom: 32px;
+    height: min(420px, 46dvh);
   }
 }

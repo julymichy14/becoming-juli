@@ -89,7 +89,7 @@ test('a rest day asks for nothing, and a vacation can be planned and removed', a
   await expect(page.getByRole('heading', { name: /^Rest day/ })).toBeVisible();
   await expectAccessible(page);
   await page.goto('./#/today');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Nothing is asked of you today');
+  await expect(page.getByText('Nothing is asked of you today')).toBeVisible();
   await expect(page.getByText('15 min · Optional')).toBeVisible();
 
   await page.getByRole('link', { name: /^Rest day/ }).click();

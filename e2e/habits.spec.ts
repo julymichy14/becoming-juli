@@ -30,7 +30,7 @@ test('a habit from planting to deleting', async ({ page }) => {
   await expect(page.getByRole('status')).toHaveText('0 of 1 done');
   // By keyboard, because Safari does not focus a button that is tapped
   await page.getByRole('button', { name: 'Mark done: Read' }).press('Enter');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Everything is in bloom');
+  await expect(page.getByText('Everything is in bloom')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Undo: Read' })).toBeFocused();
   await page.getByRole('button', { name: 'Undo: Read' }).click();
   await expect(page.getByRole('status')).toHaveText('0 of 1 done');
@@ -74,7 +74,7 @@ test('a habit from planting to deleting', async ({ page }) => {
   await page.getByRole('button', { name: 'Delete forever' }).click();
   await expect(page.getByText('Nothing is chosen for you.')).toBeVisible();
   await page.goto('./#/today');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('A clear page for today');
+  await expect(page.getByText('A clear page for today')).toBeVisible();
 });
 
 test('a reflection habit asks for a few words, and undoing keeps them', async ({ page }) => {
@@ -150,7 +150,7 @@ test('midnight while writing: the words are kept, even if the habit is not plann
   );
   await page.route('**/rest/v1/habit_days*', (route) => route.fulfill({ json: [] }));
   await page.getByRole('button', { name: 'Save and finish' }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('A clear page for today');
+  await expect(page.getByText('A clear page for today')).toBeVisible();
   await expect(page.getByRole('alert')).toContainText('A new day has begun');
   await expect(page.getByText('Unsaved thoughts')).toBeVisible();
   await expectAccessible(page);

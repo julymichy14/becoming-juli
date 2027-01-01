@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Life in Bloom: previews</title>
+<style>
+@font-face{font-family:Goudy;src:url(fonts/sorts-mill-goudy-latin-400-normal.woff2)}
+@font-face{font-family:Goudy;font-style:italic;src:url(fonts/sorts-mill-goudy-latin-400-italic.woff2)}
+@font-face{font-family:Figtree;font-weight:300 900;src:url(fonts/figtree-latin-wght-normal.woff2)}
+@font-face{font-family:Aurore;src:url(fonts/la-belle-aurore-latin-400-normal.woff2)}
+:root{--paper:#f5efe2;--rose:#d8a5ad;--rose-pale:#efd9d6;--olive:#788969;--sage-pale:#d3dac5;--lav:#b9acc9;--lav-pale:#ddd5e3;--butter:#ead99b;--butter-pale:#f3e8c0;--forest:#40583f;--ink:#33462f;--soft:#55634d;--line:#c9bd9f;--plum:#7a3c49;
+--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .34 0 0 0 0 .2 0 0 0 .55 -.2'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;margin:0}
+body{background:#fffdf8;color:var(--ink);font:16px/1.5 Figtree,sans-serif;padding:48px 32px 80px}
+::selection{background:var(--rose-pale)}
+:focus-visible{outline:2px solid var(--forest);outline-offset:3px}
+h1,h2,h3{font-family:Goudy,serif;font-weight:400;text-wrap:balance}
+.intro{max-width:66ch;margin:0 auto 48px}
+.intro h1{font-size:40px;line-height:1.1;margin-bottom:12px}
+.wall{display:grid;grid-template-columns:repeat(auto-fit,390px);gap:56px 44px;justify-content:center;max-width:1300px;margin:auto}
+figcaption{max-width:380px;margin-top:14px;color:var(--soft);font-size:15px}
+figcaption b{color:var(--ink)}
+.phone{width:390px;min-height:844px;border-radius:36px;overflow:hidden;background:var(--grain),var(--paper);display:flex;flex-direction:column;border:1px solid #ddd2b8;position:relative}
+.body{padding:20px 24px 28px;flex:1}
+.hand{font-family:Aurore,cursive;font-size:25px;line-height:1.2;color:var(--plum)}
+.small{font-size:14px;color:var(--soft)}
+.num{font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+svg{display:block}
+
+/* A colored sheet with a torn lower edge opens every page. */
+.sheet{position:relative;background:var(--grain),var(--c);padding:48px 24px 8px}
+.torn{position:absolute;left:0;bottom:-13px;width:100%;height:14px;color:var(--c);z-index:1}
+.bar{display:flex;justify-content:space-between;align-items:center;min-height:44px;font-size:15px}
+.gear{width:44px;height:44px;display:grid;place-items:center;margin-right:-11px}
+.i{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.sheet h2{font-size:36px;line-height:1.08;letter-spacing:-.01em;margin-bottom:4px}
+.nav{display:grid;grid-template-columns:repeat(4,1fr);padding:8px 10px 24px;font-size:12px;border-top:1px solid var(--line);background:var(--paper)}
+.nav span{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:48px;justify-content:center;color:var(--soft)}
+.nav .on{color:var(--ink);font-weight:700}.nav .on .i{fill:var(--rose)}
+.btn{display:block;width:100%;min-height:52px;border-radius:8px;background:var(--forest);color:#fdf9ee;font-weight:600;font-size:17px}
+.btn:active{background:#2f432e}
+.link{display:block;min-height:44px;width:100%;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;color:var(--forest)}
+h3{font-size:23px;line-height:1.2;margin:28px 0 8px}
+
+/* Today */
+.garden{display:block;width:calc(100% + 48px);margin:2px -24px -8px}
+.grown{transform-box:fill-box;transform-origin:50% 100%}
+.list{list-style:none;padding:0}
+.list li{display:grid;grid-template-columns:50px 1fr auto;gap:12px;align-items:center;padding:8px 0;min-height:88px}
+.list li+li{border-top:1.5px dashed var(--line)}
+.list svg{height:76px;width:50px;overflow:visible}
+.list b{font:400 21px/1.2 Goudy,serif;display:block}
+.act{min-height:44px;padding:0 15px;border:1.5px solid var(--forest);border-radius:22px;font-weight:600;font-size:15px;color:var(--forest);background:#fbf7ec}
+.act:active{background:var(--sage-pale)}
+.done{font-family:Aurore,cursive;font-size:23px;color:var(--plum);padding-right:4px}
+.slip{position:relative;background:var(--grain),var(--butter-pale);padding:26px 22px 18px;margin:30px 4px 6px;transform:rotate(-1.2deg);box-shadow:0 5px 12px -5px #5f4b2a66}
+.slip:before,.tape:before{content:"";position:absolute;top:-10px;left:50%;width:84px;height:22px;margin-left:-42px;background:#d8a5adb8;transform:rotate(2deg)}
+.slip p{font:italic 19px/1.4 Goudy,serif}
+
+/* Flowers */
+.stages{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-size:14px;align-items:end}
+.stages svg{width:100%;height:132px}
+.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.pick button{padding:6px 2px 8px;border-radius:8px;border:1.5px solid transparent;font-size:12.5px;line-height:1.2;display:flex;flex-direction:column;align-items:center;gap:4px}
+.pick svg{height:82px;width:100%}
+.pick [aria-pressed=true]{border-color:var(--forest);background:#fbf7ec;font-weight:700}
+
+/* Vouchers: notched tickets, with the notches cut out by a mask. */
+.ticket{--n:11px;position:relative;-webkit-mask:radial-gradient(circle var(--n) at 0 50%,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% 50%,#0000 98%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle var(--n) at 0 50%,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% 50%,#0000 98%,#000) 100% 0/51% 100% no-repeat;background:var(--grain),var(--t,var(--butter));border-radius:6px}
+.big{display:grid;grid-template-columns:1fr 104px;align-items:end;padding:16px 14px 0 30px;margin:14px 0 16px;min-height:168px}
+.big:after{content:"";position:absolute;inset:7px 18px;border:1px solid #6f5a2299;border-radius:3px;pointer-events:none}
+.big strong{font:400 74px/.9 Goudy,serif;display:block}
+.big div{align-self:center;padding-bottom:16px}
+.big svg{height:148px;overflow:visible}
+.tear{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tear .ticket{--n:6px;min-height:74px;--t:var(--rose-pale);font-size:13px}
+.tear b{font:400 29px/1 Goudy,serif;display:block}
+.tear [aria-pressed=true]{--t:var(--rose);font-weight:700}
+.step{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.step div{display:flex;align-items:center;gap:6px}
+.step button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--forest);font-size:22px;line-height:1}
+.step output{min-width:66px;text-align:center;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 15px;border:1.5px solid var(--olive);border-radius:22px;font-size:15px}
+.chips [aria-pressed=true]{background:var(--sage-pale);border-color:var(--forest);font-weight:700}
+.hist{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1.5px dashed var(--line)}
+.petals{display:grid;grid-template-columns:repeat(5,1fr);gap:8px 4px;padding:22px 42px;margin:14px 0}
+.petals svg{height:44px;margin:auto}
+
+/* Scrapbook */
+.book{display:grid;grid-template-columns:1fr 1fr;gap:26px 16px;margin-top:22px}
+.card{position:relative;background:#fbf7ec;padding:10px 8px 12px;text-align:center;box-shadow:0 5px 12px -6px #5f4b2a80}
+.card:nth-child(odd){transform:rotate(-1.6deg)}.card:nth-child(even){transform:rotate(1.3deg) translateY(10px)}
+.card:nth-child(3n):before{background:#b9acc9b8}.card:nth-child(4):before{background:#98aa86a8}
+.tape:before{width:58px;height:18px;margin-left:-29px;top:-8px}
+.card svg{width:100%;height:166px}
+.card .hand{font-size:20px;white-space:nowrap}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:12px;color:var(--soft);gap:2px 0}
+.cal svg{width:34px;height:34px;margin:0 auto -3px}
+.frame{border:1px solid #a58e5b;outline:1px solid #a58e5b;outline-offset:3px;margin:4px;background:#fbf7ec;text-align:center;padding:16px 8px 12px}
+.frame>svg{width:100%;height:376px}
+.letter{font:19px/1.55 Goudy,serif}.letter p+p{margin-top:12px}
+.key{columns:2;list-style:none;padding:0;font-size:14.5px;margin-top:16px}.key li{break-inside:avoid;padding:3px 0}
+.pips{display:inline-flex;gap:4px;vertical-align:middle}.pips i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--forest)}.pips .f{background:var(--k);}
+
+/* Mac */
+.mac{width:100%;max-width:1214px;margin:64px auto 0}
+.screen{display:grid;grid-template-columns:200px 1fr;border:1px solid #ddd2b8;border-radius:14px;overflow:hidden;background:var(--grain),var(--paper);min-height:740px}
+.side{padding:34px 14px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.side p{font:400 24px/1.1 Goudy,serif;padding:0 12px 20px}
+.side span{display:flex;gap:12px;align-items:center;min-height:44px;padding:0 12px;border-radius:8px}
+.side .on{background:var(--rose-pale);font-weight:700}
+.mac .sheet{padding:30px 44px 8px}.mac .garden{width:calc(100% + 88px);margin:-26px -44px -8px}
+.mac .sheet h2{font-size:44px}
+.cols{display:grid;grid-template-columns:1.5fr 1fr;gap:48px;padding:26px 44px 36px}
+@media(max-width:1000px){.mac{overflow-x:auto}.screen{width:1100px}}
+@media(max-width:460px){body{padding:28px 0}.intro{padding:0 24px}.wall{grid-template-columns:minmax(0,390px)}.phone{width:100%;border-radius:0}figcaption{padding:0 24px}}
+@media(prefers-reduced-motion:no-preference){
+ .new{animation:grow 1100ms cubic-bezier(.16,1,.3,1)}
+ @keyframes grow{from{transform:scale(.62,.5);filter:saturate(.3)}}
+ .fall path{animation:fall 2600ms cubic-bezier(.3,.6,.4,1) both}
+ @keyframes fall{from{transform:translate(0,-30px) rotate(0);opacity:0}25%{opacity:1}to{transform:translate(var(--dx),96px) rotate(260deg);opacity:0}}
+}
+@media(prefers-reduced-motion:reduce){.fall{display:none}}
+</style>
+</head>
+<body>
+<div class="intro">
+<h1>A Life in Bloom</h1>
+<p>Previews only: nothing here is connected to your app, and the habits and numbers are examples. Try the buttons on Today, the flowers, and the vouchers.</p>
+</div>
+<main class="wall" id="wall"></main>
+<div class="mac" id="mac"></div>
+<script src="flora.js"></script>
+<script>
+const $=(s,r=document)=>r.querySelector(s), F=Flora;
+const I={today:'<circle cx="12" cy="12" r="3"/><path d="M12 9c-2.500-2-2.500-5 0-6 2.500 1 2.500 4 0 6ZM15 12c2-2.500 5-2.500 6 0-1 2.500-4 2.500-6 0ZM12 15c2.500 2 2.500 5 0 6-2.500-1-2.500-4 0-6ZM9 12c-2 2.500-5 2.500-6 0 1-2.500 4-2.500 6 0Z"/>',habits:'<path d="M12 21v-9"/><path d="M12 13C7 13 4.500 10 4.500 5.500 9.500 5.500 12 8 12 13Z"/><path d="M12 16c0-4 2.500-6.500 7.500-6.500 0 4.500-2.500 6.500-7.500 6.500Z"/>',wallet:'<path d="M4 7h16v3.500a1.800 1.800 0 0 0 0 3.500v3.500H4V14a1.800 1.800 0 0 0 0-3.500Z"/><path d="M14.500 7v2M14.500 11.200v2M14.500 15.400v2"/>',growth:'<path d="M12 7C10 5 7 4.500 4 5v13c3-.500 6 0 8 2 2-2 5-2.500 8-2V5c-3-.500-6 0-8 2ZM12 7v13"/>',journal:'<path d="M5 20l1-4L16.500 5.500l3 3L9 19Z"/>',settings:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+const torn=(c='')=>{let d='M0 0H390V6',x=390,i=0;while(x>0){x-=5+(i*7%6);d+=`L${Math.max(0,x)} ${(5+Math.sin(i*1.7)*2.600+Math.sin(i*.43)*3).toFixed(1)}`;i++}return`<svg class="torn" style="${c&&'color:'+c}" viewBox="0 0 390 14" preserveAspectRatio="none" aria-hidden="true"><path d="${d}Z" fill="currentColor"/></svg>`};
+const sheet=(c,bar,inner,edge)=>`<header class="sheet" style="--c:${c}"><div class="bar"><span>${bar}</span><span class="gear">${ic('settings')}</span></div>${inner}${torn(edge)}</header>`;
+const nav=on=>`<div class="nav">${['Today','Habits','Wallet','Growth'].map(n=>`<span class="${n===on?'on':''}">${ic(n.toLowerCase())}${n}</span>`).join('')}</div>`;
+const fig=(id,cap,inner,on)=>`<figure id="${id}"><div class="phone">${inner}${on?nav(on):''}</div><figcaption>${cap}</figcaption></figure>`;
+const bq=(c,o)=>`<svg viewBox="-124 -186 248 260" role="img" aria-label="Bouquet">${F.bouquet(c,o)}</svg>`;
+
+// ---- Today ----
+const habits=[['Morning devotional','lily',3,'In bloom'],['Read a few pages','lavender',1,'Sprout, 5 of 20 minutes'],['Walk outside','cosmos',3,'In bloom'],['Coding practice','peony',0,'Seed, 30 minutes'],['Tidy my desk','daisy',0,'Seed, not done yet']];
+let fresh=-1;
+const say=()=>{const d=habits.filter(h=>h[2]===3).length,w=['None','One','Two','Three','Four'];return d===5?'Everything is in bloom':`${w[d]} in bloom, ${w[5-d].toLowerCase()} still growing`};
+const garden=(W,H,step,sc,shift=0)=>{const g=H-22,mid=W/2+shift;
+ const tuft=(x,y)=>`<path d="M${x} ${y}q-2-8-6-11M${x} ${y}q0-9 1-14M${x} ${y}q3-7 7-9" fill="none" stroke="#5d7852" stroke-width="1.1" stroke-linecap="round"/>`;
+ const wee=habits.flatMap((h,i)=>h[2]===3?[0,1,2].map(j=>{const x=mid+(i-2)*step+(j-1)*step*.31+7,y=g+4+(j*5+i*3)%10;return`<circle cx="${x-2}" cy="${y}" r="2.300" fill="${['#fcf3dc','#bcaed0','#f3d0d1','#dc9ca6','#f0d883'][(i+j)%5]}"/><circle cx="${x+2}" cy="${y+.5}" r="2.300" fill="${['#f0d883','#fcf3dc','#dc9ca6'][j]}"/>`}):[]).join('');
+ return`<svg class="garden" viewBox="0 0 ${W} ${H}" role="img" aria-label="Your garden today: ${habits.map(h=>h[0]+', '+h[3]).join('; ')}">
+ <circle cx="${W*.8}" cy="${H*.24}" r="${H*.13}" fill="#ead99b" opacity=".85"/>
+ <path d="M0 ${g-46}C${W*.2} ${g-92} ${W*.36} ${g-70} ${W*.52} ${g-44}C${W*.7} ${g-80} ${W*.86} ${g-86} ${W} ${g-52}V${H}H0Z" fill="#b9acc9" opacity=".5"/>
+ <path d="M0 ${g-20}C${W*.25} ${g-46} ${W*.45} ${g-30} ${W*.6} ${g-18}C${W*.8} ${g-38} ${W*.9} ${g-34} ${W} ${g-24}V${H}H0Z" fill="#98aa86" opacity=".62"/>
+ <path d="M0 ${g-3}C${W*.3} ${g-11} ${W*.7} ${g+4} ${W} ${g-5}V${H}H0Z" fill="#788969"/>
+ ${habits.map((h,i)=>`<g transform="translate(${mid+(i-2)*step} ${g+2+(i%2)*6}) scale(${sc})"><g class="grown ${i===fresh?'new':''}">${F.plant(h[1],h[2])}</g></g>`).join('')}
+ ${[.06,.24,.43,.62,.79,.95].map((k,i)=>tuft(W*k,g+14+(i%3)*3)).join('')}${wee}
+ ${fresh>=0?`<g class="fall" transform="translate(${mid+(fresh-2)*step} ${g-130*sc})">${[-34,-18,-4,12,26,40].map((x,i)=>`<path style="--dx:${x}px;animation-delay:${i*110}ms" d="M0 0C5-4 9-2 10 3 6 6 2 5 0 0Z" fill="${i%2?'#dc9ca6':'#f3d0d1'}"/>`).join('')}</g>`:''}
+ </svg>`};
+const timed={lavender:20,peony:30},label=h=>!timed[h[1]]?'Done':h[2]?'Keep going':'Start';
+const act=(h,i)=>h[2]===3?'<span class="done">done</span>':`<button class="act" data-i="${i}" aria-label="${label(h)}: ${h[0]}">${label(h)}</button>`;
+const list=()=>`<ul class="list">${habits.map((h,i)=>`<li>${h[2]<2?F.svg(h[1],h[2]).replace('-46 -162 92 168','-27 -66 54 72'):F.svg(h[1],h[2])}<div><b>${h[0]}</b><span class="small">${h[3]}</span></div>${act(h,i)}</li>`).join('')}</ul>`;
+const verse=`<div class="slip"><p>The desert shall rejoice, and blossom as the rose.</p><div class="small" style="margin-top:6px">Isaiah 35:1. Shown only if you turn verses on.</div></div>`;
+const today=()=>{
+ $('#today .phone').innerHTML=sheet('#efd9d6','Friday, 1 January',`<h2>Good morning, Juli</h2><p class="hand" role="status">${say()}</p>${garden(390,236,74,1.13)}`,'#788969')+`<div class="body">${list()}${verse}</div>`+nav('Today');
+ $('#mac').innerHTML=`<div class="screen"><div class="side"><p>Becoming Juli</p>${['Today','Habits','Wallet','Growth','Journal','Settings'].map(n=>`<span class="${n==='Today'?'on':''}">${ic(n.toLowerCase())}${n}</span>`).join('')}</div><div><header class="sheet" style="--c:#efd9d6"><p>Friday, 1 January</p><h2>Good morning, Juli</h2><p class="hand">${say()}</p>${garden(1012,300,158,1.4,70)}${torn('#788969')}</header><div class="cols"><div>${list()}</div><div><h3 style="margin-top:8px">25 minutes in your wallet</h3><button class="link" style="text-align:left">Use a voucher</button>${verse}</div></div></div></div><p class="small" style="margin-top:14px"><b>Today on your Mac.</b> The same garden, with more room to grow.</p>`;
+};
+document.addEventListener('click',e=>{const b=e.target.closest('.act');if(!b)return;const h=habits[fresh=+b.dataset.i];
+ const t=timed[h[1]],other=habits.some(o=>o!==h&&timed[o[1]]&&(o[2]===1||o[2]===2));
+ if(t&&!h[2]&&other){h[3]='One timer at a time. Finish reading first.';fresh=-1}
+ else{h[2]=t?h[2]+1:3;h[3]=h[2]===3?'In bloom':`${['','Sprout','Bud'][h[2]]}, ${Math.round(t*[0,.2,.6][h[2]])} of ${t} minutes`}
+ const i=b.dataset.i,mac=!!b.closest('#mac');today();fresh=-1;$((mac?'#mac':'#today')+` [data-i="${i}"]`)?.focus({preventScroll:true})});
+
+// ---- Flower library ----
+const means={olive:'peace',rose:'love',cosmos:'harmony',lavender:'calm',sunflower:'warmth',forget:'remembrance',peony:'good wishes',lily:'renewal',tulip:'new beginnings',daisy:'simplicity',cherry:'the beauty of a moment',hydrangea:'gratitude',orchid:'refinement',poppy:'rest',jasmine:'grace',violet:'faithfulness',eucalyptus:'protection',babys:'lasting affection',rosemary:'memory',wild:'freedom',fern:'sincerity'};
+let chosen='hydrangea';
+const flowers=()=>{$('#flowers .phone').innerHTML=sheet('#ddd5e3','New habit','<h2>Choose its flower</h2><p class="hand">any flower, for any habit</p>')+`<div class="body"><div class="stages">${['Seed','Sprout','Bud','Bloom'].map((s,i)=>`<div>${F.svg(chosen,i)}${s}</div>`).join('')}</div><p style="margin:14px 0 16px"><b>${F.names[chosen]}</b> often stands for ${means[chosen]}.</p><div class="pick">${F.kinds.map(k=>`<button data-k="${k}" aria-pressed="${k===chosen}">${F.svg(k,3,'',false)}${F.names[k]}</button>`).join('')}</div><button class="btn" style="margin-top:20px">Use ${F.names[chosen].toLowerCase()}</button></div>`};
+
+// ---- Wallet ----
+let min=15;const apps={Instagram:1,TikTok:0,Pinterest:0,YouTube:0,WhatsApp:0};let create=0;
+const until=m=>{const t=10*60+41+m;return`${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`};
+const wallet=()=>{const on=Object.values(apps).some(Boolean);$('#wallet .phone').innerHTML=sheet('#ddd5e3','Wallet','<h2>Your time vouchers</h2><p class="hand">earned, and yours to spend</p>')+`<div class="body"><div class="ticket big"><div><strong class="num">25</strong>minutes you can use now</div>${F.svg('cosmos',3,'',false)}</div>
+<h3>Tear off a voucher</h3><div class="tear">${[5,10,15,25].map(m=>`<button class="ticket num" data-m="${m}" aria-pressed="${m===min}"><b>${m}</b>min</button>`).join('')}</div>
+<div class="step"><span>Or choose your own</span><div><button data-d="-1" aria-label="One minute less">&minus;</button><output class="num">${min} min</output><button data-d="1" aria-label="One minute more">+</button></div></div>
+<h3>What is it for?</h3><div class="chips">${['Social media','Creating something'].map((n,i)=>`<button data-c="${i}" aria-pressed="${i===create}">${n}</button>`).join('')}</div>
+<h3>Apps to open</h3><div class="chips">${Object.keys(apps).map(a=>`<button data-a="${a}" aria-pressed="${!!apps[a]}">${a}</button>`).join('')}</div>
+<button class="btn num" style="margin-top:24px">${on?`Use ${min} minutes, until ${until(min)}`:'Choose at least one app'}</button>
+<h3>Past vouchers</h3>${[['Instagram','Yesterday','15 min used'],['Creating: a reel about campus','Wednesday','20 min used'],['YouTube','Tuesday','6 of 10 min used, 4 returned']].map(r=>`<div class="hist"><span>${r[0]}<br><span class="small">${r[1]}</span></span><span class="num" style="text-align:right">${r[2]}</span></div>`).join('')}</div>`+nav('Wallet')};
+
+// ---- Growth and the letter ----
+const week={lily:7,lavender:5,cosmos:4,peony:3,daisy:2};
+const mini=(r,rest)=>rest?'<svg viewBox="-17 -17 34 34" aria-hidden="true"><path d="M-7 8C-8-3 0-9 9-9 9 1 3 8-7 8ZM-7 8 4-4" fill="#d3dac5" stroke="#40583f" stroke-width="1"/></svg>':`<svg viewBox="-17 -17 34 34" aria-hidden="true">${[0,1,2,3,4].map(i=>`<ellipse cy="-7.500" rx="4.600" ry="6.500" transform="rotate(${i*72})" fill="${i<r?'#dc9ca6':'#f5efe2'}" stroke="#84404f" stroke-width=".8"/>`).join('')}<circle r="3" fill="${r?'#f0d883':'#f5efe2'}" stroke="#8e6926" stroke-width=".8"/></svg>`;
+const dec=[3,4,2,5,4,3,4,4,5,3,2,5,5,-1,4,3,5,4,-1,-1,3,5,4,3,5,3,3,5,4,5,5];
+$('#wall').innerHTML=
+ fig('today','<b>Today, My Daily Garden.</b> Tap the buttons to see plants grow. Timed habits grow with the real minutes. The others go straight from seed to bloom.','')+
+ fig('flowers','<b>Flower library.</b> All 20 you asked for, plus the fern your app already has. Tap any flower to see its four stages.','')+
+ fig('habits','<b>Habits.</b> Each habit is a page in your herbarium, with its flower in full color.',sheet('#d3dac5','Habits','<h2>What you are growing</h2><p class="hand">five habits this season</p>')+`<div class="body"><ul class="list">${[['Morning devotional','lily','Faith','Every day, required'],['Read a few pages','lavender','Mind','Every day'],['Walk outside','cosmos','Body','Monday to Friday'],['Coding practice','peony','Mind','Monday to Friday'],['Tidy my desk','daisy','Home','Monday, Wednesday, Friday']].map(h=>`<li style="grid-template-columns:64px 1fr;min-height:112px">${F.svg(h[1],3,'',false).replace('<svg','<svg style="width:64px;height:100px"')}<div><b>${h[0]}</b><span class="small">${h[3]}</span><br><span class="small" style="color:var(--plum)">${h[2]}</span></div></li>`).join('')}</ul><button class="btn" style="margin-top:18px">Plant a new habit</button><h3>Resting</h3><p class="small">Paused habits wait here. They never count against you.</p></div>`,'Habits')+
+ fig('wallet','<b>Wallet.</b> The same minutes and rules as now, as vouchers. Try the vouchers and the apps.','')+
+ fig('session','<b>While a voucher is in use.</b> One petal is one minute. The countdown stays in numbers too.',sheet('#efd9d6','Wallet','<h2 class="num">9:42 left</h2><p class="hand">your voucher ends at 10:56</p>')+`<div class="body"><div class="ticket petals" style="--t:var(--butter)">${Array.from({length:15},(_,i)=>`<svg viewBox="-12 -36 24 38" aria-hidden="true"><path d="M0 0C-5-5-12-20-8-29-5-35 5-35 8-29 12-20 5-5 0 0Z" fill="${i<10?'#dc9ca6':'none'}" stroke="#84404f" stroke-width="1" ${i<10?'':'stroke-dasharray="2.500 2.500"'}/></svg>`).join('')}</div><h3>Open until then</h3><p>Instagram</p><p class="small" style="margin-top:6px">When your time is up, a reminder opens your pause page. Instagram stays open until you leave it.</p><button class="btn" style="margin-top:26px">End early</button><p class="small" style="text-align:center;margin-top:10px">Unused whole minutes return to your wallet.</p></div>`,'Wallet')+
+ fig('letter','<b>The Sunday Letter.</b> One stem for each habit you completed. The letter is filled in from your records only.',sheet('#f3e8c0','Growth','<h2>The Sunday Letter</h2><p class="hand">28 December to 3 January</p>')+`<div class="body"><div class="frame">${bq(week)}<p class="hand">21 stems, all grown by you</p></div><ul class="key">${[['7 lilies','Morning devotional'],['5 lavender','Read a few pages'],['4 cosmos','Walk outside'],['3 peonies','Coding practice'],['2 daisies','Tidy my desk']].map(k=>`<li><b>${k[0]}</b><br>${k[1]}</li>`).join('')}</ul>
+<div class="letter" style="margin-top:22px"><p class="hand" style="font-size:30px">Dear Juli,</p><p>This week, 21 of your 27 habits came into bloom. Last week it was 18 of 26.</p><p>Morning devotional bloomed on all seven days, so lilies lead your bouquet. You gave 4 hours and 55 minutes to your timed habits.</p><p>Coding practice had three of its five days. For next week, you could choose the three days that suit it best, and let the others rest.</p><p class="hand" style="font-size:30px">See you next Sunday</p></div>
+<h3>Where you grew</h3>${[['Faith',7,7,'#f0d883'],['Body',4,5,'#dc9ca6'],['Mind',8,10,'#bcaed0'],['Home',2,3,'#98aa86']].map(c=>c[0]==='Mind'?['Mind',8,12,c[3]]:c).map(c=>`<div class="hist"><span>${c[0]}</span><span><span class="pips" style="--k:${c[3]}">${Array.from({length:c[2]},(_,i)=>`<i class="${i<c[1]?'f':''}"></i>`).join('')}</span>&ensp;<span class="num">${c[1]} of ${c[2]}</span></span></div>`).join('')}<div class="hist num"><span>Minutes earned</span><span>215</span></div><div class="hist num"><span>Minutes set aside</span><span>140</span></div><button class="btn" style="margin-top:18px">Save as a picture</button></div>`,'Growth')+
+ fig('growth','<b>Growth, your herbarium.</b> Every week keeps its own page, even if you later change or delete a habit.',sheet('#d3dac5','Growth','<h2>Your herbarium</h2><p class="hand">a page for every week</p>')+`<div class="body"><div class="book">${[[week,'28 Dec to 3 Jan','#d8a5ad'],[{lily:6,lavender:4,cosmos:3,peony:3,daisy:2},'21 to 27 Dec','#b9acc9'],[{rose:5,olive:3,babys:4,tulip:2},'14 to 20 Dec','#ead99b'],[{sunflower:4,poppy:3,wild:3,eucalyptus:4},'7 to 13 Dec','#98aa86']].map(b=>`<div class="card tape">${bq(b[0],{ribbon:b[2]})}<div class="hand">${b[1]}</div></div>`).join('')}</div><h3 style="margin-top:44px">December</h3><div class="cal">${['M','T','W','T','F','S','S'].map(d=>`<span>${d}</span>`).join('')}<span></span>${dec.map((r,i)=>`<span>${mini(r,r<0)}${i+1}</span>`).join('')}</div><p class="small" style="margin-top:12px">More petals, more of that day’s habits. A leaf is a rest day.</p><h3>Milestones</h3>${[['Your first bouquet','6 December'],['100 blooms','29 December'],['A full week of devotionals','3 January']].map(m=>`<div class="hist"><span>${m[0]}</span><span class="small">${m[1]}</span></div>`).join('')}<div class="slip" style="--x:0"><p>Your Year in Bloom opens on 31 December.</p></div></div>`,'Growth');
+today();flowers();wallet();
+$('#flowers').onclick=e=>{const b=e.target.closest('[data-k]');if(b){chosen=b.dataset.k;flowers();$(`[data-k=${chosen}]`).focus({preventScroll:true})}};
+$('#wallet').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{m,d,a,c}=b.dataset;if(m)min=+m;if(d)min=Math.max(1,Math.min(25,min+ +d));if(a)apps[a]^=1;if(c)create=+c;if(m||d||a||c)wallet()};
+</script>
+</body>
+</html>

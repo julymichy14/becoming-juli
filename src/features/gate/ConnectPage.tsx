@@ -20,7 +20,7 @@ export function ConnectPage() {
   const made = connect.data;
 
   return (
-    <Page name="Connect your iPhone" heading="Connect your iPhone">
+    <Page name="Connect your iPhone" heading="Connect your iPhone" flower="forget_me_not">
       <div className={styles.intro}>
         <p>
           A shortcut you build once asks Becoming Juli before an app opens. It is a pause you choose: you can turn it

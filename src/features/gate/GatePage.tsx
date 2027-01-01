@@ -24,7 +24,7 @@ export function GatePage() {
 
   return (
     <main className={styles.gate}>
-      <Plant kind="fern" className={styles.plant} />
+      <Plant kind="fern" stage="bloom" className={styles.plant} />
       <div>
         <h1>{heading}</h1>
         <p className={styles.text}>{text}</p>

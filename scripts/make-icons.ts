@@ -1,16 +1,12 @@
-// Draws the app icons from the cosmos plant. Run with: npm run icons
+// Draws the app icons: a cosmos flower. Run with: npm run icons
 import { writeFile } from 'node:fs/promises';
 import { chromium } from '@playwright/test';
-import { leafPath, plants } from '../src/lib/botanicals.ts';
 
-const colors: Record<string, string> = { '--petal': '#ecbfbd', '--petal-light': '#f3d2ce' };
-const petals = plants.cosmos.leaves
-  .filter((leaf) => leaf.color in colors)
-  .map(
-    (leaf) =>
-      `<path transform="rotate(${leaf.angle})" d="${leafPath(leaf.length, leaf.width)}" fill="${colors[leaf.color]}"/>`,
-  )
-  .join('');
+const petal = 'M0 0C7.5 -6.44 6.375 -17.02 0 -23C-6.375 -17.02 -7.5 -6.44 0 0Z';
+const petals = Array.from(
+  { length: 8 },
+  (_, i) => `<path transform="rotate(${i * 45 + 8})" d="${petal}" fill="${i % 2 ? '#ecbfbd' : '#f3d2ce'}"/>`,
+).join('');
 
 // `room` is half the width of the drawing area: a bigger number leaves a wider margin.
 const svg = (size: number, room: number) =>

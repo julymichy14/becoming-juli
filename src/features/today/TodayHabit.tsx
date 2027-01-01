@@ -3,8 +3,9 @@ import { useNavigate } from 'react-router';
 import { Button } from '../../components/Button';
 import { TextArea } from '../../components/Field';
 import { Plant } from '../../components/Plant';
+import { growthStage } from '../../lib/flora';
 import { TimeLeft } from '../focus/TimeLeft';
-import { useStartTimer, type FocusTimer } from '../focus/useFocusTimer';
+import { useMsLeft, useStartTimer, type FocusTimer } from '../focus/useFocusTimer';
 import { describeChangeError } from '../habits/useChange';
 import { plantKind, useCompleteHabit, useUndoCompletion, type HabitDay } from '../habits/useHabits';
 import type { RowNote } from './TodayPage';
@@ -26,6 +27,8 @@ export function TodayHabit({ habit, day, timer, note, onNote }: Props) {
   const navigate = useNavigate();
   const [writing, setWriting] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
+
+  const msLeft = useMsLeft(timer ?? { endsAt: null, msLeft: 0 });
 
   const id = habit.habit_id;
   const done = habit.completed_at !== null;
@@ -76,24 +79,30 @@ export function TodayHabit({ habit, day, timer, note, onNote }: Props) {
 
   return (
     <li className={styles.habit}>
-      <Plant kind={plantKind(habit.plant)} colored={done} className={styles.plant} />
+      <Plant
+        kind={plantKind(habit.plant)}
+        stage={growthStage(done, timer ? 1 - msLeft / timer.targetMs : undefined)}
+        className={styles.plant}
+      />
       <div className={styles.text}>
         <h2>{habit.name}</h2>
-        <p>
+        <p className={done ? styles.done : undefined}>
           {done ? 'Done' : timer ? <TimeLeft timer={timer} /> : `${habit.duration_minutes} min`}
-          {!habit.required && ' · Optional'}
+          {!done && !habit.required && ' · Optional'}
         </p>
+      </div>
+      {/* One button that changes its words, so keyboard focus stays where it was. */}
+      <Button
+        ref={button}
+        variant="pill"
+        aria-label={`${action}: ${habit.name}`}
+        aria-expanded={needsWords && !done ? writing : undefined}
+        onClick={press}
+      >
+        {action}
+      </Button>
+      <div className={styles.more}>
         {done && habit.reflection && <p className={styles.reflection}>{habit.reflection}</p>}
-        {/* One button that changes its words, so keyboard focus stays where it was. */}
-        <Button
-          ref={button}
-          variant="quiet"
-          aria-label={`${action}: ${habit.name}`}
-          aria-expanded={needsWords && !done ? writing : undefined}
-          onClick={press}
-        >
-          {action}
-        </Button>
         {writing && !done && (
           <form className={styles.form} onSubmit={saveReflection}>
             <TextArea

@@ -7,6 +7,9 @@ import { formatDay, fromDay } from '../../lib/dates';
 import { describeBreak, useBreaks } from '../breaks/useBreaks';
 import { TimeLeft } from '../focus/TimeLeft';
 import { useTodaysHabits } from '../habits/useHabits';
+import { useProfile } from '../settings/useProfile';
+import { Garden } from './Garden';
+import { greet, verseFor } from './greeting';
 import { TodayHabit } from './TodayHabit';
 import styles from './TodayPage.module.css';
 
@@ -16,6 +19,7 @@ export type RowNote = { name: string; draft?: string; problem?: string };
 export function TodayPage() {
   const today = useTodaysHabits();
   const breaks = useBreaks();
+  const profile = useProfile();
   const [notes, setNotes] = useState<Record<string, RowNote>>({});
 
   if (!today.data) {
@@ -28,7 +32,7 @@ export function TodayPage() {
 
   const { day, habits, timer } = today.data;
   const done = habits.filter((habit) => habit.completed_at).length;
-  const heading =
+  const note =
     habits.length === 0
       ? 'A clear page for today'
       : done === habits.length
@@ -36,12 +40,28 @@ export function TodayPage() {
         : breaks.data?.now
           ? 'Nothing is asked of you today'
           : 'Your habits for today';
+  const verse = verseFor(day);
   const leftBehind = Object.entries(notes).filter(
     ([id, note]) => (note.problem || note.draft?.trim()) && !habits.some((habit) => habit.habit_id === id),
   );
 
   return (
-    <Page name="Today" bar={formatDay(fromDay(day))} heading={heading}>
+    <Page
+      name="Today"
+      bar={formatDay(fromDay(day))}
+      heading={greet(profile.data?.display_name ?? '')}
+      note={note}
+      lead={
+        <>
+          {habits.length > 0 && (
+            <p role="status" className={styles.progress}>
+              {done} of {habits.length} done
+            </p>
+          )}
+          <Garden habits={habits} timer={timer?.day === day ? timer : null} />
+        </>
+      }
+    >
       {leftBehind.map(([id, { name, draft, problem }]) => (
         <div key={id} role="alert" className={styles.leftBehind}>
           <p>
@@ -62,33 +82,34 @@ export function TodayPage() {
         <>
           <EmptyState plant="olive">
             <p>Nothing is planned. Habits appear here on the days you choose, each with its own plant.</p>
-            <p>Finish one and its plant fills with color.</p>
+            <p>Finish one and it comes into bloom.</p>
           </EmptyState>
           <RowLink to="/habits" title="Your habits" detail="Add one, or change its days." />
         </>
       ) : (
-        <>
-          <p role="status" className={styles.progress}>
-            {done} of {habits.length} done
-          </p>
-          <ul className={styles.list}>
-            {habits.map((habit) => (
-              <TodayHabit
-                key={habit.habit_id}
-                habit={habit}
-                day={day}
-                timer={timer?.habitId === habit.habit_id && timer.day === day ? timer : null}
-                note={notes[habit.habit_id]}
-                onNote={(change) =>
-                  setNotes((all) => ({
-                    ...all,
-                    [habit.habit_id]: { ...all[habit.habit_id], name: habit.name, ...change },
-                  }))
-                }
-              />
-            ))}
-          </ul>
-        </>
+        <ul className={styles.list}>
+          {habits.map((habit) => (
+            <TodayHabit
+              key={habit.habit_id}
+              habit={habit}
+              day={day}
+              timer={timer?.habitId === habit.habit_id && timer.day === day ? timer : null}
+              note={notes[habit.habit_id]}
+              onNote={(change) =>
+                setNotes((all) => ({
+                  ...all,
+                  [habit.habit_id]: { ...all[habit.habit_id], name: habit.name, ...change },
+                }))
+              }
+            />
+          ))}
+        </ul>
+      )}
+      {profile.data?.show_verse && (
+        <figure className={styles.verse}>
+          <blockquote>{verse.words}</blockquote>
+          <figcaption>{verse.place}</figcaption>
+        </figure>
       )}
       <RowLink
         to="/breaks"

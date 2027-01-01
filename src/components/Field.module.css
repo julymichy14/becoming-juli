@@ -13,7 +13,7 @@
   padding: 10px 12px;
   border: 1px solid #857d68; /* 3:1 against cream, so the box itself is easy to see */
   border-radius: var(--radius);
-  background: #fffdf7;
+  background: #fbf7ec;
   color: var(--ink);
   caret-color: var(--sage-deep);
 }

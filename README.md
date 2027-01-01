@@ -4,7 +4,7 @@
 
 A mobile-first web app that puts intentional habits before social media. You choose your habits, finish them, earn minutes, and decide how to spend them.
 
-**Status:** Phase 7, the journal and breaks. Write if you want to, plan rest days and vacations, and save a copy of your data.
+**Status:** Phase 8, a new look. The app is now a botanical journal, and each habit grows a flower.
 
 **Live:** https://julymichy14.github.io/becoming-juli/
 

@@ -6,7 +6,7 @@
 }
 
 html {
-  background: var(--cream);
+  background: var(--grain) var(--cream);
   color: var(--ink);
   font: 1rem/1.55 var(--sans);
   -webkit-tap-highlight-color: transparent;
@@ -62,12 +62,13 @@ select {
 }
 
 ::selection {
-  background: var(--petal);
+  background: var(--rose);
   color: var(--ink);
 }
 
 @media (prefers-reduced-motion: reduce) {
   * {
+    animation: none !important;
     transition: none !important;
   }
 }

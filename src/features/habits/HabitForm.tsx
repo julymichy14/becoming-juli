@@ -4,18 +4,11 @@ import { Button } from '../../components/Button';
 import buttonStyles from '../../components/Button.module.css';
 import { Field, TextArea } from '../../components/Field';
 import { Plant } from '../../components/Plant';
-import type { PlantKind } from '../../lib/botanicals';
+import { flowers, plantKinds, stages, type PlantKind } from '../../lib/flora';
 import styles from './HabitForm.module.css';
 import { weekdays } from './schedule';
 import { plantKind, useSaveHabit, type Habit } from './useHabits';
 import { describeChangeError } from './useChange';
-
-const plantChoices: { kind: PlantKind; label: string }[] = [
-  { kind: 'olive', label: 'Olive' },
-  { kind: 'fern', label: 'Fern' },
-  { kind: 'cosmos', label: 'Cosmos' },
-  { kind: 'lavender', label: 'Lavender' },
-];
 
 /** Adds a habit, or changes the one it is given. The browser holds the values until you save. */
 export function HabitForm({ habit }: { habit?: Habit }) {
@@ -61,13 +54,25 @@ export function HabitForm({ habit }: { habit?: Habit }) {
       <Field label="Name" name="name" maxLength={80} required autoComplete="off" defaultValue={habit?.name} />
 
       <fieldset className={styles.group}>
-        <legend>Its plant</legend>
+        <legend>Its flower</legend>
+        <div className={styles.preview}>
+          {stages.map((stage) => (
+            <div key={stage}>
+              <Plant kind={plant} stage={stage} />
+              {stage}
+            </div>
+          ))}
+        </div>
+        <p className={styles.meaning}>
+          <strong>{flowers[plant].name}</strong> often stands for {flowers[plant].meaning}. Any flower can belong to any
+          habit.
+        </p>
         <div className={styles.plants}>
-          {plantChoices.map(({ kind, label }) => (
+          {plantKinds.map((kind) => (
             <label key={kind} className={styles.plant}>
               <input type="radio" name="plant" checked={plant === kind} onChange={() => setPicked(kind)} />
-              <Plant kind={kind} colored={plant === kind} />
-              {label}
+              <Plant kind={kind} stage="bloom" />
+              {flowers[kind].name}
             </label>
           ))}
         </div>

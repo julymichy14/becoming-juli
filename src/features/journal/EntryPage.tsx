@@ -27,7 +27,7 @@ export function EntryPage() {
   const heading = isNew ? 'What is on your mind?' : entry.data ? formatDay(fromDay(entry.data.day)) : 'Entry';
 
   return (
-    <Page name={isNew ? 'New entry' : 'Entry'} heading={heading}>
+    <Page name={isNew ? 'New entry' : 'Entry'} heading={heading} flower="violet">
       {isNew || entry.data ? (
         <EntryForm key={id} entry={entry.data ?? undefined} />
       ) : entry.isSuccess ? (

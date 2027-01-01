@@ -1,3 +1,4 @@
+import '@fontsource/la-belle-aurore/latin-400.css';
 import '@fontsource/sorts-mill-goudy/latin-400.css';
 import '@fontsource-variable/figtree/wght.css';
 import './styles/tokens.css';

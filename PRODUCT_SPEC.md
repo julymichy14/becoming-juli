@@ -108,7 +108,9 @@ Limits, stated in the app too:
 ## Navigation
 - iPhone tabs: Today, Habits, Wallet, Growth.
 - Journal is optional, so it opens from Today and Growth instead of taking a tab. Settings is a gear in the header.
-- Mac: a sidebar lists all six.
+- iPad and Mac: a journal with five divider tabs, including Journal. Settings is an icon at the top right.
+- Today greets you by the time of day, with your name if you give one. A daily Bible verse (King James Version) is off until you turn it on.
+- Each habit has one of 21 flowers: a seed, a sprout when its timer starts, a bud from half the time, and a bloom when done. Habits without a timer go from seed to bloom.
 
 ## Later
 Offline sync, other notifications such as habit reminders, "X times a week" schedules, photo verification, end-to-end encrypted journal, public sign-up, Mac redirection, native app.

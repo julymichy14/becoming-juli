@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '../../lib/supabase';
 import { useAuth } from '../auth/authStore';
 
-const columns = 'timezone, daily_limit_minutes, rollover_cap_minutes';
+const columns = 'timezone, daily_limit_minutes, rollover_cap_minutes, display_name, show_verse';
 
 /** Row level security returns only your own row, so there is no filter to forget. */
 export function useProfile() {
@@ -35,6 +35,23 @@ export function useSetTimezone() {
       queryClient.setQueryData(['profile', user?.id], profile);
       void queryClient.invalidateQueries({ queryKey: ['today'] }); // it may now be a different date
     },
+  });
+}
+
+/** Sends only what you changed, so a change made on another device is kept. */
+export function useSaveAboutYou() {
+  const { user } = useAuth();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (changes: { display_name?: string; show_verse?: boolean }) => {
+      if (Object.values(changes).every((value) => value === undefined)) return;
+      const { error } = await supabase
+        .from('profiles')
+        .update(changes)
+        .eq('user_id', user?.id ?? '');
+      if (error) throw error;
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['profile'] }),
   });
 }
 

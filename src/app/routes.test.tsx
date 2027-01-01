@@ -45,8 +45,8 @@ beforeAll(() => {
 });
 
 test.each([
-  ['/', 'A clear page for today', 'Today'],
-  ['/today', 'A clear page for today', 'Today'],
+  ['/', /^Good (morning|afternoon|evening)$/, 'Today'],
+  ['/today', /^Good (morning|afternoon|evening)$/, 'Today'],
   ['/habits', 'Habits that are entirely yours', 'Habits'],
   ['/habits/new', 'Plant a new habit', 'New habit'],
   ['/habits/gone', 'Edit habit', 'Edit habit'],

@@ -45,7 +45,7 @@ test('a timer goes on through a reload and on another device, then finishes the 
   await page.reload();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Read is done');
   await page.getByRole('link', { name: 'Back to Today' }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Everything is in bloom');
+  await expect(page.getByText('Everything is in bloom')).toBeVisible();
 });
 
 test('a timer that ends while the app is closed finishes the habit', async ({ page, context }) => {

@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { plants, type PlantKind } from '../../lib/botanicals';
+import { flowers, type PlantKind } from '../../lib/flora';
 import type { Database } from '../../lib/database.types';
 import { msUntilNextDay } from '../../lib/dates';
 import { supabase } from '../../lib/supabase';
@@ -14,7 +14,7 @@ export type Habit = Awaited<ReturnType<typeof fetchHabits>>[number];
 export type HabitDay = TodayData['habits'][number];
 
 /** The database stores plain text, so check that it names a plant we can draw. */
-export const plantKind = (name: string): PlantKind => (Object.hasOwn(plants, name) ? (name as PlantKind) : 'fern');
+export const plantKind = (name: string): PlantKind => (Object.hasOwn(flowers, name) ? (name as PlantKind) : 'fern');
 
 async function fetchHabits() {
   const { data, error } = await supabase

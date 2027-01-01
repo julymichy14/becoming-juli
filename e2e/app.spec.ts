@@ -40,7 +40,7 @@ test('main navigation reaches every section', async ({ page }, info) => {
   await page.goto('./');
   const nav = page.getByRole('navigation', { name: 'Main' });
   const onMac = info.project.name === 'mac';
-  await expect(nav.getByRole('link')).toHaveCount(onMac ? 6 : 4);
+  await expect(nav.getByRole('link')).toHaveCount(onMac ? 5 : 4);
 
   for (const link of await nav.getByRole('link').all()) {
     const box = await link.boundingBox();
@@ -50,10 +50,8 @@ test('main navigation reaches every section', async ({ page }, info) => {
     await expect(link).toHaveAttribute('aria-current', 'page');
   }
 
-  if (!onMac) {
-    await page.getByRole('link', { name: 'Settings' }).click();
-    await expect(page).toHaveURL(/#\/settings$/);
-  }
+  await page.getByRole('link', { name: 'Settings' }).click();
+  await expect(page).toHaveURL(/#\/settings$/);
 });
 
 test('opens without a connection after the first visit', async ({ page, context, browserName }) => {

@@ -6,8 +6,8 @@
 }
 
 .plant {
-  height: 132px;
-  margin: 0 0 20px -18px;
+  height: 148px;
+  margin: 0 0 20px -12px;
 }
 
 .intro {
@@ -31,6 +31,6 @@
 
 .notice {
   padding: 12px 14px;
-  border: 1px solid var(--leaf);
+  border: 1px solid var(--olive);
   border-radius: var(--radius);
 }

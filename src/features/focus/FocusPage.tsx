@@ -5,7 +5,7 @@ import buttonStyles from '../../components/Button.module.css';
 import { Page } from '../../components/Page';
 import { Plant } from '../../components/Plant';
 import { QueryNotice } from '../../components/QueryNotice';
-import type { PlantKind } from '../../lib/botanicals';
+import { growthStage, type PlantKind } from '../../lib/flora';
 import { formatDay, fromDay } from '../../lib/dates';
 import { describeChangeError } from '../habits/useChange';
 import { plantKind } from '../habits/useHabits';
@@ -44,7 +44,7 @@ export function FocusPage() {
 
   if (timer && habit) {
     return (
-      <Page name="Focus" heading={habit.name}>
+      <Page name="Focus" heading={habit.name} flower={plantKind(habit.plant)}>
         <Running timer={timer} plant={plantKind(habit.plant)} offline={focus.isError || focus.isPaused} />
       </Page>
     );
@@ -52,9 +52,9 @@ export function FocusPage() {
 
   if (habit?.completed_at) {
     return (
-      <Page name="Focus" heading={`${habit.name} is done`}>
+      <Page name="Focus" heading={`${habit.name} is done`} flower={plantKind(habit.plant)}>
         <div className={styles.focus}>
-          <Plant kind={plantKind(habit.plant)} colored className={styles.plant} />
+          <Plant kind={plantKind(habit.plant)} stage="bloom" className={styles.plant} />
           <p role="status">
             {day === today ? 'It is in bloom on Today.' : `It counts for ${formatDay(fromDay(day))}, when you began.`}
           </p>
@@ -66,9 +66,9 @@ export function FocusPage() {
 
   const canStart = habit?.verification === 'timer' && day === today;
   return (
-    <Page name="Focus" heading={habit?.name ?? 'Focus'}>
+    <Page name="Focus" heading={habit?.name ?? 'Focus'} flower={habit ? plantKind(habit.plant) : undefined}>
       <div className={styles.focus}>
-        {habit && <Plant kind={plantKind(habit.plant)} className={styles.plant} />}
+        {habit && <Plant kind={plantKind(habit.plant)} stage="seed" className={styles.plant} />}
         <p>
           {canStart ? `No timer is running. This one takes ${habit.duration_minutes} min.` : 'No timer is running.'}
         </p>
@@ -122,8 +122,8 @@ function Running({ timer, plant, offline }: { timer: FocusTimer; plant: PlantKin
 
   return (
     <div className={styles.focus}>
-      {/* The color comes in as the time passes. */}
-      <Plant kind={plant} progress={1 - msLeft / timer.targetMs} className={styles.plant} />
+      {/* It sprouts at the start, and buds halfway. */}
+      <Plant kind={plant} stage={growthStage(false, 1 - msLeft / timer.targetMs)} className={styles.plant} />
       <p role="timer" className={styles.time}>
         {formatTimeLeft(msLeft)}
       </p>

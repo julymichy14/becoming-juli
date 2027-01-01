@@ -1,38 +1,102 @@
 .progress {
-  margin-top: 10px;
+  margin-top: 4px;
   color: var(--ink-soft);
   font-variant-numeric: tabular-nums;
 }
 
+/* Edge to edge, whatever the page's own margin is */
+.garden {
+  display: block;
+  width: calc(100% + 2 * var(--gutter));
+  margin: 4px calc(-1 * var(--gutter)) 0;
+}
+
+@media (min-width: 700px) {
+  .garden {
+    width: calc(100% + 80px);
+    margin: 4px -40px 0;
+  }
+}
+
+/* In the open book the garden grows at the foot of the page. */
+@media (min-width: 1000px) {
+  .garden {
+    flex: none;
+    margin: auto -40px 0;
+    border-radius: 0 0 0 5px;
+  }
+}
+
 .list {
-  margin-top: 24px;
+  margin-top: 12px;
   padding: 0;
-  border-top: 1px solid var(--rule);
   list-style: none;
 }
 
 .habit {
   display: grid;
-  grid-template-columns: 76px 1fr;
-  gap: 18px;
-  align-items: start;
-  padding: 16px 0 10px;
-  border-bottom: 1px solid var(--rule);
+  grid-template-columns: 46px minmax(0, 1fr) auto;
+  gap: 0 14px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1.5px dashed var(--rule);
 }
 
 .plant {
-  width: 76px;
+  width: 46px;
 }
 
 .text {
-  min-width: 0;
   color: var(--ink-soft);
 }
 
 .text h2 {
-  margin: 6px 0 4px;
+  margin-bottom: 3px;
   color: var(--ink);
   overflow-wrap: anywhere;
+}
+
+.done {
+  color: var(--plum);
+  font: 1.4375rem/1.1 var(--hand);
+}
+
+/* Your words, or a message, across the whole row */
+.more {
+  grid-column: 1 / -1;
+  color: var(--ink-soft);
+}
+
+.verse {
+  position: relative;
+  margin: 34px 4px 20px;
+  padding: 26px 22px 18px;
+  background: var(--grain) #f3e8c0;
+  box-shadow: 0 5px 12px -5px rgb(95 75 42 / 0.4);
+  transform: rotate(-1.2deg);
+}
+
+/* A piece of tape */
+.verse::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: calc(50% - 42px);
+  width: 84px;
+  height: 22px;
+  background: rgb(216 165 173 / 0.72);
+  transform: rotate(2deg);
+}
+
+.verse blockquote {
+  margin: 0;
+  font: 1.25rem/1.4 var(--serif);
+}
+
+.verse figcaption {
+  margin-top: 6px;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
 }
 
 .reflection {
@@ -52,6 +116,14 @@
 .leftBehind {
   margin-top: 20px;
   padding: 12px 14px;
-  border: 1px solid var(--leaf);
+  border: 1px solid var(--olive);
   border-radius: var(--radius);
+}
+
+/* Beside a long list, the garden stays in view while you scroll. */
+@media (min-width: 1000px) and (min-height: 740px) {
+  .garden {
+    position: sticky;
+    bottom: 0;
+  }
 }

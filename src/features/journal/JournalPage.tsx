@@ -14,7 +14,7 @@ export function JournalPage() {
   const journal = useEntries(count);
 
   return (
-    <Page name="Journal" heading="A quiet place to write">
+    <Page name="Journal" heading="A quiet place to write" note="only if you want to" flower="rosemary">
       <div className={styles.write}>
         <Link to="/journal/new" className={buttonStyles.main}>
           Write something

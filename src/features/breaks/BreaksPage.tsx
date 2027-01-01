@@ -12,7 +12,7 @@ import { describeBreak, useBreaks, useEndBreak, useTakeBreak, type Break } from 
 export function BreaksPage() {
   const breaks = useBreaks();
   return (
-    <Page name="Breaks" heading="Rest is part of it">
+    <Page name="Breaks" heading="Rest is part of it" note="gardens rest too" flower="poppy">
       {breaks.data ? (
         <>
           {breaks.data.now && <BreakRow plan={breaks.data.now} going />}

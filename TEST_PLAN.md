@@ -80,3 +80,12 @@ Part B, using a temporary page, since removed:
 Session end: with both automations on, stay in Instagram until the session ends → pause page opens → return to Instagram by its icon, the app switcher and the back link → each one redirects.
 
 Strict mode: open app → redirected → finish habit → minutes appear → start session → app opens → end session → redirected. Repeat for each mode, two apps with different modes, and a Creator Mode session.
+
+## New look checklist (Phase 8)
+Automatic: `e2e/bloom.spec.ts` (name, verse, new flower, five screen sizes) and `src/styles/tokens.test.ts` (readable colors).
+
+On the real devices:
+- [ ] iPhone: the color at the top matches the page, and nothing hides under the clock or the home bar
+- [ ] iPhone: finishing a habit makes its flower bloom
+- [ ] Mac: the page turns between tabs, and not when reduced motion is on
+- [ ] An app opened from Shortcuts still shows the pause page

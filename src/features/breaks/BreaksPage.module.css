@@ -1,7 +1,7 @@
 .plan {
   margin-top: 20px;
   padding-bottom: 8px;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1.5px dashed var(--rule);
 }
 
 .plan p {

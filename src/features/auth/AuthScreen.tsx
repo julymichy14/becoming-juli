@@ -6,7 +6,7 @@ import styles from './AuthScreen.module.css';
 export function AuthScreen({ heading, intro, children }: { heading: string; intro: string; children: ReactNode }) {
   return (
     <main className={styles.screen}>
-      <Plant kind="cosmos" colored className={styles.plant} />
+      <Plant kind="cosmos" stage="bloom" className={styles.plant} />
       <h1>{heading}</h1>
       <p className={styles.intro}>{intro}</p>
       {children}

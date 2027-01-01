@@ -313,7 +313,9 @@ export type Database = {
           daily_limit_minutes: number;
           days_filled_through: string | null;
           default_gate_mode: string;
+          display_name: string;
           rollover_cap_minutes: number;
+          show_verse: boolean;
           timezone: string;
           updated_at: string;
           user_id: string;
@@ -324,7 +326,9 @@ export type Database = {
           daily_limit_minutes?: number;
           days_filled_through?: string | null;
           default_gate_mode?: string;
+          display_name?: string;
           rollover_cap_minutes?: number;
+          show_verse?: boolean;
           timezone?: string;
           updated_at?: string;
           user_id: string;
@@ -334,7 +338,9 @@ export type Database = {
           daily_limit_minutes?: number;
           days_filled_through?: string | null;
           default_gate_mode?: string;
+          display_name?: string;
           rollover_cap_minutes?: number;
+          show_verse?: boolean;
           timezone?: string;
           updated_at?: string;
           user_id?: string;
@@ -462,7 +468,10 @@ export type Database = {
           endpoint: string;
         }[];
       };
-      complete_habit: { Args: { p_day: string; p_id: string; p_reflection?: string }; Returns: undefined };
+      complete_habit: {
+        Args: { p_day: string; p_id: string; p_reflection?: string };
+        Returns: undefined;
+      };
       connect_device: {
         Args: { p_name: string };
         Returns: {
@@ -503,7 +512,10 @@ export type Database = {
       open_anyway: { Args: { p_code: string }; Returns: boolean };
       pause_timer: { Args: { p_day: string; p_id: string }; Returns: undefined };
       remove_push_device: { Args: { p_endpoint: string }; Returns: undefined };
-      resume_timer: { Args: { p_day: string; p_id: string }; Returns: undefined };
+      resume_timer: {
+        Args: { p_day: string; p_id: string };
+        Returns: undefined;
+      };
       save_entry: {
         Args: {
           p_body: string;
@@ -515,7 +527,10 @@ export type Database = {
         };
         Returns: undefined;
       };
-      save_gate_app: { Args: { p_app: string; p_habit_ids?: string[]; p_mode: string }; Returns: undefined };
+      save_gate_app: {
+        Args: { p_app: string; p_habit_ids?: string[]; p_mode: string };
+        Returns: undefined;
+      };
       save_habit: {
         Args: {
           p_category?: string;
@@ -532,20 +547,40 @@ export type Database = {
         };
         Returns: string;
       };
-      save_limits: { Args: { p_daily_limit?: number; p_rollover_cap?: number }; Returns: undefined };
+      save_limits: {
+        Args: { p_daily_limit?: number; p_rollover_cap?: number };
+        Returns: undefined;
+      };
       save_push_device: { Args: { p_endpoint: string }; Returns: undefined };
-      set_habit_status: { Args: { p_id: string; p_status: string }; Returns: undefined };
+      set_habit_status: {
+        Args: { p_id: string; p_status: string };
+        Returns: undefined;
+      };
       start_session: {
-        Args: { p_apps?: string[]; p_id: string; p_kind: string; p_minutes: number; p_purpose?: string };
+        Args: {
+          p_apps?: string[];
+          p_id: string;
+          p_kind: string;
+          p_minutes: number;
+          p_purpose?: string;
+        };
         Returns: undefined;
       };
       start_timer: { Args: { p_day: string; p_id: string }; Returns: undefined };
       stop_timer: { Args: { p_day: string; p_id: string }; Returns: undefined };
       take_break: {
-        Args: { p_ends_on: string; p_id: string; p_kind: string; p_starts_on: string };
+        Args: {
+          p_ends_on: string;
+          p_id: string;
+          p_kind: string;
+          p_starts_on: string;
+        };
         Returns: undefined;
       };
-      undo_completion: { Args: { p_day: string; p_id: string }; Returns: undefined };
+      undo_completion: {
+        Args: { p_day: string; p_id: string };
+        Returns: undefined;
+      };
       wallet_today: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -579,7 +614,9 @@ export type Tables<
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Views'])
     : never) = never,
-> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
   ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'] &
       DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Views'])[TableName] extends {
       Row: infer R;
@@ -601,7 +638,9 @@ export type TablesInsert<
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables']
     : never) = never,
-> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
   ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'][TableName] extends {
       Insert: infer I;
     }
@@ -622,7 +661,9 @@ export type TablesUpdate<
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables']
     : never) = never,
-> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
   ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'][TableName] extends {
       Update: infer U;
     }
@@ -643,7 +684,9 @@ export type Enums<
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions['schema']]['Enums']
     : never) = never,
-> = DefaultSchemaEnumNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+> = DefaultSchemaEnumNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
   ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions['schema']]['Enums'][EnumName]
   : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema['Enums']
     ? DefaultSchema['Enums'][DefaultSchemaEnumNameOrOptions]
@@ -657,7 +700,9 @@ export type CompositeTypes<
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions['schema']]['CompositeTypes']
     : never) = never,
-> = PublicCompositeTypeNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+> = PublicCompositeTypeNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
   ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions['schema']]['CompositeTypes'][CompositeTypeName]
   : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema['CompositeTypes']
     ? DefaultSchema['CompositeTypes'][PublicCompositeTypeNameOrOptions]

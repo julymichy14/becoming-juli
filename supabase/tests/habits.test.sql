@@ -1,6 +1,6 @@
 -- Run with: npm run test:db. Everything is rolled back at the end.
 begin;
-select plan(53);
+select plan(56);
 
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-00000000000a', 'a@example.test'),
@@ -75,6 +75,13 @@ select lives_ok($$ select public.complete_habit(pg_temp.id('Read'), pg_temp.toda
   'finishing twice is harmless');
 select results_eq($$ select completed_at is not null, reflection from public.habit_days where name = 'Read' $$,
   $$ values (true, null::text) $$, 'and the second tap changes nothing');
+
+-- Flowers
+select lives_ok($$ select public.save_habit('Read', 'forget_me_not', 20, '{1,2,3,4,5,6,7}', 'check', true, 10,
+  p_id => pg_temp.id('Read')) $$, 'a habit can have one of the new flowers');
+select is((select plant from public.habits where name = 'Read'), 'forget_me_not', 'and keeps it');
+select throws_ok($$ select public.save_habit('Read', 'cactus', 20, '{1,2,3,4,5,6,7}', 'check', true, 10,
+  p_id => pg_temp.id('Read')) $$, '23514', null, 'but not one the app cannot draw');
 
 -- B sees and changes nothing of A's
 select set_config('test.read_id', pg_temp.id('Read')::text, true);

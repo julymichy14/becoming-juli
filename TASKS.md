@@ -96,5 +96,17 @@
 - [ ] Owner fully closes and reopens the installed app, because the old version cannot start a session any more
 - [ ] Owner checks it on iPhone
 
+## Phase 8
+- [x] Previews, and the owner's choice: an open journal with divider tabs
+- [x] 21 flowers in four stages, and a picker with a preview
+- [x] New look on every page: iPhone, iPad and Mac
+- [x] Today garden that follows real progress
+- [x] Wallet as vouchers, same accounting rules
+- [x] Optional name and daily verse (King James Version), with access tests
+- [x] Owner approved updating the online database and the live site
+- [x] Migration applied online and compared with the tested one, before the site is updated
+- [ ] Owner checks it on iPhone and Mac
+
 ## Next
-- New look: make the design richer and more beautiful (owner's wish), before the Growth charts
+- Phase 9: Sunday Letter
+- Phase 10: Herbarium (Growth page)

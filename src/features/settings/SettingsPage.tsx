@@ -2,6 +2,7 @@ import { Page } from '../../components/Page';
 import { RowLink } from '../../components/RowLink';
 import { DownloadSection } from './DownloadSection';
 import { NotificationSection } from '../notifications/NotificationSection';
+import { AboutYouSection } from './AboutYouSection';
 import { AccountSection } from './AccountSection';
 import styles from './SettingsPage.module.css';
 import { TimezoneSection } from './TimezoneSection';
@@ -9,10 +10,11 @@ import { WalletSection } from './WalletSection';
 
 export function SettingsPage() {
   return (
-    <Page name="Settings" heading="Settings">
+    <Page name="Settings" heading="Settings" note="the quiet page at the back" flower="eucalyptus">
       <RowLink to="/apps" title="Your apps" detail="What comes before Instagram and the others." />
       <RowLink to="/connect" title="Connect your iPhone" detail="Let a shortcut ask before an app opens." />
       <AccountSection />
+      <AboutYouSection />
       <TimezoneSection />
       <WalletSection />
       <NotificationSection />

@@ -1,25 +1,34 @@
-import { useEffect, useRef } from 'react';
-import { NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router';
+import { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router';
 import { Icon, type IconName } from '../components/Icon';
 import { SessionOver } from '../features/notifications/SessionOver';
 import { usePush } from '../features/notifications/usePush';
 import styles from './Layout.module.css';
+import { sectionOf, sections } from './sections';
 
-const links: { to: string; label: string; icon: IconName; macOnly?: boolean }[] = [
+const links: { to: string; label: string; icon: IconName; wideOnly?: boolean }[] = [
   { to: '/today', label: 'Today', icon: 'today' },
   { to: '/habits', label: 'Habits', icon: 'habits' },
   { to: '/wallet', label: 'Wallet', icon: 'wallet' },
   { to: '/growth', label: 'Growth', icon: 'growth' },
-  { to: '/journal', label: 'Journal', icon: 'journal', macOnly: true },
-  { to: '/settings', label: 'Settings', icon: 'settings', macOnly: true },
+  { to: '/journal', label: 'Journal', icon: 'journal', wideOnly: true },
 ];
 
-/** The frame around every page: tabs along the bottom on iPhone, a sidebar on Mac. */
+/** The frame around every page: a bottom bar on iPhone, a journal with divider tabs on larger screens. */
 export function Layout() {
+  const shell = useRef<HTMLDivElement>(null);
   const main = useRef<HTMLElement>(null);
   const { pathname } = useLocation();
   const lastPath = useRef(pathname);
   usePush();
+
+  // Remember the section before this one, to know which way the page should turn.
+  const section = sectionOf(pathname);
+  const [opened, setOpened] = useState({ section, turn: '' });
+  if (opened.section !== section) {
+    const forward = sections.indexOf(section) > sections.indexOf(opened.section);
+    setOpened({ section, turn: forward ? 'forward' : 'back' });
+  }
 
   // A browser moves focus when a page loads. We never load a new page, so after
   // each navigation we move it ourselves; screen readers then start at the content.
@@ -29,20 +38,50 @@ export function Layout() {
     main.current?.focus({ preventScroll: true });
   }, [pathname]);
 
+  // On iPhone the colored paper reaches the top edge, so the status bar takes the same color.
+  useEffect(() => {
+    const bar = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (!bar || !shell.current) return;
+    const before = bar.content;
+    bar.content = getComputedStyle(shell.current).getPropertyValue('--top').trim() || before;
+    return () => {
+      bar.content = before;
+    };
+  }, [section]);
+
   return (
-    <div className={styles.shell}>
-      <main ref={main} tabIndex={-1} className={styles.main}>
-        <SessionOver />
-        <Outlet />
-      </main>
+    <div ref={shell} className={styles.shell} data-section={section}>
+      <header className={styles.top}>
+        <p className={styles.wordmark}>
+          Becoming Juli <span>A life in bloom</span>
+        </p>
+        <Link to="/settings" className={styles.settings} aria-label="Settings">
+          <Icon name="settings" />
+        </Link>
+      </header>
       <nav className={styles.nav} aria-label="Main">
-        {links.map(({ to, label, icon, macOnly }) => (
-          <NavLink key={to} to={to} className={macOnly ? `${styles.link} ${styles.macOnly}` : styles.link}>
+        {links.map(({ to, label, icon, wideOnly }) => (
+          <NavLink
+            key={to}
+            to={to}
+            data-section={to.slice(1)}
+            data-open={to === `/${section}` || undefined}
+            className={wideOnly ? `${styles.link} ${styles.wideOnly}` : styles.link}
+          >
             <Icon name={icon} />
             {label}
           </NavLink>
         ))}
       </nav>
+      <div className={styles.book}>
+        <main ref={main} tabIndex={-1} className={styles.main}>
+          <SessionOver />
+          <Outlet />
+        </main>
+        <span className={styles.ribbon} aria-hidden="true" />
+        {/* A blank leaf that turns over the page. The new key starts it again for each section. */}
+        {opened.turn && <span key={section} className={styles.leaf} data-turn={opened.turn} aria-hidden="true" />}
+      </div>
       <ScrollRestoration />
     </div>
   );

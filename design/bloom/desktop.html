@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Life in Bloom: desktop navigation</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+body{padding:0;background:#fffdf8}
+.ctl{padding:22px 28px 18px;display:flex;flex-wrap:wrap;gap:14px 36px;align-items:center}
+.ctl h1{font-size:28px;flex-basis:100%}
+.ctl div{display:flex;flex-wrap:wrap;gap:6px}
+.ctl button{min-height:44px;padding:0 15px;border:1.5px solid var(--olive);border-radius:22px;font-size:15px}
+.ctl [aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:#fdf9ee;font-weight:600}
+.ctl p{flex-basis:100%;max-width:90ch;color:var(--soft)}
+.scroll{overflow-x:auto}
+#stage{container:stage/inline-size;margin:0 auto;position:relative;overflow:hidden;color:var(--ink);transition:width 300ms cubic-bezier(.16,1,.3,1)}
+.desk{min-height:820px;background:var(--grain),#d9cfc0;padding:22px 40px 48px;position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.mark{font:400 27px/1 Goudy,serif}.mark small{font:23px/1 Aurore,cursive;color:var(--plum);margin-left:12px}
+.gear{margin:0}
+.tab{min-height:44px;font:400 19px/1 Goudy,serif;background:var(--grain),var(--k);color:var(--ink);position:relative;white-space:nowrap}
+[data-s=today]{--k:#e7c2c5}[data-s=habits]{--k:#c5d0b4}[data-s=wallet]{--k:#d0c5dd}[data-s=growth]{--k:#eddd9f}[data-s=journal]{--k:#e4d2b6}[data-s=settings]{--k:#e9e2d2}
+
+/* Tabs along the top */
+.tabs{display:flex;padding-left:34px;position:relative}
+.tabs .tab{flex:0 1 158px;height:50px;margin-right:-5px;padding:4px 12px 0;border-radius:13px 13px 0 0;transform:translateY(7px);box-shadow:inset 0 1px #fff8,0 -2px 6px -3px #4d3b2255;z-index:1}
+.tabs .tab[aria-current]{transform:none;z-index:4;height:57px;margin-bottom:-7px;font-size:21px}
+@media(hover:hover){.tabs .tab:not([aria-current]):hover{transform:translateY(3px)}}
+
+/* Paper */
+.paper{position:relative;z-index:3;background:var(--grain),var(--paper);border-radius:5px;box-shadow:0 1px 0 #cbbd9f,0 4px 0 -1px #f7f2e6,0 5px 0 -1px #c5b797,0 8px 0 -2px #f1eadb,0 9px 0 -2px #bfb08f,0 22px 30px -14px #4d3b2299}
+.left{--pad:38px;padding:30px var(--pad) 34px;position:relative}.right{padding:30px 40px 34px;position:relative}
+.left h2{font-size:42px;line-height:1.06;letter-spacing:-.01em}
+.tint{background:var(--grain),var(--k);--line:#5b5a4480;--soft:#46543f}
+.left:has(>.garden){display:flex;flex-direction:column}
+.garden{width:calc(100% + 2*var(--pad));margin:auto calc(-1*var(--pad)) -34px;flex:none}
+h3:first-child{margin-top:0}
+.bal{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 30px;margin:20px 0}
+.bal b{font:400 34px/1 Goudy,serif}
+.lines{font:19px/38px Goudy,serif;background:repeating-linear-gradient(#0000 0 37px,#c9bd9f 37px 38px);min-height:304px}
+.ribbon{position:absolute;top:-4px;right:9px;width:20px;height:118px;background:#b5596a;clip-path:polygon(0 0,100% 0,100% 100%,50% 88%,0 100%);z-index:6}
+
+/* 1. One wide sheet */
+.sheet1{display:grid;grid-template-columns:1.25fr 1fr;border-top:12px solid var(--k)}
+.sheet1 .left:not(:has(.garden)){background:none}
+
+/* 2. Open book */
+.book2{position:relative;perspective:2200px}
+.cover{background:#7b4450;border-radius:12px;padding:12px 14px 16px;box-shadow:0 26px 34px -16px #3d2a1aa8}
+.spread{display:grid;grid-template-columns:1fr 1fr;min-height:640px;box-shadow:-3px 2px 0 -1px #f4eddd,-5px 4px 0 -1px #c5b797,3px 2px 0 -1px #f4eddd,5px 4px 0 -1px #c5b797;border-radius:5px}
+.spread .left{border-radius:5px 0 0 5px}.spread .right{border-radius:0 5px 5px 0}
+.spread:after{content:"";position:absolute;top:0;bottom:0;left:50%;width:76px;margin-left:-38px;background:linear-gradient(90deg,#4d3b2200,#4d3b2238 48%,#4d3b2255 50%,#4d3b2230 52%,#4d3b2200);pointer-events:none;z-index:4}
+.leaf{position:absolute;inset:0 0 0 50%;background:var(--grain),#f8f3e7;z-index:5;transform-origin:0 50%;display:none}
+.leaf.back{inset:0 50% 0 0;transform-origin:100% 50%}
+.sidetabs{position:absolute;right:-34px;top:34px;display:flex;flex-direction:column;gap:5px}
+.sidetabs .tab{writing-mode:vertical-rl;width:44px;min-height:104px;border-radius:0 11px 11px 0;box-shadow:3px 3px 6px -3px #4d3b2280}
+.sidetabs .tab[aria-current]{width:52px;font-size:21px}
+.b2{padding-right:78px}
+.topbook{margin-top:-1px}.topbook .cover{border-radius:5px 5px 12px 12px;position:relative;z-index:3;border-top:0;padding-top:0}
+.topbook .spread{border-top:12px solid var(--k);border-radius:0 0 5px 5px}
+
+/* 3. Dock */
+.free{display:grid;grid-template-columns:1.25fr 1fr;max-width:1180px;margin:auto;padding-bottom:104px}
+.dock{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;gap:4px;padding:8px 16px 8px;background:var(--grain),#fbf7ec;border:1px solid #a58e5b;outline:1px solid #a58e5b;outline-offset:-5px;border-radius:16px;box-shadow:0 14px 24px -10px #3d2a1a99;z-index:8}
+.dock button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:88px;height:82px;font-size:14px;border-radius:10px;padding-bottom:4px}
+.dock svg{height:50px;width:40px;overflow:visible;transition:transform 320ms cubic-bezier(.16,1,.3,1);transform-origin:50% 100%}
+.dock [aria-current]{font-weight:700}.dock [aria-current] svg{transform:scale(1.35)}
+
+.nav{display:none;position:relative;z-index:5}.nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:48px;color:var(--soft)}
+.nav [aria-current]{color:var(--ink);font-weight:700}.nav [aria-current] .i{fill:var(--rose)}
+
+/* iPad held upright: one page at a time */
+@container stage (max-width:999px){
+ .desk{padding:18px 26px 40px}.b2{padding-right:64px}
+ .sheet1,.spread,.free{grid-template-columns:1fr}.spread:after,.leaf{display:none!important}
+ .spread .left{border-radius:5px 5px 0 0}
+ .tabs{padding-left:14px}
+}
+/* iPhone: the bottom bar it has now */
+@container stage (max-width:600px){
+ .desk{padding:0;background:var(--grain),var(--paper)}.top{padding:14px 24px 0;margin:0;background:var(--grain),var(--k)}.mark{font-size:19px}.mark small{font-size:19px;margin-left:8px}
+ .tabs,.sidetabs,.dock,.ribbon{display:none}.nav{display:grid}
+ .cover{padding:0;background:none;box-shadow:none;border-radius:0!important}.bal{padding:14px 22px;gap:8px}.bal b{font-size:28px}.left,.right,.paper,.spread{box-shadow:none;border-radius:0!important;border-top:0!important}
+ .left{--pad:24px;padding-top:8px}.left h2{font-size:36px}.right{padding:26px 24px}.free{padding-bottom:0}
+}
+@media(prefers-reduced-motion:no-preference){
+ .turn .leaf.fwd{display:block;animation:fwd 560ms cubic-bezier(.45,.05,.25,1) both}
+ .turn .leaf.back{display:block;animation:back 560ms cubic-bezier(.45,.05,.25,1) both}
+ @keyframes fwd{from{transform:rotateY(0)}to{transform:rotateY(-180deg)}99%{opacity:1}100%{opacity:0}}
+ @keyframes back{from{transform:rotateY(0)}to{transform:rotateY(180deg)}99%{opacity:1}100%{opacity:0}}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="ctl"><h1>Three ways to open your journal</h1>
+<div role="group" aria-label="Design" id="designs"></div><div role="group" aria-label="Screen size" id="sizes"></div><p id="why"></p></div>
+<div class="scroll"><div id="stage"></div></div>
+<script src="flora.js"></script>
+<script>
+const $=(s,r=document)=>r.querySelector(s),F=Flora;
+const I={today:'<circle cx="12" cy="12" r="3"/><path d="M12 9c-2.500-2-2.500-5 0-6 2.500 1 2.500 4 0 6ZM15 12c2-2.500 5-2.500 6 0-1 2.500-4 2.500-6 0ZM12 15c2.500 2 2.500 5 0 6-2.500-1-2.500-4 0-6ZM9 12c-2 2.500-5 2.500-6 0 1-2.500 4-2.500 6 0Z"/>',habits:'<path d="M12 21v-9"/><path d="M12 13C7 13 4.500 10 4.500 5.500 9.500 5.500 12 8 12 13Z"/><path d="M12 16c0-4 2.500-6.500 7.500-6.500 0 4.500-2.500 6.500-7.500 6.500Z"/>',wallet:'<path d="M4 7h16v3.500a1.800 1.800 0 0 0 0 3.500v3.500H4V14a1.800 1.800 0 0 0 0-3.500Z"/><path d="M14.500 7v2M14.500 11.200v2M14.500 15.400v2"/>',growth:'<path d="M12 7C10 5 7 4.500 4 5v13c3-.500 6 0 8 2 2-2 5-2.500 8-2V5c-3-.500-6 0-8 2ZM12 7v13"/>',gear:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+const S=['today','habits','wallet','growth','journal'],cap=s=>s[0].toUpperCase()+s.slice(1);
+const H=[['Morning devotional','lily',3,'In bloom','Every day, required'],['Read a few pages','lavender',2,'Bud, 12 of 20 minutes','Every day'],['Walk outside','cosmos',3,'In bloom','Monday to Friday'],['Coding practice','peony',0,'Seed, 30 minutes','Monday to Friday'],['Tidy my desk','daisy',0,'Seed, not done yet','Monday, Wednesday, Friday']];
+const bq=(c,o)=>`<svg viewBox="-124 -186 248 260" role="img" aria-label="Bouquet">${F.bouquet(c,o)}</svg>`;
+const garden=()=>{const W=560,G=350,g=G-36;return`<svg class="garden" viewBox="0 0 ${W} ${G}" role="img" aria-label="Your garden today">
+<circle cx="470" cy="66" r="34" fill="#ead99b"/><path d="M0 ${g-70}C110 ${g-130} 200 ${g-104} 292 ${g-66}C390 ${g-120} 480 ${g-124} ${W} ${g-78}V${G}H0Z" fill="#b9acc9" opacity=".55"/><path d="M0 ${g-30}C140 ${g-66} 250 ${g-44} 336 ${g-26}C450 ${g-56} 500 ${g-50} ${W} ${g-36}V${G}H0Z" fill="#98aa86" opacity=".7"/><path d="M0 ${g-6}C170 ${g-18} 390 ${g+6} ${W} ${g-8}V${G}H0Z" fill="#788969"/>
+${H.map((h,i)=>`<g transform="translate(${66+i*107} ${g+5+(i%2)*9}) scale(1.5)">${F.plant(h[1],h[2])}</g>`).join('')}</svg>`};
+const rows=(f)=>`<ul class="list">${H.map(f).join('')}</ul>`;
+const plantOf=h=>h[2]<2?F.svg(h[1],h[2]).replace('-46 -162 92 168','-27 -66 54 72'):F.svg(h[1],h[2]);
+const P={
+ today:['<p>Friday, 1 January</p><h2>Good morning, Juli</h2><p class="hand">Two in bloom, three still growing</p>'+garden(),
+  rows(h=>`<li>${plantOf(h)}<div><b>${h[0]}</b><span class="small">${h[3]}</span></div>${h[2]===3?'<span class="done">done</span>':`<button class="act">${h[2]?'Keep going':h[1]==='daisy'?'Done':'Start'}</button>`}</li>`)+`<div class="ticket bal"><span><b class="num">25</b> minutes</span><button class="link" style="width:auto">Use a voucher</button></div><h3>A line about today</h3><p class="small">Only if you want to. It opens in your journal.</p>`],
+ habits:['<h2>What you are growing</h2><p class="hand">five habits this season</p>'+rows(h=>`<li style="grid-template-columns:64px 1fr;min-height:100px">${F.svg(h[1],3,'',false)}<div><b>${h[0]}</b><span class="small">${h[4]}</span></div></li>`),
+  `<h3>Read a few pages</h3><div class="stages">${['Seed','Sprout','Bud','Bloom'].map((s,i)=>`<div>${F.svg('lavender',i)}${s}</div>`).join('')}</div><div style="margin-top:20px">${[['Flower','Lavender'],['Days','Every day'],['Timer','20 minutes'],['Earns','10 minutes'],['Part of life','Mind']].map(r=>`<div class="hist"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('')}</div><button class="btn" style="margin-top:20px">Plant a new habit</button>`],
+ wallet:[`<h2>Your time vouchers</h2><p class="hand">earned, and yours to spend</p><div class="ticket big"><div><strong class="num">25</strong>minutes you can use now</div>${F.svg('cosmos',3,'',false)}</div><h3>Past vouchers</h3>${[['Instagram','15 min used'],['Creating: a reel about campus','20 min used'],['YouTube','6 of 10 min used, 4 returned']].map(r=>`<div class="hist"><span>${r[0]}</span><span class="num">${r[1]}</span></div>`).join('')}`,
+  `<h3>Tear off a voucher</h3><div class="tear">${[5,10,15,25].map(m=>`<button class="ticket num" aria-pressed="${m===15}"><b>${m}</b>min</button>`).join('')}</div><h3>What is it for?</h3><div class="chips"><button aria-pressed="true">Social media</button><button aria-pressed="false">Creating something</button></div><h3>Apps to open</h3><div class="chips">${['Instagram','TikTok','Pinterest','YouTube','WhatsApp'].map((a,i)=>`<button aria-pressed="${!i}">${a}</button>`).join('')}</div><button class="btn num" style="margin-top:24px">Use 15 minutes, until 10:56</button>`],
+ growth:[`<h2>The Sunday Letter</h2><p class="hand">28 December to 3 January</p><div class="frame" style="margin-top:16px">${bq({lily:7,lavender:5,cosmos:4,peony:3,daisy:2})}<p class="hand">21 stems, all grown by you</p></div>`,
+  `<div class="letter"><p class="hand" style="font-size:30px">Dear Juli,</p><p>This week, 21 of your 27 habits came into bloom. Last week it was 18 of 26.</p><p>Morning devotional bloomed on all seven days, so lilies lead your bouquet.</p></div><h3>Earlier weeks</h3><div class="book">${[[{rose:5,olive:3,babys:4,tulip:2},'14 to 20 Dec','#ead99b'],[{sunflower:4,poppy:3,wild:3,eucalyptus:4},'7 to 13 Dec','#98aa86']].map(b=>`<div class="card tape">${bq(b[0],{ribbon:b[2]})}<div class="hand">${b[1]}</div></div>`).join('')}</div>`],
+ journal:['<h2>Friday, 1 January</h2><p class="hand">what made today worth keeping?</p><div class="lines" style="margin-top:18px">The light on the way to campus.</div><button class="btn" style="margin-top:20px">Save</button>',
+  `<h3>Earlier pages</h3>${[['Thursday, 31 December','A slow morning, and tea with the window open.'],['Tuesday, 29 December','Finished the chapter I kept putting off.'],['Sunday, 27 December','A long walk. Found rosemary by the gate.']].map(e=>`<div style="padding:14px 0;border-top:1.5px dashed var(--line)"><b style="font:400 20px Goudy,serif">${e[0]}</b><p class="small">${e[1]}</p></div>`).join('')}<div style="width:120px;margin:20px auto 0;transform:rotate(14deg)">${F.svg('rosemary',3,'',false)}</div>`],
+ settings:['<h2>Settings</h2><p class="hand">the quiet page at the back</p>'+['Your name','Bible verses','Daily limit','Apps and their rules','Download my data'].map(r=>`<div class="hist" style="margin-top:0"><span>${r}</span></div>`).join(''),'<h3>Everything you have now</h3><p>The same settings as today, in the new look.</p>']};
+const D={tabs:['1. Divider tabs','One wide sheet with colored dividers on top. The selected tab runs into the page. Clearest and quickest to use, and closest to your list.'],
+ book:['2. Open scrapbook','A real open book with a cloth cover, a ribbon, and tabs on the outer edge. Most romantic. The sideways words are slower to read.'],
+ dock:['3. Botanical dock','Each section is a flower, and the open one blooms. Playful, but it floats over the page and feels more like a Mac than a journal.'],
+ mix:['My suggestion: 1 + 2','The open book, with your divider tabs on top. Pages turn when you change section. You get the romance of the book and words you can read at a glance.']};
+const Z={'Mac':1280,'iPad landscape':1180,'iPad portrait':820,'iPhone':390};
+let d=location.hash.slice(1) in D?location.hash.slice(1):'mix',s='today',z='Mac',dir=0;
+const tab=x=>`<button class="tab" data-s="${x}" ${x===s?'aria-current="page"':''}>${cap(x)}</button>`;
+const draw=()=>{
+ const [l,r]=P[s],left=`<section class="left tint">${l}</section>`,right=`<section class="right">${r}</section>`,rib='<i class="ribbon"></i>';
+ const leaf=dir?`<i class="leaf ${dir>0?'fwd':'back'}"></i>`:'';
+ const top=`<header class="top"><span class="mark">Becoming Juli<small>A life in bloom</small></span><button class="gear" data-s="settings" style="--k:0" aria-label="Settings">${ic('gear')}</button></header>`;
+ const tabs=`<nav class="tabs" aria-label="Sections">${S.map(tab).join('')}</nav>`;
+ const spread=`<div class="spread paper">${left}${right}${leaf}${rib}</div>`;
+ const body={tabs:tabs+`<div class="sheet1 paper">${left}${right}</div>`,
+  book:`<div class="book2"><div class="cover">${spread}</div><nav class="sidetabs" aria-label="Sections">${S.map(tab).join('')}</nav></div>`,
+  mix:tabs+`<div class="book2 topbook"><div class="cover">${spread}</div></div>`,
+  dock:`<div class="free"><div class="paper" style="display:contents">${left}${right}</div></div><nav class="dock" aria-label="Sections">${S.map((x,i)=>`<button data-go="${x}" ${x===s?'aria-current="page"':''}>${F.svg(['cosmos','olive','lavender','sunflower','rosemary'][i],x===s?3:2,'',false)}${cap(x)}</button>`).join('')}</nav>`}[d];
+ $('#stage').style.width=Z[z]+'px';
+ $('#stage').innerHTML=`<div class="desk ${d==='book'?'b2':''} ${dir?'turn':''}" data-s="${s}">${top}${body}</div><nav class="nav" aria-label="Sections">${S.slice(0,4).map(x=>`<button data-go="${x}" ${x===s?'aria-current="page"':''}>${ic(x)}${cap(x)}</button>`).join('')}</nav>`;
+ $('#designs').innerHTML=Object.entries(D).map(([k,v])=>`<button data-d="${k}" aria-pressed="${k===d}">${v[0]}</button>`).join('');
+ $('#sizes').innerHTML=Object.keys(Z).map(k=>`<button data-z="${k}" aria-pressed="${k===z}">${k}</button>`).join('');
+ $('#why').textContent=D[d][1];dir=0};
+document.onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=b.dataset;
+ if(n.d)d=n.d;else if(n.z)z=n.z;else if(n.s||n.go){const to=n.s||n.go,all=[...S,'settings'];dir=Math.sign(all.indexOf(to)-all.indexOf(s));s=to}else return;
+ const q=n.d?`[data-d="${d}"]`:n.z?`[data-z="${z}"]`:`#stage button[data-${n.s?'s':'go'}="${s}"]`;draw();$(q)?.focus({preventScroll:true})};
+draw();
+</script>
+</body>
+</html>

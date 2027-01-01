@@ -1,45 +1,56 @@
-# Design system: Herbarium
+# Design system: A Life in Bloom
 
-A page from a botanist's notebook. Each habit has a plant: a line drawing until the habit is done, then colored in. That change is the reward, so there are no badges, points or confetti.
+A personal botanical journal. Each habit has a flower that grows from seed to bloom with real progress. That growth is the reward, so there are no badges, points or confetti.
 
-The other directions considered are in `design/directions/index.html`.
+Previews the owner chose from: `design/bloom/index.html` and `design/bloom/desktop.html` ("My suggestion: 1 + 2"). Older directions: `design/directions/index.html`.
 
 ## Color
-Defined once, in `src/styles/tokens.css`.
+Defined once, in `src/styles/tokens.css`. `tokens.test.ts` checks that every text color is readable on every paper.
 
 | Token | Use |
 |---|---|
-| `--cream` | Page background |
-| `--cream-deep` | Selected and pressed areas |
-| `--rule` | Thin dividing lines |
-| `--ink`, `--ink-soft` | Main and secondary text |
+| `--cream`, `--page`, `--cream-deep` | Page, lighter paper for fields, pressed areas |
+| `--desk`, `--cover` | What the book lies on, and its cover |
+| `--today`, `--habits`, `--wallet`, `--growth`, `--journal`, `--settings` | The colored paper and tab of each section: pink, sage, lavender, butter, beige, parchment |
+| `--rule` | Dashed dividing lines |
+| `--ink`, `--ink-soft`, `--plum` | Main text, secondary text, handwriting |
 | `--sage-deep`, `--on-sage` | Main button and its text; links |
-| `--leaf`, `--petal`, `--mauve`, `--pollen` and light versions | Drawings only, **never text** |
+| `--olive`, `--rose`, `--voucher` | Decoration only, **never text** |
+| `--grain` | Faint paper texture |
+
+`Layout` sets `--section` to the color of the open section.
 
 ## Type
-- **Sorts Mill Goudy** for headings and habit names. **Figtree** for everything else.
-- Both are free (SIL Open Font License) and served from the app, so no font company sees visits.
+- **Sorts Mill Goudy** for headings and habit names. **Figtree** for reading and controls. **La Belle Aurore** for a few handwritten words, never for instructions.
+- All are free (SIL Open Font License) and served from the app, so no font company sees visits.
 
 ## Layout
-- Thin lines separate content. No cards, shadows or gradients.
-- iPhone: four bottom tabs, settings gear at the top. From 800px wide: a sidebar with all six sections.
-- 24px side margins; text no wider than 62 characters.
+| Width | Layout |
+|---|---|
+| Under 700px (iPhone) | Four bottom tabs, settings at the top, colored sheet with a torn edge |
+| 700 to 999px (iPad upright) | A journal with five divider tabs, one page |
+| From 1000px (iPad sideways, Mac) | The open book: colored page on the left, content on the right |
 
 ## Components
 | Component | Use |
 |---|---|
-| `Page` | Top bar, heading and browser tab title |
-| `Plant` | `olive`, `fern`, `cosmos`, `lavender`; `colored` when done, `progress` while a timer runs |
-| `EmptyState` | Uncolored plant and what will appear there |
+| `Page` | Both pages of the book: heading, handwritten `note`, `lead` or `flower` on the left, `children` on the right |
+| `Plant` | One of 21 flowers as `seed`, `sprout`, `bud` or `bloom`. Drawings are in `src/lib/flora.ts` |
+| `Garden` | All of today's habits as plants |
+| `EmptyState` | A plant and what will appear there |
 | `RowLink` | Full-width link to another page |
-| `Button` | `main` for the one main action, `quiet` for the rest |
+| `Button` | `main` for the one main action, `pill` in a list, `quiet` for the rest |
 | `Field`, `TextArea` | Text input with its label and optional hint |
 | `QueryNotice` | Loading, offline or failed, when there is nothing else to show |
-| `Icon` | Interface icons, always with a text label |
+| `Icon` | Interface icons, with a text label or a name for screen readers |
+
+## Motion
+A flower grows when you finish a habit, and a page turns between sections in the open book. Both are off when the device asks for reduced motion.
 
 ## Rules
 - Text contrast at least 4.5:1. Touch targets at least 44px. Visible keyboard focus.
-- Never show status by color alone: a colored plant also says "Done".
+- Never show status by color or drawing alone: a blooming habit also says "Done".
+- Flower meanings are suggestions. Any flower can belong to any habit.
 - Hover styles only for a mouse; every control has a pressed style.
 - Light theme only for now.
 - Copy is calm and plain. No guilt, no exclamation marks, no claims to block or measure other apps.

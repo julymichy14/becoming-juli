@@ -18,7 +18,7 @@ export function HabitsPage() {
   const habits = useHabits();
 
   return (
-    <Page name="Habits" heading="Habits that are entirely yours">
+    <Page name="Habits" heading="Habits that are entirely yours" note="what you are growing" flower="olive">
       {!habits.data ? (
         <QueryNotice query={habits} />
       ) : (
@@ -38,7 +38,11 @@ export function HabitsPage() {
                   {group.map((habit) => (
                     <li key={habit.id}>
                       <Link to={`/habits/${habit.id}`} className={styles.habit}>
-                        <Plant kind={plantKind(habit.plant)} colored={status === 'active'} className={styles.plant} />
+                        <Plant
+                          kind={plantKind(habit.plant)}
+                          stage={status === 'active' ? 'bloom' : 'bud'}
+                          className={styles.plant}
+                        />
                         <span>
                           <span className={styles.name}>{habit.name}</span>
                           <span className={styles.detail}>

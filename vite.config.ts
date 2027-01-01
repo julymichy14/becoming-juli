@@ -54,8 +54,8 @@ export default defineConfig(({ mode, command }) => {
           description: 'Build a life you love more than the screen you scroll.',
           lang: 'en',
           display: 'standalone',
-          background_color: '#f7f1e3',
-          theme_color: '#f7f1e3',
+          background_color: '#f5efe2',
+          theme_color: '#f5efe2',
           icons: [
             { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
             { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },
@@ -65,6 +65,7 @@ export default defineConfig(({ mode, command }) => {
       }),
     ],
     test: {
+      css: { include: /tokens/ }, // tokens.test.ts reads the real colors; other styles stay empty in tests
       environment: 'jsdom',
       globals: true,
       env: { VITE_SUPABASE_URL: 'http://localhost:1', VITE_SUPABASE_PUBLISHABLE_KEY: 'test', VITE_PUSH_PUBLIC_KEY: 'test' },

@@ -20,9 +20,11 @@ test('finishing a habit earns minutes, and a session spends them', async ({ page
   await expect(page.getByRole('status')).toHaveText('1 of 1 done');
 
   await page.goto('./#/wallet');
-  await expect(page.getByText('10 min', { exact: true })).toBeVisible();
+  await expect(page.getByRole('definition').first()).toHaveText('10 min');
+  await page.getByRole('button', { name: '5 min', exact: true }).click();
+  await expect(page.getByLabel('Minutes', { exact: true })).toHaveValue('5');
   await expectAccessible(page);
-  await page.getByLabel('Minutes').fill('6');
+  await page.getByLabel('Minutes', { exact: true }).fill('6');
   await page.getByRole('button', { name: 'Start', exact: true }).click();
   await expect(page.getByRole('alert')).toHaveText('Choose at least one app.');
   await page.getByLabel('TikTok').check();
@@ -43,9 +45,9 @@ test('finishing a habit earns minutes, and a session spends them', async ({ page
   await signIn(other, email);
   await other.goto('./#/wallet');
   await other.getByRole('button', { name: 'End now' }).click();
-  await expect(other.getByText('9 min', { exact: true })).toBeVisible();
+  await expect(other.getByRole('definition').first()).toHaveText('9 min');
   await other.close();
-  await expect(page.getByText('9 min', { exact: true })).toBeVisible({ timeout: 10_000 });
+  await expect(page.getByRole('definition').first()).toHaveText('9 min', { timeout: 10_000 });
   await expect(page.getByText('Social media, ended early')).toBeVisible();
 });
 
@@ -108,7 +110,7 @@ test('a start whose reply was lost never blocks the next one', async ({ page }) 
   await page.getByRole('button', { name: 'Mark done: Read' }).click();
   await expect(page.getByRole('status')).toHaveText('1 of 1 done');
   await page.goto('./#/wallet');
-  await page.getByLabel('Minutes').fill('3');
+  await page.getByLabel('Minutes', { exact: true }).fill('3');
   await page.getByLabel('Instagram').check();
   // The database hears us, but we hear nothing back, and it is over before we look again
   await page.route('**/rest/v1/**', async (route) => {

@@ -12,7 +12,7 @@ import { modes, useGate, useSaveRule, type GateData, type Mode } from './useGate
 export function AppsPage() {
   const gate = useGate();
   return (
-    <Page name="Your apps" heading="What comes before each app">
+    <Page name="Your apps" heading="What comes before each app" flower="tulip">
       {gate.data ? (
         <>
           {[...appNames].map(([app, name]) => (

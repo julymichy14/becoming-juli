@@ -3,7 +3,7 @@
   gap: 8px;
   margin-top: 24px;
   padding-top: 20px;
-  border-top: 1px solid var(--rule);
+  border-top: 1.5px dashed var(--rule);
 }
 
 .section p {
@@ -15,4 +15,10 @@
   gap: 18px;
   max-width: 30rem;
   margin-top: 8px;
+}
+
+/* A link row already ends with a line. */
+a + .section {
+  padding-top: 0;
+  border-top: 0;
 }

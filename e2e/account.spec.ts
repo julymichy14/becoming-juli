@@ -70,7 +70,7 @@ test('forgotten password: the emailed link works in another browser, once', asyn
   await page.goto(link ?? '');
   await expect(page.getByRole('status')).toContainText('too old or was already used');
   await signIn(page, email, 'a different long one');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('A clear page for today');
+  await expect(page.getByText('A clear page for today')).toBeVisible();
 });
 
 test('losing the connection: saving says so, and signing out still works', async ({ page, context }, info) => {

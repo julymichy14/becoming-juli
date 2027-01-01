@@ -1,6 +1,6 @@
 -- Run with: npm run test:db. Everything is rolled back at the end.
 begin;
-select plan(20);
+select plan(25);
 
 -- Applies to every table we ever add.
 select is_empty(
@@ -35,6 +35,16 @@ select results_eq(
   'A sees only their own profile'
 );
 select lives_ok($$ update public.profiles set timezone = 'Europe/Berlin' $$, 'A can edit without naming a row');
+select results_eq('select display_name, show_verse from public.profiles', $$ values ('', false) $$,
+  'no name and no verses until A asks for them');
+select lives_ok($$ update public.profiles set display_name = 'Rose', show_verse = true $$, 'A can set both');
+select is(public.export_my_data()->'settings'->>'display_name', 'Rose', 'and both are in the copy of A''s data');
+select throws_ok($$ update public.profiles set display_name = repeat('x', 41) $$, '23514', null, 'a name has a limit');
+select is_empty(
+  $$ update public.profiles set display_name = 'Mine'
+     where user_id = '00000000-0000-0000-0000-00000000000b' returning 1 $$,
+  'A cannot name B'
+);
 select is_empty(
   $$ update public.profiles set timezone = 'Asia/Tokyo'
      where user_id = '00000000-0000-0000-0000-00000000000b' returning 1 $$,

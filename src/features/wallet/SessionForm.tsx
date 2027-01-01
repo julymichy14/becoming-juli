@@ -6,16 +6,21 @@ import { appNames } from '../../lib/apps';
 import formStyles from '../habits/HabitForm.module.css';
 import { describeChangeError } from '../habits/useChange';
 import { useStartSession, type WalletData } from './useWallet';
+import styles from './WalletPage.module.css';
 
 export function SessionForm({ wallet }: { wallet: WalletData }) {
   const start = useStartSession();
   // Kept until it is used up, so tapping again after a lost reply cannot spend twice.
   const [id, setId] = useState(() => crypto.randomUUID());
   const [creating, setCreating] = useState(false);
+  const [typed, setTyped] = useState<string>(); // until you choose, 15 or what is left
   const [error, setError] = useState('');
 
   const { balance, spent_today, daily_limit, required_left } = wallet;
   const available = Math.min(balance, daily_limit - spent_today);
+
+  const minutes = typed ?? String(Math.min(available, 15));
+  const vouchers = [...new Set([5, 10, 15, 30, available])].filter((value) => value <= available).slice(-4);
 
   if (required_left > 0) {
     return (
@@ -65,46 +70,69 @@ export function SessionForm({ wallet }: { wallet: WalletData }) {
 
   return (
     <form className={formStyles.form} onSubmit={submit}>
-      <fieldset className={formStyles.group}>
-        <legend>Set minutes aside for</legend>
-        <label className={formStyles.option}>
-          <input type="radio" name="kind" checked={!creating} onChange={() => setCreating(false)} />
-          <span>Social media</span>
-        </label>
-        <label className={formStyles.option}>
-          <input type="radio" name="kind" checked={creating} onChange={() => setCreating(true)} />
-          <span>
-            Creating something
-            <small>
-              Say what you want to make. The app cannot tell creating from scrolling, so this is a promise to yourself.
-            </small>
-          </span>
-        </label>
-      </fieldset>
-
-      {creating && <Field label="What you want to make" name="purpose" maxLength={200} required autoComplete="off" />}
-      <fieldset className={formStyles.group}>
-        <legend>{creating ? 'Apps you need for it' : 'Apps to open'}</legend>
-        {[...appNames].map(([app, name]) => (
-          <label key={app} className={formStyles.option}>
-            <input type="checkbox" name="app" value={app} />
-            <span>{name}</span>
-          </label>
-        ))}
-        <p className={formStyles.hint}>Apps you leave out keep following their own rule.</p>
-      </fieldset>
-
+      <div className={formStyles.group}>
+        <p id="tear" className={styles.title}>
+          Tear off a voucher
+        </p>
+        <div role="group" aria-labelledby="tear" className={styles.tear}>
+          {vouchers.map((value) => (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={Number(minutes) === value}
+              onClick={() => setTyped(String(value))}
+            >
+              <b>{value}</b> min
+            </button>
+          ))}
+        </div>
+      </div>
       <Field
         label="Minutes"
-        hint={`Up to ${available} right now.`}
+        hint={`Or type your own, up to ${available} right now.`}
         name="minutes"
         type="number"
         inputMode="numeric"
         min={1}
         max={available}
         required
-        defaultValue={Math.min(available, 15)}
+        value={minutes}
+        onChange={(event) => setTyped(event.target.value)}
       />
+
+      <fieldset className={formStyles.group}>
+        <legend>Set minutes aside for</legend>
+        <div className={styles.chips}>
+          <label className={styles.chip}>
+            <input type="radio" name="kind" checked={!creating} onChange={() => setCreating(false)} />
+            Social media
+          </label>
+          <label className={styles.chip}>
+            <input type="radio" name="kind" checked={creating} onChange={() => setCreating(true)} />
+            Creating something
+          </label>
+        </div>
+        {creating && (
+          <p className={styles.promise}>
+            The app cannot tell creating from scrolling, so this is a promise to yourself.
+          </p>
+        )}
+      </fieldset>
+
+      {creating && <Field label="What you want to make" name="purpose" maxLength={200} required autoComplete="off" />}
+      <fieldset className={formStyles.group}>
+        <legend>{creating ? 'Apps you need for it' : 'Apps to open'}</legend>
+        <div className={styles.chips}>
+          {[...appNames].map(([app, name]) => (
+            <label key={app} className={styles.chip}>
+              <input type="checkbox" name="app" value={app} />
+              {name}
+            </label>
+          ))}
+        </div>
+        <p className={styles.promise}>Apps you leave out keep following their own rule.</p>
+      </fieldset>
+
       {error && (
         <p role="alert" className={formStyles.error}>
           {error}

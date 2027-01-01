@@ -6,7 +6,7 @@ import { QueryNotice } from '../../components/QueryNotice';
 import { RowLink } from '../../components/RowLink';
 import styles from './EditHabitPage.module.css';
 import { HabitForm } from './HabitForm';
-import { useDeleteHabit, useHabits, useSetHabitStatus, type Habit, type HabitStatus } from './useHabits';
+import { plantKind, useDeleteHabit, useHabits, useSetHabitStatus, type Habit, type HabitStatus } from './useHabits';
 import { describeChangeError } from './useChange';
 
 export function EditHabitPage() {
@@ -15,7 +15,7 @@ export function EditHabitPage() {
   const habit = habits.data?.find((h) => h.id === id);
 
   return (
-    <Page name="Edit habit" heading={habit?.name ?? 'Edit habit'}>
+    <Page name="Edit habit" heading={habit?.name ?? 'Edit habit'} flower={habit ? plantKind(habit.plant) : undefined}>
       {/* Wait for the newest version, or saving could undo a change made on another device. */}
       {habit && habits.isFetchedAfterMount ? (
         <>
