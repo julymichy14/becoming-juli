@@ -174,3 +174,87 @@
     height: min(420px, 46dvh);
   }
 }
+
+/* The book is exactly as tall as the window. The left page stays, the right one is cut into pages to turn.
+   In a very low window there is no room for that, so there everything scrolls as on a phone. */
+@media (min-width: 1000px) and (min-height: 600px) {
+  .spread {
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .sheet {
+    min-height: 0;
+    padding-bottom: 20px;
+    overflow-y: auto; /* only for a window with very little room */
+  }
+
+  :where(.sheet > *) {
+    flex-shrink: 0;
+  }
+
+  .sheet > .flower {
+    flex: 1 1 0;
+    min-height: 0;
+  }
+
+  .flower svg {
+    position: static;
+    height: min(420px, 100%);
+  }
+
+  .page {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    padding: 10px 56px 10px 44px;
+  }
+
+  /* The padding leaves room for outlines and shadows. Gap and both paddings are equal, so a page is one width. */
+  .view {
+    flex: 1;
+    min-height: 0;
+    margin: 0 -12px;
+    padding: 12px 12px 4px;
+    columns: 1;
+    column-gap: 24px;
+    column-fill: auto;
+    overflow: hidden;
+  }
+
+  .view :is(li, p, figure, blockquote, tr, label, button, dl > div, a) {
+    break-inside: avoid;
+  }
+
+  .view :is(h2, h3, legend, summary, label) {
+    break-after: avoid;
+  }
+
+  .pager {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1.5px dashed var(--rule);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pager button {
+    min-height: var(--tap);
+    padding: 0 4px;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font: 1.1875rem/1 var(--serif);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .pager button[aria-disabled='true'] {
+    visibility: hidden;
+  }
+}

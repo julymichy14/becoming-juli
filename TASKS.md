@@ -149,5 +149,10 @@
 - [x] The app is called Becoming You. The web address and the shortcut keep their old names, so nothing has to be set up again
 - [ ] Owner approves updating the live site
 
+## The book on a computer
+- [x] The book fits the window and its pages turn, instead of growing down (owner's wish)
+- [x] The year in color lies down on the wide left page
+- [ ] Owner approves updating the live site
+
 ## Next
 - Ideas to choose from: vision board, letters to my future self, seasonal themes, photo memories

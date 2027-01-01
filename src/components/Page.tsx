@@ -4,6 +4,7 @@ import { pageAbove } from '../app/sections';
 import type { PlantKind } from '../lib/flora';
 import { Icon } from './Icon';
 import styles from './Page.module.css';
+import { Leaves } from './Leaves';
 import { Plant } from './Plant';
 import { SectionMenu } from './SectionMenu';
 
@@ -59,7 +60,7 @@ export function Page({ name, bar = name, heading, note, lead, flower, children }
           </div>
         )}
       </div>
-      <div className={styles.page}>{children}</div>
+      <Leaves>{children}</Leaves>
     </div>
   );
 }

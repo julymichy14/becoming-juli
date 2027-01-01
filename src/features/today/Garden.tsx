@@ -31,7 +31,14 @@ export function Garden({ habits, timer }: { habits: HabitDay[]; timer: FocusTime
   const places = placePlants(habits.length);
 
   return (
-    <svg viewBox={`0 0 ${width} ${height}`} className={styles.garden} data-garden fill="none" aria-hidden="true">
+    <svg
+      viewBox={`0 0 ${width} ${height}`}
+      className={styles.garden}
+      preserveAspectRatio="xMidYMax slice"
+      data-garden
+      fill="none"
+      aria-hidden="true"
+    >
       <circle cx="384" cy="44" r="27" fill="#ead99b" />
       <path d="M0 196C94 146 172 168 250 200C334 154 412 150 480 188V300H0Z" fill="#b9acc9" opacity="0.55" />
       <path d="M0 236C120 206 214 224 288 240C386 214 428 220 480 232V300H0Z" fill="#98aa86" opacity="0.7" />

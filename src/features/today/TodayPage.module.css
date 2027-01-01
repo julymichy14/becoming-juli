@@ -120,10 +120,11 @@
   border-radius: var(--radius);
 }
 
-/* Beside a long list, the garden stays in view while you scroll. */
-@media (min-width: 1000px) and (min-height: 740px) {
+/* In a low window the garden gives up some of its sky, and the flowers keep their size. */
+@media (min-width: 1000px) and (min-height: 600px) {
   .garden {
-    position: sticky;
-    bottom: 0;
+    flex: 0 1 auto;
+    min-height: 120px;
+    overflow: visible;
   }
 }

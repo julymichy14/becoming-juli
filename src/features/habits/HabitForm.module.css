@@ -145,3 +145,37 @@
   gap: 10px;
   color: var(--ink-soft);
 }
+
+/* In the open book: simple blocks, because those can be cut into pages cleanly */
+@media (min-width: 1000px) and (min-height: 600px) {
+  .form {
+    display: block;
+    margin-top: 20px;
+  }
+
+  .form > * + * {
+    margin-top: 24px;
+  }
+
+  .preview,
+  .days,
+  .actions {
+    break-inside: avoid;
+  }
+
+  .plants {
+    display: block;
+    margin-right: -8px;
+  }
+
+  .plants .plant {
+    display: inline-block;
+    width: calc(100% / 6 - 8px);
+    margin: 0 8px 8px 0;
+    vertical-align: top;
+  }
+
+  .plant svg {
+    height: 68px;
+  }
+}

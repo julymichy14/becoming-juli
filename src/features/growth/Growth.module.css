@@ -353,3 +353,49 @@
   height: 12px;
   border-radius: 0 4px 4px 0;
 }
+
+/* In the open book the bouquet takes the height that is left */
+@media (min-width: 1000px) and (min-height: 600px) {
+  .frame {
+    position: static;
+    display: flex;
+    flex: 0 1 auto;
+    flex-direction: column;
+    min-height: 230px;
+  }
+
+  .frame svg {
+    flex: 0 1 400px;
+    min-height: 0;
+  }
+
+  /* The tape sticks out above its card. This room keeps it on the same page. */
+  .taped,
+  .cards li {
+    padding-top: 12px;
+    break-inside: avoid;
+  }
+
+  .taped .scrap {
+    margin-top: 8px;
+  }
+
+  .cards {
+    row-gap: 14px;
+    margin-top: 6px;
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 28px;
+  }
+
+  .facts .fact {
+    font-size: 1.3125rem;
+  }
+
+  .facts > div {
+    padding: 8px 0;
+  }
+}

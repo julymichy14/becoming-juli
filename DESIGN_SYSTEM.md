@@ -29,12 +29,14 @@ Defined once, in `src/styles/tokens.css`. `tokens.test.ts` checks that every tex
 |---|---|
 | Under 700px (iPhone) | Five bottom tabs, settings at the top, colored sheet with a torn edge |
 | 700 to 999px (iPad upright) | A journal with five divider tabs, one page |
-| From 1000px (iPad sideways, Mac) | The open book: colored page on the left, content on the right |
+| From 1000px (iPad sideways, Mac) | The open book, always as tall as the window: colored page on the left, content on the right, cut into pages to turn |
+| From 1000px but under 600px tall | The open book, scrolling |
 
 ## Components
 | Component | Use |
 |---|---|
 | `Page` | Both pages of the book: heading, handwritten `note`, `lead` or `flower` on the left, `children` on the right |
+| `Leaves` | The right page of the book. CSS columns cut the content into pages; buttons, arrow keys, trackpad and swipes turn them |
 | `SectionMenu` | The pages inside the open tab, at the top of `Page`. Swiped sideways on a phone, on two lines if needed on a Mac. `src/app/sections.ts` lists the pages and says where each back button goes |
 | `Plant` | One of 21 flowers as `seed`, `sprout`, `bud` or `bloom`. Drawings are in `src/lib/flora.ts` |
 | `Garden` | All of today's habits as plants |

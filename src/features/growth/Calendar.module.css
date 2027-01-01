@@ -68,3 +68,15 @@
   color: var(--ink-soft);
   font-size: 0.75rem;
 }
+
+/* In the open book a whole month fits beside its heading */
+@media (min-width: 1000px) and (min-height: 600px) {
+  .calendar button {
+    height: clamp(34px, calc((100dvh - 472px) / 6), 52px);
+  }
+
+  .calendar svg {
+    flex: 0 1 28px;
+    min-height: 0;
+  }
+}

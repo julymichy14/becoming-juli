@@ -221,6 +221,18 @@
   }
 }
 
+/* The open book never grows past the window: Page cuts its content into pages */
+@media (min-width: 1000px) and (min-height: 600px) {
+  .shell {
+    height: 100dvh;
+    padding-bottom: 24px;
+  }
+
+  .book {
+    min-height: 0;
+  }
+}
+
 /* Two pages side by side, and a leaf that turns between sections */
 @media (min-width: 1000px) and (prefers-reduced-motion: no-preference) {
   .leaf {

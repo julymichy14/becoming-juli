@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Button } from '../../components/Button';
 import { Page } from '../../components/Page';
 import { QueryNotice } from '../../components/QueryNotice';
@@ -21,6 +21,12 @@ export function ColorPage() {
   const year = chosenYear ?? newest.slice(0, 4);
   const days = useColorYear(year);
   const [editing, setEditing] = useState<string>();
+  const form = useRef<HTMLDivElement>(null);
+
+  // The button for changing a day is further down, or on a later page of the book
+  useEffect(() => {
+    if (editing) form.current?.scrollIntoView();
+  }, [editing]);
 
   if (!today.data || !days.data) {
     return (
@@ -42,7 +48,9 @@ export function ColorPage() {
       note={year}
       lead={
         <>
+          {/* CSS shows the one that fits the page */}
           <YearGrid year={year} days={entries} />
+          <YearGrid year={year} days={entries} wide />
           <ul className={styles.legend}>
             {moods.map(({ id, name, color }) => (
               <li key={id}>
@@ -68,13 +76,15 @@ export function ColorPage() {
         </p>
       )}
       {day && (
-        <ColorForm
-          key={day}
-          day={day}
-          question={`How did ${formatDay(fromDay(day))} feel?`}
-          before={before}
-          onSaved={() => setEditing(undefined)}
-        />
+        <div ref={form}>
+          <ColorForm
+            key={day}
+            day={day}
+            question={`How did ${formatDay(fromDay(day))} feel?`}
+            before={before}
+            onSaved={() => setEditing(undefined)}
+          />
+        </div>
       )}
       {editing && (
         <Button variant="quiet" onClick={() => setEditing(undefined)}>
@@ -177,10 +187,7 @@ function Days(props: {
                 <Button
                   variant="quiet"
                   aria-label={`${mood ? 'Change' : 'Add'} ${formatDay(fromDay(day))}`}
-                  onClick={() => {
-                    onEdit(day);
-                    window.scrollTo({ top: 0 });
-                  }}
+                  onClick={() => onEdit(day)}
                 >
                   {mood ? 'Change' : 'Add'}
                 </Button>

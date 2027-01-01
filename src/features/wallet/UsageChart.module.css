@@ -74,3 +74,14 @@
   overflow: hidden;
   clip-path: inset(50%);
 }
+
+/* Never cut in two by the pages of the open book */
+.whole {
+  break-inside: avoid;
+}
+
+@media (min-width: 1000px) and (min-height: 600px) {
+  .bars {
+    height: 160px;
+  }
+}
