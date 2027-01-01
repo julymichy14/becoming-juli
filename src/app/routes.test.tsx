@@ -25,7 +25,7 @@ vi.mock('../lib/supabase', () => {
       auth: { onAuthStateChange: vi.fn() },
       from: () => ({ select: () => query }),
       rpc: (name: string) =>
-        Object.assign(answer(name === 'ensure_today' ? '2026-12-31' : []), {
+        Object.assign(answer(name === 'ensure_today' ? '2026-12-31' : name === 'journal_lock' ? 'none' : []), {
           single: () => answer({ balance: 0, spent_today: 0, daily_limit: 60, rollover_cap: 60, required_left: 0 }),
         }),
     },
@@ -57,6 +57,7 @@ test.each([
   ['/growth/nope', 'There is no letter for this week', 'Sunday Letter'],
   ['/journal', 'A quiet place to write', 'Journal'],
   ['/journal/new', 'What is on your mind?', 'New entry'],
+  ['/journal/key', 'A key for your journal', 'Journal key'],
   ['/breaks', 'Rest is part of it', 'Breaks'],
   ['/settings', 'Settings', 'Settings'],
   ['/apps', 'What comes before each app', 'Your apps'],

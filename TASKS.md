@@ -116,5 +116,15 @@
 - [x] Migration applied online and compared with the tested one
 - [ ] Owner reads the first real letter, and saves its picture on iPhone
 
+## Phase 10
+- [x] Setup guide: the session-end automation is its own clear step, found missing by the owner
+- [x] Journal key, kept by the database, with tests
+- [x] Journal has its own tab on iPhone, and left Growth
+- [x] "Check my German": minutes for correct sentences, at most two entries a day
+- [x] Removed two test pictures that Phase 9 had published by mistake
+- [x] Names in quotation marks are never spelling mistakes (owner's idea)
+- [x] Owner approved updating the online database and the live site
+- [ ] Owner tries the key and the German check on iPhone
+
 ## Next
-- Phase 10: Herbarium (Growth page)
+- Phase 11: Herbarium (Growth page)

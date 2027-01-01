@@ -1,0 +1,36 @@
+.form {
+  display: grid;
+  gap: 18px;
+  max-width: 30rem;
+  margin-top: 20px;
+}
+
+.padlock {
+  display: block;
+  width: 104px;
+  margin: 24px 0 4px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.shackle {
+  fill: none;
+  stroke: var(--plum);
+  stroke-width: 7;
+}
+
+.heart {
+  fill: var(--rose);
+  stroke: var(--plum);
+  stroke-width: 2.5;
+}
+
+.hole {
+  fill: var(--plum);
+}
+
+.text {
+  max-width: 30rem;
+  margin-top: 16px;
+  color: var(--ink-soft);
+}

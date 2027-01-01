@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { createClient } from '@supabase/supabase-js';
+import { checkEntry } from '../supabase/functions/check-german/german.ts';
 
 type Status = { API_URL: string; PUBLISHABLE_KEY: string; SECRET_KEY: string; MAILPIT_URL: string };
 
@@ -92,4 +93,37 @@ export async function addPastWeek(email: string, habitName: string, weeksAgo: nu
   }));
   const { error: addError } = await admin.from('habit_days').insert(days);
   if (addError) throw addError;
+}
+
+/**
+ * Runs the check-german function here, against the local database. LanguageTool is played by a rule that
+ * knows one mistake, so tests never send anything to it.
+ */
+export async function checkGermanHere(entry: string, headers: Record<string, string>) {
+  const real = globalThis.fetch;
+  globalThis.fetch = async (input, init) => {
+    if (!String(input).includes('languagetool')) return real(input, init);
+    const text = (init?.body as URLSearchParams).get('text') ?? '';
+    return Response.json({
+      language: { code: 'de-DE' },
+      sentenceRanges: [...text.matchAll(/[^.]+\./g)].map((found) => [found.index, found.index + found[0].length]),
+      matches: [...text.matchAll(/Der Frau/g)].map((found) => ({
+        offset: found.index,
+        length: 8,
+        message: 'Der Artikel passt nicht.',
+        replacements: [{ value: 'Die Frau' }],
+        rule: { id: 'DE_AGREEMENT', issueType: 'uncategorized', category: { id: 'GRAMMAR' } },
+      })),
+    });
+  };
+  try {
+    return await checkEntry(entry, {
+      supabaseUrl: status.API_URL,
+      secretKey: status.SECRET_KEY,
+      publicKey: headers.apikey ?? '',
+      signIn: headers.authorization ?? '',
+    });
+  } finally {
+    globalThis.fetch = real;
+  }
 }

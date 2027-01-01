@@ -2,6 +2,7 @@ import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tansta
 import type { Database } from '../../lib/database.types';
 import { supabase } from '../../lib/supabase';
 import { useAuth } from '../auth/authStore';
+import { needOpenJournal } from './useJournalKey';
 
 export type Entry = { id: string; day: string; prompt: string; body: string; version: string };
 const columns = 'id, day, prompt, body, version';
@@ -9,9 +10,11 @@ const columns = 'id, day, prompt, body, version';
 /** The newest entries. Asks for one more than it shows, to know whether there are older ones. */
 export function useEntries(count: number) {
   const { user } = useAuth();
+  const queryClient = useQueryClient();
   return useQuery({
     queryKey: ['journal', user?.id, 'list', count],
     queryFn: async () => {
+      await needOpenJournal(queryClient);
       const { data, error } = await supabase
         .from('journal_entries')
         .select(columns)
@@ -27,9 +30,11 @@ export function useEntries(count: number) {
 /** One entry, or null if it is gone. */
 export function useEntry(id: string) {
   const { user } = useAuth();
+  const queryClient = useQueryClient();
   return useQuery({
     queryKey: ['journal', user?.id, 'entry', id],
     queryFn: async () => {
+      await needOpenJournal(queryClient);
       const { data, error } = await supabase.from('journal_entries').select(columns).eq('id', id).maybeSingle();
       if (error) throw error;
       return data;

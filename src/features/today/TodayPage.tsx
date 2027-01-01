@@ -126,7 +126,7 @@ export function TodayPage() {
         title={breaks.data?.now ? describeBreak(breaks.data.now) : 'Take a break'}
         detail={breaks.data?.now ? 'Change it, or plan another.' : 'Plan a rest day or a vacation.'}
       />
-      <RowLink to="/journal" title="Journal" detail="A few lines about your day, only if you want to." />
+      <RowLink to="/journal" title="Journal" detail="A few lines about your day. In German, they can earn minutes." />
     </Page>
   );
 }

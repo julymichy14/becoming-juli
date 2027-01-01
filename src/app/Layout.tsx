@@ -6,12 +6,12 @@ import { usePush } from '../features/notifications/usePush';
 import styles from './Layout.module.css';
 import { sectionOf, sections } from './sections';
 
-const links: { to: string; label: string; icon: IconName; wideOnly?: boolean }[] = [
+const links: { to: string; label: string; icon: IconName }[] = [
   { to: '/today', label: 'Today', icon: 'today' },
   { to: '/habits', label: 'Habits', icon: 'habits' },
   { to: '/wallet', label: 'Wallet', icon: 'wallet' },
   { to: '/growth', label: 'Growth', icon: 'growth' },
-  { to: '/journal', label: 'Journal', icon: 'journal', wideOnly: true },
+  { to: '/journal', label: 'Journal', icon: 'journal' },
 ];
 
 /** The frame around every page: a bottom bar on iPhone, a journal with divider tabs on larger screens. */
@@ -60,13 +60,13 @@ export function Layout() {
         </Link>
       </header>
       <nav className={styles.nav} aria-label="Main">
-        {links.map(({ to, label, icon, wideOnly }) => (
+        {links.map(({ to, label, icon }) => (
           <NavLink
             key={to}
             to={to}
             data-section={to.slice(1)}
             data-open={to === `/${section}` || undefined}
-            className={wideOnly ? `${styles.link} ${styles.wideOnly}` : styles.link}
+            className={styles.link}
           >
             <Icon name={icon} />
             {label}

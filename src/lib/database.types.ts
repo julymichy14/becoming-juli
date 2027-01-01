@@ -170,6 +170,37 @@ export type Database = {
         };
         Relationships: [];
       };
+      german_checks: {
+        Row: {
+          correct: number;
+          created_at: string;
+          day: string;
+          entry_id: string;
+          minutes: number;
+          mistakes: number;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          correct: number;
+          created_at?: string;
+          day: string;
+          entry_id: string;
+          minutes: number;
+          mistakes: number;
+          user_id: string;
+        };
+        Update: {
+          correct?: number;
+          created_at?: string;
+          day?: string;
+          entry_id?: string;
+          minutes?: number;
+          mistakes?: number;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
       habit_days: {
         Row: {
           completed_at: string | null;
@@ -304,6 +335,34 @@ export type Database = {
           updated_at?: string;
           user_id?: string;
           version?: string;
+        };
+        Relationships: [];
+      };
+      journal_keys: {
+        Row: {
+          key_hash: string;
+          open_session: string | null;
+          open_until: string | null;
+          user_id: string;
+          wait_until: string | null;
+          wrong_tries: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          key_hash: string;
+          open_session?: string | null;
+          open_until?: string | null;
+          user_id: string;
+          wait_until?: string | null;
+          wrong_tries?: number;
+        };
+        Update: {
+          key_hash?: string;
+          open_session?: string | null;
+          open_until?: string | null;
+          user_id?: string;
+          wait_until?: string | null;
+          wrong_tries?: number;
         };
         Relationships: [];
       };
@@ -530,6 +589,7 @@ export type Database = {
           endpoint: string;
         }[];
       };
+      close_journal: { Args: Record<PropertyKey, never>; Returns: undefined };
       complete_habit: { Args: { p_day: string; p_id: string; p_reflection?: string }; Returns: undefined };
       connect_device: {
         Args: { p_name: string };
@@ -568,6 +628,17 @@ export type Database = {
       ensure_today: { Args: Record<PropertyKey, never>; Returns: string };
       export_my_data: { Args: Record<PropertyKey, never>; Returns: Json };
       gate_status: { Args: { p_app: string; p_token: string }; Returns: Json };
+      german_today: {
+        Args: { p_entry: string };
+        Returns: {
+          earned: number;
+          entries_left: number;
+          minutes_left: number;
+          today: string;
+        }[];
+      };
+      journal_is_open: { Args: Record<PropertyKey, never>; Returns: boolean };
+      journal_lock: { Args: Record<PropertyKey, never>; Returns: string };
       letters: {
         Args: { p_week?: string };
         Returns: {
@@ -580,7 +651,10 @@ export type Database = {
         }[];
       };
       open_anyway: { Args: { p_code: string }; Returns: boolean };
+      open_journal: { Args: { p_key: string }; Returns: string };
       pause_timer: { Args: { p_day: string; p_id: string }; Returns: undefined };
+      pay_german: { Args: { p_correct: number; p_entry: string; p_mistakes: number; p_user: string }; Returns: number };
+      remove_journal_key: { Args: Record<PropertyKey, never>; Returns: undefined };
       remove_push_device: { Args: { p_endpoint: string }; Returns: undefined };
       resume_timer: { Args: { p_day: string; p_id: string }; Returns: undefined };
       save_entry: {
@@ -614,6 +688,7 @@ export type Database = {
       save_limits: { Args: { p_daily_limit?: number; p_rollover_cap?: number }; Returns: undefined };
       save_push_device: { Args: { p_endpoint: string }; Returns: undefined };
       set_habit_status: { Args: { p_id: string; p_status: string }; Returns: undefined };
+      set_journal_key: { Args: { p_key: string }; Returns: undefined };
       start_session: {
         Args: { p_apps?: string[]; p_id: string; p_kind: string; p_minutes: number; p_purpose?: string };
         Returns: undefined;

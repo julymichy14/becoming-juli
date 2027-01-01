@@ -8,6 +8,7 @@ const pages = [
   'growth',
   'journal',
   'journal/new',
+  'journal/key',
   'breaks',
   'settings',
   'gate?app=tiktok',
@@ -36,11 +37,10 @@ for (const path of pages) {
   });
 }
 
-test('main navigation reaches every section', async ({ page }, info) => {
+test('main navigation reaches every section', async ({ page }) => {
   await page.goto('./');
   const nav = page.getByRole('navigation', { name: 'Main' });
-  const onMac = info.project.name === 'mac';
-  await expect(nav.getByRole('link')).toHaveCount(onMac ? 5 : 4);
+  await expect(nav.getByRole('link')).toHaveCount(5);
 
   for (const link of await nav.getByRole('link').all()) {
     const box = await link.boundingBox();

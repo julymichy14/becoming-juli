@@ -65,7 +65,7 @@ Part B, using a temporary page, since removed:
 - [x] Instagram with habits open: redirected, and the page says habits come first
 - [x] Habits done, no session: redirected, and the page offers the wallet
 - [x] Session running: Instagram stays open, and one reminder with the right time is added
-- [ ] The reminder opens the pause page, and no silent message comes as well
+- [x] The reminder opens the pause page while you stay in the app, and no silent message comes as well
 - [ ] WhatsApp: waits for its habit, "Open anyway" works for 5 minutes, then it waits again
 - [ ] No connection: the app stays open
 
@@ -96,3 +96,11 @@ Automatic: `supabase/tests/weeks.test.sql` (when it opens, what is counted, kept
 On the iPhone:
 - [ ] On Sunday after 18:00, Today shows "Your Sunday Letter"
 - [ ] "Save as a picture" opens the share sheet, and "Save Image" puts it in Photos
+
+## Journal key checklist (Phase 10)
+Automatic: `supabase/tests/journal_key.test.sql` (closed means no entries, guessing, forgotten key, German minutes), `supabase/functions/check-german/german.test.ts` (counting) and `e2e/journal.spec.ts`.
+
+On the iPhone:
+- [ ] The key field shows the number pad
+- [ ] "Check my German" answers, and its minutes are in the Wallet
+- [ ] After "Lock my journal", closing and opening the app still asks for the key

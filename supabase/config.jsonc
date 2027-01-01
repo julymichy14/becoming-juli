@@ -21,7 +21,8 @@
     "email": { "enabled": true, "double_confirm_changes": true, "enable_confirmations": true, "max_frequency": "1s" }
   },
   // It takes no input and only sends what is due, so it needs no sign-in. See its index.ts.
-  "functions": { "session-end": { "verify_jwt": false } },
+  // check-german asks the sign-in server itself who is calling
+  "functions": { "session-end": { "verify_jwt": false }, "check-german": { "verify_jwt": false } },
   // Catches password reset emails locally: http://127.0.0.1:54324
   "local_smtp": { "enabled": true, "port": 54324 },
   // A web page for looking at the local tables: http://127.0.0.1:54323
@@ -30,6 +31,6 @@
   // Not used by this app.
   "realtime": { "enabled": false },
   "storage": { "enabled": false },
-  "edge_runtime": { "enabled": false }, // the session-end function only runs online; its tests run in Vitest
+  "edge_runtime": { "enabled": false }, // the functions only run online; here they are tested with Vitest and Playwright
   "analytics": { "enabled": false }
 }

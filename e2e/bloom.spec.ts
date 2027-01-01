@@ -35,15 +35,15 @@ test('the journal fits every screen', async ({ page }, info) => {
   const heading = page.getByRole('heading', { level: 1 });
   const add = page.getByRole('link', { name: 'Add a habit' });
 
-  for (const [width, height, tabs, twoPages] of [
-    [320, 640, 4, false],
-    [390, 844, 4, false],
-    [820, 1180, 5, false],
-    [1180, 820, 5, true],
-    [1280, 800, 5, true],
+  for (const [width, height, twoPages] of [
+    [320, 640, false],
+    [390, 844, false],
+    [820, 1180, false],
+    [1180, 820, true],
+    [1280, 800, true],
   ] as const) {
     await page.setViewportSize({ width, height });
-    await expect(nav.getByRole('link')).toHaveCount(tabs);
+    await expect(nav.getByRole('link')).toHaveCount(5);
     await expect(page.getByRole('link', { name: 'Settings' })).toHaveCount(1);
     const left = await heading.boundingBox();
     const right = await add.boundingBox();

@@ -185,9 +185,23 @@ function Guide({ token }: { token: string }) {
       <section className={styles.section}>
         <h2>3. When a session ends</h2>
         <p>
-          Make an automation for a notification from Reminders that contains <code>Juli: your minutes are up</code>, and
-          choose Run Immediately. Give it the same two actions, with <code>session</code> as the text. The pause page
-          then opens by itself.
+          Do not skip this one. Without it, an app you are already in stays open when your minutes are up. Make one more
+          automation, for when you get a notification from Reminders. Leave its text filter empty, and choose Run
+          Immediately. Give it two actions:
+        </p>
+        <ol className={styles.steps}>
+          <li>
+            <strong>Text</strong>
+            <CopyValue label="Text" value="session" />
+          </li>
+          <li>
+            <strong>Run Shortcut</strong>
+            Juli gate, with that Text as its input.
+          </li>
+        </ol>
+        <p>
+          The pause page then opens by itself. Your other reminders do nothing, because it only opens when a session has
+          just ended.
         </p>
       </section>
 
@@ -196,6 +210,10 @@ function Guide({ token }: { token: string }) {
         <p>
           Open one of your apps. Then come back here: the connection above should say when it last asked. If something
           does not work, the app simply opens, so you are never locked out.
+        </p>
+        <p>
+          Then start a session of 1 minute, open one of its apps and stay there. Leave the reminder alone: the pause
+          page should open within about two minutes.
         </p>
       </section>
     </>

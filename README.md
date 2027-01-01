@@ -4,7 +4,7 @@
 
 A mobile-first web app that puts intentional habits before social media. You choose your habits, finish them, earn minutes, and decide how to spend them.
 
-**Status:** Phase 9, the Sunday Letter. Every week becomes a bouquet, with a short letter about what you did.
+**Status:** Phase 10, a key for the journal and minutes for correct German.
 
 **Live:** https://julymichy14.github.io/becoming-juli/
 

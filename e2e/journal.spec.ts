@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import { addHabit, expectAccessible, signIn, signInToNewAccount } from './helpers';
+import { checkGermanHere, password } from './localSupabase';
 
 test.use({ storageState: { cookies: [], origins: [] }, serviceWorkers: 'block' });
 test.describe.configure({ timeout: 60_000 });
@@ -123,4 +124,89 @@ test('a lost reply never blocks the next save', async ({ page }) => {
   await page.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(page.getByRole('link', { name: 'First try, and more.' })).toBeVisible();
   await expect(page.getByRole('link', { name: /First try/ })).toHaveCount(1);
+});
+
+test('the key keeps the journal closed', async ({ page }) => {
+  await page.goto('./#/journal');
+  await page.getByRole('link', { name: 'Write something' }).click();
+  await page.getByRole('textbox', { name: 'Your words' }).fill('Example words for a test.');
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+
+  await page.getByRole('link', { name: 'Add a key' }).click();
+  await page.getByLabel('Your new key').fill('2468');
+  await page.getByLabel('The same key again').fill('2469');
+  await page.getByRole('button', { name: 'Use this key' }).click();
+  await expect(page.getByRole('alert')).toContainText('not the same');
+  await expectAccessible(page);
+  await page.getByLabel('The same key again').fill('2468');
+  await page.getByRole('button', { name: 'Use this key' }).click();
+
+  const entry = page.getByRole('link', { name: /Example words/ });
+  await expect(entry).toBeVisible();
+  await page.getByRole('button', { name: 'Lock my journal' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Your journal is closed');
+  await expect(entry).toHaveCount(0);
+  await expectAccessible(page);
+
+  // Going around it does not work
+  await page.reload();
+  await expect(page.getByLabel('Your key')).toBeVisible();
+  await page.goto('./#/settings');
+  await page.getByRole('button', { name: 'Download my data' }).click();
+  await expect(page.getByRole('alert')).toContainText('Your journal is closed');
+  await expectAccessible(page);
+  await page.getByRole('link', { name: 'Open it with your key' }).click();
+
+  await page.getByLabel('Your key').fill('1111');
+  await page.getByRole('button', { name: 'Open my journal' }).click();
+  await expect(page.getByRole('alert')).toContainText('not the key');
+  await page.getByLabel('Your key').fill('2468');
+  await page.getByRole('button', { name: 'Open my journal' }).click();
+  await expect(entry).toBeVisible();
+
+  // A forgotten key
+  await page.getByRole('button', { name: 'Lock my journal' }).click();
+  await page.getByRole('button', { name: 'I forgot my key' }).click();
+  await expectAccessible(page);
+  await page.getByLabel('The password of your account').fill('not this one');
+  await page.getByRole('button', { name: 'Take the old key off' }).click();
+  await expect(page.getByRole('alert')).toContainText('not the password');
+  await page.getByLabel('The password of your account').fill(password);
+  await page.getByRole('button', { name: 'Take the old key off' }).click();
+  await expect(entry).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Add a key' })).toBeVisible();
+});
+
+test('an entry in German earns minutes, once', async ({ page }) => {
+  // The real function and the real database. Only LanguageTool is played by the test.
+  await page.route('**/functions/v1/check-german', async (route) => {
+    const headers = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' };
+    if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers });
+    const json = await checkGermanHere(route.request().postDataJSON().entry, await route.request().allHeaders());
+    await route.fulfill({ json, headers });
+  });
+  await page.goto('./#/journal/new');
+  await expect(page.getByText('Today you can still earn 10 minutes, with 2 entries.')).toBeVisible();
+  const check = page.getByRole('button', { name: 'Check my German' });
+  await check.click();
+  await expect(page.getByRole('alert')).toContainText('Write a few words first');
+  await page
+    .getByRole('textbox', { name: 'Your words' })
+    .fill('Ich bin müde. Ich mag Kaffee. Das Haus ist alt. Der Frau ist nett.');
+  await check.click();
+  await expect(page.getByText('3 correct sentences, 1 mistake. You earned 2 minutes.')).toBeVisible();
+  await expect(page.getByText('Die Frau')).toBeVisible();
+  await expectAccessible(page);
+
+  // Correcting it is for learning
+  await page
+    .getByRole('textbox', { name: 'Your words' })
+    .fill('Ich bin müde. Ich mag Kaffee. Das Haus ist alt. Die Frau ist nett.');
+  await check.click();
+  await expect(page.getByText('4 correct sentences, 0 mistakes.')).toBeVisible();
+  await expect(page.getByText(/^This entry earned 2 minutes/)).toBeVisible();
+
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await page.goto('./#/wallet');
+  await expect(page.getByText('German')).toBeVisible();
 });

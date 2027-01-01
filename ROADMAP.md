@@ -10,9 +10,10 @@ Each phase ends with passing tests, a plain-language explanation and approval.
 | **4. Focus timers** | Timer screen and storage | Done |
 | **5. Wallet + Creator Mode** | Ledger, sessions, limits, rollover, session-end notifications (no alarms) | Done |
 | **6. Gate** | Tokens, five modes including Specific Habits, per-app policies, session-end Reminders workaround, setup guide | Done |
-| **7. Journal + breaks** (current) | Journal, rest days, vacation, data download, apps chosen per session | Breaks affect gate and history correctly |
+| **7. Journal + breaks** | Journal, rest days, vacation, data download, apps chosen per session | Breaks affect gate and history correctly |
 | 8. New look | A botanical journal: flowers, Today garden, vouchers | Owner likes it on iPhone and Mac |
 | 9. Sunday Letter | A weekly bouquet and letter, kept for good | Old weeks never change after edits or deletes |
-| 10. Herbarium | Bouquets, calendar, months and milestones | One week of use without a blocking bug |
+| 10. Journal key + German | A key, its own tab, and minutes for correct German | Owner opens it with the key on iPhone and Mac |
+| 11. Herbarium | Bouquets, calendar, months and milestones | One week of use without a blocking bug |
 
 If the iPhone test fails, the gate is redesigned before Phase 2. Nothing else depends on it.

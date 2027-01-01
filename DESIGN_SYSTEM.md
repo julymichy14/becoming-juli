@@ -27,7 +27,7 @@ Defined once, in `src/styles/tokens.css`. `tokens.test.ts` checks that every tex
 ## Layout
 | Width | Layout |
 |---|---|
-| Under 700px (iPhone) | Four bottom tabs, settings at the top, colored sheet with a torn edge |
+| Under 700px (iPhone) | Five bottom tabs, settings at the top, colored sheet with a torn edge |
 | 700 to 999px (iPad upright) | A journal with five divider tabs, one page |
 | From 1000px (iPad sideways, Mac) | The open book: colored page on the left, content on the right |
 

@@ -11,7 +11,9 @@ import { EditHabitPage } from '../features/habits/EditHabitPage';
 import { HabitsPage } from '../features/habits/HabitsPage';
 import { NewHabitPage } from '../features/habits/NewHabitPage';
 import { EntryPage } from '../features/journal/EntryPage';
+import { JournalLock } from '../features/journal/JournalLock';
 import { JournalPage } from '../features/journal/JournalPage';
+import { KeyPage } from '../features/journal/KeyPage';
 import { SettingsPage } from '../features/settings/SettingsPage';
 import { TodayPage } from '../features/today/TodayPage';
 import { WalletPage } from '../features/wallet/WalletPage';
@@ -37,8 +39,14 @@ export const routes: RouteObject[] = [
       { path: '/wallet', element: <WalletPage /> },
       { path: '/growth', element: <GrowthPage /> },
       { path: '/growth/:week', element: <LetterPage /> },
-      { path: '/journal', element: <JournalPage /> },
-      { path: '/journal/:id', element: <EntryPage /> },
+      {
+        element: <JournalLock />,
+        children: [
+          { path: '/journal', element: <JournalPage /> },
+          { path: '/journal/key', element: <KeyPage /> },
+          { path: '/journal/:id', element: <EntryPage /> },
+        ],
+      },
       { path: '/breaks', element: <BreaksPage /> },
       { path: '/apps', element: <AppsPage /> },
       { path: '/connect', element: <ConnectPage /> },

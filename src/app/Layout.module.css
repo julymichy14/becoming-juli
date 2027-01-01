@@ -35,8 +35,7 @@
 
 .top,
 .ribbon,
-.leaf,
-.link.wideOnly {
+.leaf {
   display: none;
 }
 
@@ -46,7 +45,7 @@
   z-index: 10;
   inset: auto 0 0;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   height: var(--nav-height);
   padding: 4px 10px env(safe-area-inset-bottom);
   border-top: 1px solid var(--rule);
@@ -166,10 +165,6 @@
 
   .link:active {
     background: var(--grain) var(--section);
-  }
-
-  .link.wideOnly {
-    display: flex;
   }
 
   .book {

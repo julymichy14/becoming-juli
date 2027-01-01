@@ -2,7 +2,6 @@ import { Link } from 'react-router';
 import { EmptyState } from '../../components/EmptyState';
 import { Page } from '../../components/Page';
 import { QueryNotice } from '../../components/QueryNotice';
-import { RowLink } from '../../components/RowLink';
 import { formatWeek } from '../../lib/dates';
 import { Bouquet } from './Bouquet';
 import styles from './Growth.module.css';
@@ -41,7 +40,6 @@ export function GrowthPage() {
           <p className={styles.small}>A new one opens every Sunday at 18:00.</p>
         </>
       )}
-      <RowLink to="/journal" title="Journal" detail="Read or write reflections." />
     </Page>
   );
 }

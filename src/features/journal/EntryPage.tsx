@@ -9,7 +9,9 @@ import { formatDay, fromDay } from '../../lib/dates';
 import formStyles from '../habits/HabitForm.module.css';
 import { describeChangeError } from '../habits/useChange';
 import styles from './JournalPage.module.css';
+import { GermanCheck } from './GermanCheck';
 import { useDeleteEntry, useEntry, useSaveEntry, type Entry } from './useJournal';
+import { askLock } from './useJournalKey';
 
 const prompts = [
   'What gave you energy today?',
@@ -102,6 +104,14 @@ function EntryForm({ entry }: { entry?: Entry }) {
     };
   });
 
+  // While you look at an entry, its journal stays open. Asking is enough to keep it so.
+  useEffect(() => {
+    const timer = setInterval(() => {
+      if (document.visibilityState === 'visible') askLock().catch(() => {});
+    }, 4 * 60_000);
+    return () => clearInterval(timer);
+  }, []);
+
   async function leave() {
     leaving.current = true;
     await navigate('/journal');
@@ -157,6 +167,16 @@ function EntryForm({ entry }: { entry?: Entry }) {
         </div>
       )}
       <Button type="submit">{submitting ? 'Saving' : 'Save'}</Button>
+
+      <GermanCheck
+        id={id}
+        day={entry?.day}
+        onSave={async () => {
+          if (body.trim()) return !changed || (await store());
+          setError('Write a few words first.');
+          return false;
+        }}
+      />
 
       {entry &&
         (confirming ? (

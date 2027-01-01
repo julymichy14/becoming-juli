@@ -45,6 +45,7 @@ Help one person choose intentional growth before scrolling. The first version ha
   - Only one reminder per session, even if apps are opened several times.
   - The automation asks the gate first. A reminder left over from a session you ended early, or one that goes off during the next session, does nothing.
   - Never two messages: a session that got a reminder sends no notification. The shortcut confirms each reminder it adds. Without that confirmation, the notification comes instead.
+  - This automation is a separate step of the setup. Without it, an app you are already in stays open when the session ends, because the other automations run only when an app is opened.
 - Either way it is voluntary: nothing closes the other app.
 
 ## Gate modes
@@ -81,10 +82,18 @@ It records an intention. The app says plainly that it cannot tell creating from 
 - Ending a break early makes today a normal day again. Days of it that have passed stay a break.
 
 ## Journal
-- Optional, and never earns or costs minutes. As many entries as you like, each with the day it was written. A question to start from is offered, never required.
+- Optional, and never costs minutes. As many entries as you like, each with the day it was written. A question to start from is offered, never required.
 - Leaving with unsaved words asks first. Putting the app away saves them, because an iPhone may close it.
 - An entry changed on another device is never overwritten; your words stay on the screen to copy.
-- Private to the account, but not end-to-end encrypted. The app says so.
+- **German earns minutes (owner's choice).** "Check my German" in an entry counts 1 minute for every correct sentence and takes 1 away for every mistake, never below zero. Other languages earn nothing.
+  - At most two entries and 10 minutes a day, and only entries of today. The first check of an entry decides; checking again is for learning. Deleting an entry never takes minutes back or makes room for another.
+  - Sentences need at least three words, and repeated ones count once. The same mistake counts once. Double spaces and quotation marks are not mistakes. A name written once in quotation marks, like "Milena", is never a spelling mistake in that entry.
+  - The entry goes to LanguageTool, a free checker outside the app, only when the button is pressed. It misses some mistakes. Whether its free version keeps texts could not be confirmed.
+  - The check runs on the server (`supabase/functions/check-german`), so the browser cannot claim minutes.
+- **A key, if you want one:** 4 to 8 numbers. While the journal is closed, the database gives out no entries, also not in the download. It closes when you lock it or ten minutes after it was last used, and it is open on one device at a time.
+  - Five wrong tries mean waiting five minutes. A forgotten key is taken off with the account password; entries stay.
+  - Words you are writing when it closes can still be saved.
+- Private to the account, but not end-to-end encrypted, also with a key. The app says so.
 
 ## Your data
 Settings can save one file (JSON) with habits, history, wallet, breaks, journal and app rules. It holds no tokens or device addresses. The app cannot load it back in.
@@ -106,8 +115,8 @@ Limits, stated in the app too:
 **Tested on the owner's iPhone:** four apps each followed their own allow or redirect answer. With no connection, the app stayed open and usable. Opening a redirected app again redirects again, so the gate page needs its own way through (see "Open anyway"). Speed was not measured.
 
 ## Navigation
-- iPhone tabs: Today, Habits, Wallet, Growth.
-- Journal is optional, so it opens from Today and Growth instead of taking a tab. Settings is a gear in the header.
+- iPhone tabs: Today, Habits, Wallet, Growth, Journal.
+- Today also links to the Journal. Settings is a gear in the header.
 - iPad and Mac: a journal with five divider tabs, including Journal. Settings is an icon at the top right.
 - Today greets you by the time of day, with your name if you give one. A daily Bible verse (King James Version) is off until you turn it on.
 - Each habit has one of 21 flowers: a seed, a sprout when its timer starts, a bud from half the time, and a bloom when done. Habits without a timer go from seed to bloom.

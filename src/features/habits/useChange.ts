@@ -57,6 +57,10 @@ export function describeChangeError(error: unknown) {
       return 'You already planned a break then. Remove it first.';
     case 'entry_changed':
       return 'This entry was changed on another device. Copy your words, then open it again.';
+    case 'journal_closed':
+      return 'Your journal has closed. Go back to it and use your key.';
+    case 'key_format':
+      return 'Use 4 to 8 numbers.';
     case 'entry_gone':
       return 'This entry was deleted on another device. Copy your words if you want to keep them.';
     case 'not_found':

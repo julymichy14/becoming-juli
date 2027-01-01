@@ -117,7 +117,7 @@ select throws_ok('update public.journal_entries set body = ''x''', '42501', null
 select is(public.export_my_data()->'journal'->0->>'body', 'Better words', 'the copy holds the journal');
 select is(jsonb_array_length(public.export_my_data()->'habit_days'), 4, 'and every day');
 select is((select array_agg(k order by k) from jsonb_object_keys(public.export_my_data()) k),
-  '{app_rules,breaks,exported_at,habit_days,habits,journal,settings,wallet_entries,wallet_sessions,weeks}', 'and the rest');
+  '{app_rules,breaks,exported_at,german_checks,habit_days,habits,journal,settings,wallet_entries,wallet_sessions,weeks}', 'and the rest');
 select unalike(public.export_my_data()::text, '%token%', 'but no tokens');
 
 -- B
