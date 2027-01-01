@@ -7,6 +7,7 @@ import { countMoods } from '../color/moods';
 import { useColorYear } from '../color/useColor';
 import { bloomCount, byHabit, inWords, stemsFor } from './blooms';
 import { bouquetFrom, Drawing } from './Bouquet';
+import { Grateful } from './Grateful';
 import styles from './Growth.module.css';
 import { SavePicture } from './SavePicture';
 import { useBloomYear, useMonthTotals } from './useHerbarium';
@@ -120,6 +121,7 @@ function Year({ year }: { year: string }) {
           </li>
         </ul>
       </section>
+      <Grateful days={colors.data} byMonth />
       <RowLink
         to={`/growth/year/${year}/statistics`}
         title={`${year} in statistics`}

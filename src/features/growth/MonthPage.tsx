@@ -10,6 +10,7 @@ import { useColorYear } from '../color/useColor';
 import { addMonths, bloomCount, byHabit, formatMonth, inWords, mondayOf, stemsFor } from './blooms';
 import { bouquetFrom, Drawing } from './Bouquet';
 import { Calendar } from './Calendar';
+import { Grateful } from './Grateful';
 import styles from './Growth.module.css';
 import { SavePicture } from './SavePicture';
 import { useBloomYear, useMonthNotes, useMonthTotals } from './useHerbarium';
@@ -129,6 +130,7 @@ function Month({ month }: { month: string }) {
           </li>
         </ul>
       </section>
+      <Grateful days={(colors.data ?? []).filter((color) => color.day.startsWith(month))} />
       {weeks.length > 0 && (
         <section className={styles.section}>
           <h2>Sunday Letters</h2>

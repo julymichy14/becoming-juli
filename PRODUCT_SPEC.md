@@ -97,7 +97,10 @@ It records an intention. The app says plainly that it cannot tell creating from 
 
 ## My Year in Color
 One color and a few words for every day, seen as a whole year. It is off until you start it.
-- Six colors: joyful, loved, calm, tired, sad, stressed. Both the color and the words are needed.
+- Six colors: joyful, loved, calm, tired, sad, stressed. The color, a few words and one thing to be grateful for are all needed (owner's choice).
+- A short test always comes before a new color: twelve sentences, two for each color, answered from "Not at all" to "A lot". It suggests the strongest color and shows the points. A tie gives both, and a day where nothing stood out gives none. The owner always decides.
+- The test was made for this app and is not a medical test. Its answers never leave the page and are not stored.
+- The month and the year in Growth count what you were grateful for and show it again. Days from before this have none, and nothing counts them as missing.
 - A day opens at 21:00 in your timezone, never earlier.
 - **Owner's rule:** from 21:00 until it is done, the wallet shows 0 minutes, no session can start and every connected app is redirected. That includes WhatsApp without "Open anyway", apps that are always free, running sessions, rest days and vacations. After midnight it keeps waiting for the day before.
 - The minutes are only hidden, never written off, so all of them are back at once.

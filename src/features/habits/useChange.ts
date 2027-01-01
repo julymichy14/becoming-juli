@@ -53,6 +53,8 @@ export function describeChangeError(error: unknown) {
       return 'Color the day first, in My Year in Color.';
     case 'color_early':
       return 'That day gets its color at 21:00.';
+    case 'grateful_needed':
+      return 'Write one thing you are grateful for. If you see no place for it, close Becoming You and open it again.';
     case 'color_range':
       return 'That day is before you began, so it stays empty.';
     case 'habits_first':

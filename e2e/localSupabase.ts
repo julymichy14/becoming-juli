@@ -142,4 +142,5 @@ export async function makeIt(email: string, time: 'noon' | 'evening') {
     .update({ timezone, days_filled_through: null, ...(time === 'evening' && { color_from: today }) })
     .eq('user_id', user?.id ?? '');
   if (error) throw error;
+  return today;
 }

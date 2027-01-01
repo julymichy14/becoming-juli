@@ -320,6 +320,24 @@
   cursor: pointer;
 }
 
+.grateful {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grateful li {
+  padding: 10px 0;
+  border-bottom: 1.5px dashed var(--rule);
+  overflow-wrap: anywhere;
+}
+
+.grateful small {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
 /* Statistics */
 .facts {
   margin: 8px 0 0;

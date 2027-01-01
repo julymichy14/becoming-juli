@@ -117,8 +117,8 @@ function Start() {
   return (
     <section className={styles.section}>
       <p>
-        Every evening from 21:00, give the day a color and a few words. By December you will see your whole year at
-        once.
+        Every evening from 21:00, a few short questions help you find the color of the day. Then you write a few words
+        and one thing you are grateful for. By December you will see your whole year at once.
       </p>
       <p>
         It comes with a rule: from 21:00 until you have done it, your wallet shows 0 minutes and every connected app
@@ -160,7 +160,8 @@ function Days(props: {
   const byDay = new Map(days.map((entry) => [entry.day, entry]));
   // Days without a color since it began can still get one.
   for (let day = started ?? '9999'; day <= latest; day = addDays(day, 1)) {
-    if (day.startsWith(year) && !byDay.has(day) && day !== due) byDay.set(day, { day, mood: '', note: '' });
+    if (day.startsWith(year) && !byDay.has(day) && day !== due)
+      byDay.set(day, { day, mood: '', note: '', grateful: null });
   }
   const all = [...byDay.values()].sort((a, b) => b.day.localeCompare(a.day));
   const months = [...new Set(all.map(({ day }) => day.slice(0, 7)))];
@@ -172,7 +173,7 @@ function Days(props: {
       <ul>
         {all
           .filter(({ day }) => day.startsWith(month))
-          .map(({ day, mood: id, note }) => {
+          .map(({ day, mood: id, note, grateful }) => {
             const mood = moodOf(id);
             return (
               <li key={day}>
@@ -183,6 +184,7 @@ function Days(props: {
                     {mood && ` · ${mood.name}`}
                   </small>
                   {mood ? note : 'No color'}
+                  {grateful && <small>Grateful for: {grateful}</small>}
                 </span>
                 <Button
                   variant="quiet"

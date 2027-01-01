@@ -132,3 +132,8 @@ On the iPhone:
 - [ ] iPhone: the block "For the app" from the brief can be pasted in My day, and becomes one priority for each line
 - [ ] The evening message has your notes only when they are ticked
 - [ ] A scheduled brief is ready in Claude at 7:00 while the Mac is off
+
+## Color test and gratitude checklist (Phase 15)
+- [ ] iPhone: the twelve sentences are easy to answer with one thumb
+- [ ] iPhone: apps stay closed until the color, the words and the gratitude are saved, and then come back
+- [ ] Growth shows this month's gratitude, with the right number

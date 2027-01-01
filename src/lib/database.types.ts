@@ -21,14 +21,14 @@ export type Database = {
                   ]
                 },"color_days": {
                   Row: {
-                    "created_at": string,"day": string,"mood": string,"note": string,"user_id": string
+                    "created_at": string,"day": string,"grateful": string | null,"mood": string,"note": string,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"day": string,"mood": string,"note": string,"user_id": string
+                    "created_at"?: string,"day": string,"grateful"?: string | null,"mood": string,"note": string,"user_id": string
                   }
                   Update: {
-                    "created_at"?: string,"day"?: string,"mood"?: string,"note"?: string,"user_id"?: string
+                    "created_at"?: string,"day"?: string,"grateful"?: string | null,"mood"?: string,"note"?: string,"user_id"?: string
                   }
                   Relationships: [
                     
@@ -475,7 +475,7 @@ isOneToOne: false
 { Args: { "p_day": string,"p_id": string }; Returns: undefined
                            },
 "save_color":
-{ Args: { "p_day": string,"p_mood": string,"p_note": string }; Returns: undefined
+{ Args: { "p_day": string,"p_grateful"?: string,"p_mood": string,"p_note": string }; Returns: undefined
                            },
 "save_entry":
 { Args: { "p_body": string,"p_id": string,"p_is_new": boolean,"p_known": (string)[],"p_prompt": string,"p_version": string }; Returns: undefined

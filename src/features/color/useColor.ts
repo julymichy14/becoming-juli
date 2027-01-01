@@ -3,7 +3,8 @@ import { supabase } from '../../lib/supabase';
 import { useAuth } from '../auth/authStore';
 import { useChange } from '../habits/useChange';
 
-export type ColorDay = { day: string; mood: string; note: string };
+/** `grateful` is empty only for days from before the app asked for it. */
+export type ColorDay = { day: string; mood: string; note: string; grateful: string | null };
 
 /** When it began, the newest day that may have a color, and the day that is missing. */
 export function useColorToday() {
@@ -29,7 +30,7 @@ export function useColorYear(year: string) {
     queryFn: async (): Promise<ColorDay[]> => {
       const { data, error } = await supabase
         .from('color_days')
-        .select('day, mood, note')
+        .select('day, mood, note, grateful')
         .gte('day', `${year}-01-01`)
         .lte('day', `${year}-12-31`)
         .order('day', { ascending: false });
@@ -42,4 +43,6 @@ export function useColorYear(year: string) {
 export const useStartColor = () => useChange(() => supabase.rpc('start_color'));
 export const useStopColor = () => useChange(() => supabase.rpc('stop_color'));
 export const useSaveColor = () =>
-  useChange(({ day, mood, note }: ColorDay) => supabase.rpc('save_color', { p_day: day, p_mood: mood, p_note: note }));
+  useChange(({ day, mood, note, grateful }: ColorDay & { grateful: string }) =>
+    supabase.rpc('save_color', { p_day: day, p_mood: mood, p_note: note, p_grateful: grateful }),
+  );

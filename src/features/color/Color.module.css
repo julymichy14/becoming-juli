@@ -56,6 +56,87 @@
   background: var(--grain) var(--today);
 }
 
+.sentence {
+  min-width: 0;
+  margin: 0;
+  padding: 16px 0 14px;
+  border: 0;
+  border-bottom: 1.5px dashed var(--rule);
+}
+
+.sentence legend {
+  float: left; /* so the line below belongs to the sentence */
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 0;
+  font-weight: 600;
+}
+
+.answers {
+  clear: both;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.answers label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: var(--tap);
+  padding: 4px;
+  border: 1px solid #857d68;
+  border-radius: var(--radius);
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  text-align: center;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.answers input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.answers label:has(:checked) {
+  border-color: var(--sage-deep);
+  background: var(--sage-deep);
+  color: var(--on-sage);
+}
+
+.answers label:has(:focus-visible) {
+  outline: 2px solid var(--sage-deep);
+  outline-offset: 3px;
+}
+
+.count {
+  margin-top: 12px;
+  color: var(--ink-soft);
+}
+
+.points {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.points li {
+  display: grid;
+  grid-template-columns: 5.5em minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 4px 0;
+}
+
+.bar span {
+  display: block;
+  height: 12px;
+  border-radius: 0 4px 4px 0;
+}
+
 .moods {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
