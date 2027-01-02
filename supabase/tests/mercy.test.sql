@@ -35,6 +35,10 @@ set local role authenticated;
 select is(pg_temp.answer('instagram'), 'redirect color', 'and the color');
 
 select pg_temp.hour(23);
+-- Between 11:00 and 12:00 UTC this move changes the date, so begin the colors on the new one
+reset role;
+update public.profiles set color_from = (now() at time zone timezone)::date where user_id::text like '%0a';
+set local role authenticated;
 select is(public.mercy_now(), true, '23:00');
 select alike(pg_temp.answer(app), 'allow%', app || ' opens') from unnest('{instagram,tiktok,pinterest,youtube,whatsapp}'::text[]) app;
 select is(pg_temp.answer('evening'), 'allow', 'the evening reminder stays quiet');

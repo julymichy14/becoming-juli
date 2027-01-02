@@ -11,6 +11,14 @@ test.beforeEach(async ({ page }, info) => {
 test('a habit from planting to deleting', async ({ page }) => {
   await page.getByRole('link', { name: 'Add a habit' }).click();
   await expectAccessible(page);
+  const info = page.getByRole('button', { name: 'What is the difference between required and holding back?' });
+  await info.click();
+  await expect(info).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.getByText(/^Example/)).toBeVisible();
+  await expect(page.getByLabel(/^Required/)).toBeChecked(); // asking changes nothing
+  await expectAccessible(page);
+  await info.click();
+  await expect(page.getByText(/^Example/)).toHaveCount(0);
   for (const day of ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']) {
     await page.getByLabel(day).uncheck();
   }

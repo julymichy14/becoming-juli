@@ -7,6 +7,7 @@ import { Plant } from '../../components/Plant';
 import { flowers, plantKinds, stages, type PlantKind } from '../../lib/flora';
 import styles from './HabitForm.module.css';
 import { HoldFields } from './HoldFields';
+import { RequiredHelp } from './RequiredHelp';
 import { readPlan } from './schedule';
 import { ScheduleFields } from './ScheduleFields';
 import { plantKind, useSaveHabit, type Habit } from './useHabits';
@@ -153,13 +154,17 @@ export function HabitForm({ habit, start }: { habit?: Habit; start?: HabitStart 
 
       <fieldset className={styles.group}>
         <legend>Before social media</legend>
-        <label className={styles.option}>
-          <input type="checkbox" name="required" defaultChecked={first?.required ?? true} />
-          <span>
-            Required
-            <small>Required habits come before setting minutes aside. Optional ones never do.</small>
-          </span>
-        </label>
+        <RequiredHelp>
+          <label className={styles.option}>
+            <input type="checkbox" name="required" defaultChecked={first?.required ?? true} />
+            <span>
+              Required
+              <small>
+                Comes before setting minutes aside. If it holds things back from a time of day, only from that time on.
+              </small>
+            </span>
+          </label>
+        </RequiredHelp>
       </fieldset>
 
       <HoldFields first={first} id={habit?.id} />

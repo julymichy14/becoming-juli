@@ -39,7 +39,7 @@ export const starts: Start[] = [
       plant: 'lavender',
       duration_minutes: 10,
       verification: 'review',
-      // At 21:30 the day is almost over, so sessions by day must not wait for it
+      // It already holds every app from its time on
       required: false,
       hold_from: '21:30',
       hold_apps: apps,

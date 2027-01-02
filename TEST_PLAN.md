@@ -156,3 +156,7 @@ On the iPhone:
 ## Pause page and Snapchat checklist (Phase 19)
 - [ ] iPhone: opening Snapchat opens the pause page
 - [ ] iPhone: the pause page names the habits that are still open, and one you finish is gone the next time
+
+## Required from its time checklist (Phase 20)
+- [ ] On the day of the Monthly Review, minutes can be used before 20:00, and wait for it after that
+- [ ] iPhone: the info button in the habit form opens and closes the explanation

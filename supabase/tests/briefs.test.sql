@@ -1,6 +1,6 @@
 -- Run with: npm run test:db. Everything is rolled back at the end.
 begin;
-select plan(60);
+select plan(69);
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-00000000000a', 'a@example.test'),
   ('00000000-0000-0000-0000-00000000000b', 'b@example.test');
@@ -103,6 +103,22 @@ select pg_temp.add(:look, 'Evening Debrief', 'review', true, '21:30', '{instagra
 select is_empty('select 1 from public.holds_now()', 'before its time it holds nothing');
 select is(pg_temp.answer('whatsapp'), 'allow', 'WhatsApp opens by day');
 select results_eq('select balance, held, held_by from public.wallet_today()', $$ values (30, null::integer, null::text) $$, 'the wallet is open');
+-- It is required too, and still asks for nothing before its time
+select is((select required_left from public.wallet_today()), 0, 'required, but not yet');
+select is(pg_temp.answer('instagram'), 'redirect session', 'so Instagram needs only a session');
+select throws_ok(format('select public.start_session(%L, ''leisure'', 5)', :s1), 'P0001', 'app_needed', 'and a session asks only for an app');
+-- From its time on it is asked for, also by an app and by minutes it does not hold
+select pg_temp.add(:look, 'Evening Debrief', 'review', true, '08:00', '{whatsapp}', is_new => false);
+select is((select required_left from public.wallet_today()), 1, 'its time has come: one to go');
+select is(pg_temp.answer('instagram'), 'redirect habits', 'Instagram waits for it');
+select set_config('test.why', substring(public.gate_status(current_setting('test.token'), 'instagram')->>'page' from 'why=([0-9a-f]+)'), true);
+select is((select string_agg(name, ', ') from public.open_habits(current_setting('test.why'))),
+  'Evening Debrief', 'and the pause page names it');
+select throws_ok(format('select public.start_session(%L, ''leisure'', 5, '''', ''{instagram}'')', :s1), 'P0001', 'habits_first', 'no session before it');
+-- Without a time it is asked for all day
+select pg_temp.add(:look, 'Evening Debrief', 'review', true, is_new => false);
+select is((select required_left from public.wallet_today()), 1, 'required without a time: from the morning on');
+select is_empty('select 1 from public.holds_now()', 'although it holds nothing by itself');
 select pg_temp.add(:look, 'Evening Debrief', 'review', false, '21:30', '{instagram,tiktok,whatsapp}', minutes => true, is_new => false);
 select public.start_session(:s1, 'leisure', 5, '', '{instagram}');
 select is(pg_temp.answer('instagram'), 'allow', 'a session opens Instagram');

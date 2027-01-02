@@ -241,5 +241,14 @@ Later, if pasting is annoying: a private connector, so Claude can add priorities
 - [x] Migration applied online and matches the tested one
 - [ ] Owner adds the Snapchat automation on iPhone, with the text `snapchat`
 
+## Phase 20: Required, but only from its time (online)
+- [x] Found by the owner: a required Evening Debrief from 21:30 kept the minutes waiting all day
+- [x] A required habit that holds things from a time of day counts as required only from that time on
+- [x] One database function decides it for the gate, the wallet, new sessions and the pause page, with tests
+- [x] An info button in the habit form explains required and holding back, with an example (owner's wish)
+- [x] Fixed on the way: a mercy hour test failed every day between 11:00 and 12:00 UTC
+- [x] Owner approved updating the online database and the live site
+- [x] Migration applied online and matches the tested one
+
 ## Next
 - Ideas to choose from: vision board, letters to my future self, seasonal themes, photo memories

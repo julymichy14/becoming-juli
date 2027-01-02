@@ -144,6 +144,39 @@
   font-size: 0.9375rem;
 }
 
+.withInfo {
+  display: flex;
+  gap: 4px;
+  align-items: flex-start;
+}
+
+.withInfo > label {
+  flex: 1;
+}
+
+.info {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sage-deep);
+  cursor: pointer;
+}
+
+.help {
+  display: grid;
+  gap: 12px;
+  margin: 6px 0 8px;
+  padding: 16px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--page);
+}
+
 .holds {
   display: grid;
   gap: 20px;

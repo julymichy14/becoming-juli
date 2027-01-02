@@ -29,7 +29,7 @@ Help one person choose intentional growth before scrolling. The first version ha
 - Undoing a habit takes its minutes back. If they are already spent, it stays done.
 - One session at a time, on all devices together.
 - **Every session is for the apps you choose** (owner's choice). They open until it ends, whatever their rule. Apps you leave out keep following their own rule. To change the apps, end the session and start another.
-- **No session starts before today's required habits are done** (owner's choice), for social media and for creating. With no required habits today, sessions are open.
+- **No session starts before today's required habits are done** (owner's choice), for social media and for creating. With no required habits today, sessions are open. A required habit that holds things back from a time of day counts only from that time on (Phase 20), so a required Evening Debrief from 21:30 leaves the day free.
 - Editable starting values: 60-minute daily limit, 60-minute rollover cap, 10-minute reward.
 - Minutes are "minutes you set aside", never a measurement of use.
 
