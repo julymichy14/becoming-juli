@@ -47,9 +47,12 @@ test('from a locked app to an open one, as the shortcut sees it', async ({ page,
   const open = (url = '') => safari.goto(`./${new URL(url).hash}`);
   await open(locked.page);
   await expect(safari.getByText('Today’s required habits come first.')).toBeVisible();
+  await expect(safari.getByRole('listitem')).toHaveText(['Devotional', 'Read']); // named, also signed out
+  await expectAccessible(safari);
   await expect(safari.getByRole('button')).toHaveCount(0);
   await open(whatsapp.page);
   await expect(safari.getByText('The habit you chose for WhatsApp comes first.')).toBeVisible();
+  await expect(safari.getByRole('listitem')).toHaveText(['Devotional']);
   await expectAccessible(safari);
   await safari.getByRole('button', { name: 'Open WhatsApp for 5 minutes anyway' }).click();
   await expect(safari.getByRole('status')).toContainText('WhatsApp is open for 5 minutes');

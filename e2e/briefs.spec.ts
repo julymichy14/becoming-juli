@@ -22,11 +22,15 @@ test('a morning brief holds apps and habits until the day has its priorities', a
   await page.goto('./#/connect');
   await page.getByRole('button', { name: 'Start the setup' }).click();
   const token = (await page.getByText(/^[0-9a-f]{64}$/).innerText()).trim();
-  expect((await askGate(token, 'instagram')).page).toMatch(/app=instagram&needs=hold$/);
+  const held = (await askGate(token, 'snapchat')).page ?? '';
+  expect(held).toMatch(/app=snapchat&needs=hold&why=[0-9a-f]{64}$/);
+  await page.goto(`./${new URL(held).hash}`);
+  await expect(page.getByRole('heading', { name: 'Snapchat can wait a moment' })).toBeVisible();
+  await expect(page.getByRole('listitem')).toHaveText(['Morning Brief']);
 
   await page.goto('./#/today');
   await expect(page.getByText('After Morning Brief')).toBeVisible();
-  await expect(page.getByText('Instagram, TikTok, Pinterest and YouTube wait for this')).toBeVisible();
+  await expect(page.getByText('Instagram, TikTok, Pinterest, YouTube and Snapchat wait for this')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Mark done: Walk' })).toHaveCount(0);
   await expectAccessible(page);
   await page.getByRole('button', { name: 'Mark done: Time with God' }).click();

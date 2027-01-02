@@ -231,5 +231,15 @@ Later, if pasting is annoying: a private connector, so Claude can add priorities
 - [ ] Owner tries it
 - [x] Owner approves updating the online database and the live site
 
+## Phase 19: The pause page says what is missing, and Snapchat (online)
+- [x] The pause page names the habits that are still open, also where you are signed out (owner's wish)
+- [x] The names are never in the link. It carries a code that is good for one hour and only for this question
+- [x] Butterflies that sit still around the fern (owner's wish)
+- [x] Snapchat is one of the apps. Habits that already hold the other four entertainment apps hold it too
+- [x] Database tests, also for a second user
+- [x] Owner approved updating the online database and the live site
+- [x] Migration applied online and matches the tested one
+- [ ] Owner adds the Snapchat automation on iPhone, with the text `snapchat`
+
 ## Next
 - Ideas to choose from: vision board, letters to my future self, seasonal themes, photo memories

@@ -1,16 +1,18 @@
 import { useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import buttonStyles from '../../components/Button.module.css';
-import { Plant } from '../../components/Plant';
 import { appNames } from '../../lib/apps';
 import styles from './GatePage.module.css';
 import { usePriorityCount } from '../day/useDay';
 import { OpenAnyway } from './OpenAnyway';
+import { PausePicture } from './PausePicture';
+import { useOpenHabits } from './useOpenHabits';
 
 /**
  * Where the iPhone shortcut sends you. It may open in Safari, where you are not
- * signed in, so it must work without an account and show nothing personal. Signed in, it shows how many
- * priorities are open, but never their words.
+ * signed in, so it must work without an account. The only personal thing it shows is which habits are still
+ * open, and only with a fresh code from the database. Signed in, it also shows how many priorities are open,
+ * but never their words.
  */
 export function GatePage() {
   const [params] = useSearchParams();
@@ -23,6 +25,7 @@ export function GatePage() {
   const { heading, text, to, action } = describe(name, params, Boolean(app));
 
   const count = usePriorityCount().data;
+  const openHabits = useOpenHabits(params.get('why') ?? '').data ?? [];
 
   useEffect(() => {
     document.title = 'A pause · Becoming You';
@@ -30,10 +33,20 @@ export function GatePage() {
 
   return (
     <main className={styles.gate}>
-      <Plant kind="fern" stage="bloom" className={styles.plant} />
+      <PausePicture />
       <div>
         <h1>{heading}</h1>
         <p className={styles.text}>{text}</p>
+        {openHabits.length > 0 && (
+          <div className={styles.open}>
+            <h2>Still open</h2>
+            <ul>
+              {openHabits.map((habit, i) => (
+                <li key={i}>{habit}</li>
+              ))}
+            </ul>
+          </div>
+        )}
         {again && (
           <p className={styles.agenda}>
             From {again} you can open {app} for 5 minutes again, if something is urgent. Phone calls always work.
@@ -95,7 +108,7 @@ function describe(name: string, params: URLSearchParams, known: boolean) {
     case 'hold':
       return {
         heading: known ? heading : 'One habit comes first',
-        text: 'You chose a habit that has to be done first. Today shows which one.',
+        text: 'What you chose to do first is not done yet.',
         ...today,
       };
     case 'church':

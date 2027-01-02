@@ -53,7 +53,7 @@ The watercolor (`src/assets/watercolor-*.webp`) is painted by `node design/water
 | `Icon` | Interface icons, with a text label or a name for screen readers |
 
 ## Motion
-A flower grows when you finish a habit, and a page turns between sections in the open book. On a computer, moving the cursor makes a small breeze that bends the flowers near it (`src/features/garden/breeze.ts`). On Today a hedgehog, a rabbit and two butterflies come by (`Visitors.tsx`); they are only decoration. All of this is off when the device asks for reduced motion. Settings also has a switch for the breeze and the animals, kept on that device.
+A flower grows when you finish a habit, and a page turns between sections in the open book. On a computer, moving the cursor makes a small breeze that bends the flowers near it (`src/features/garden/breeze.ts`). On Today a hedgehog, a rabbit and two butterflies come by (`Visitors.tsx`); they are only decoration. The pause page has the same butterflies, sitting still (`PausePicture.tsx`). All of this is off when the device asks for reduced motion. Settings also has a switch for the breeze and the animals, kept on that device.
 
 ## Rules
 - Text contrast at least 4.5:1. Touch targets at least 44px. Visible keyboard focus.

@@ -9,15 +9,40 @@
   padding: calc(32px + env(safe-area-inset-top)) var(--gutter) calc(24px + env(safe-area-inset-bottom));
 }
 
-.plant {
+.picture {
   align-self: center;
   height: min(292px, 38dvh);
+  max-width: 100%;
+  overflow: visible;
 }
 
 .text {
   margin-top: 10px;
   color: var(--ink-soft);
   font-size: 1.0625rem;
+}
+
+.open {
+  margin-top: 18px;
+}
+
+.open h2 {
+  color: var(--ink-soft);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.open ul {
+  padding: 0;
+  list-style: none;
+}
+
+.open li {
+  margin-top: 4px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 .actions {

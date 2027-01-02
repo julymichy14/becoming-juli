@@ -59,7 +59,7 @@ A default mode applies to every app, and each app can override it.
 | Specific Habits | The habits you picked for that app are done |
 | Free | Always |
 
-**Owner's setup for Phase 6:** Instagram, TikTok, Pinterest and YouTube use Strict. WhatsApp uses Specific Habits with one chosen habit, and needs no minutes.
+**Owner's setup for Phase 6:** Instagram, TikTok, Pinterest and YouTube use Strict. Snapchat, added in Phase 19, follows the default mode, which is Strict unless it was changed. WhatsApp uses Specific Habits with one chosen habit, and needs no minutes.
 
 **Specific Habits** is chosen per app and ignores the wallet. Example: a messaging app opens once a habit you picked is done.
 - If none of the picked habits is scheduled today, the app opens.
@@ -171,6 +171,7 @@ Offline sync, other notifications such as habit reminders, "X times a week" sche
 - If a day ends without the habit, the hold ends with that day.
 - "Plan the day" is finished with at least one priority, and "Look back on the day" with a few words. What is still open can move to tomorrow, and today keeps its own list.
 - The pause page shows how many priorities are open and never their words, and only where you are signed in.
+- The pause page names the habits that are still open (owner's wish), also where you are signed out. The link carries a random code instead of the names; the database answers it for one hour, and a finished habit leaves the list.
 - The shortcut's question `evening` also answers for habits that hold apps, at any time of day.
 
 ## Briefs with Claude (Phase 14)

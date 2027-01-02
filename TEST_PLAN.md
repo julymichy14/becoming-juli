@@ -152,3 +152,7 @@ On the iPhone:
 - [ ] iPhone after 23:00: a locked app opens
 - [ ] iPhone: open an app after 23:00 and stay. At 00:00 the pause page opens
 - [ ] iPhone after midnight: opening it again brings the pause page
+
+## Pause page and Snapchat checklist (Phase 19)
+- [ ] iPhone: opening Snapchat opens the pause page
+- [ ] iPhone: the pause page names the habits that are still open, and one you finish is gone the next time

@@ -149,6 +149,20 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"gate_reasons": {
+                  Row: {
+                    "app": string | null,"code_hash": string,"created_at": string,"needs": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "app"?: string | null,"code_hash": string,"created_at"?: string,"needs": string,"user_id": string
+                  }
+                  Update: {
+                    "app"?: string | null,"code_hash"?: string,"created_at"?: string,"needs"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"german_checks": {
                   Row: {
                     "correct": number,"created_at": string,"day": string,"entry_id": string,"minutes": number,"mistakes": number,"user_id": string
@@ -493,6 +507,11 @@ isOneToOne: false
                            },
 "open_anyway":
 { Args: { "p_code": string }; Returns: boolean
+                           },
+"open_habits":
+{ Args: { "p_code": string }; Returns: {
+              "name": string
+            }[]
                            },
 "open_journal":
 { Args: { "p_key": string }; Returns: string

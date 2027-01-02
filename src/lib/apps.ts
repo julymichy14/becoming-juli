@@ -5,5 +5,6 @@ export const appNames = new Map([
   ['tiktok', 'TikTok'],
   ['pinterest', 'Pinterest'],
   ['youtube', 'YouTube'],
+  ['snapchat', 'Snapchat'],
   ['whatsapp', 'WhatsApp'],
 ]);

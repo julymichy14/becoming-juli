@@ -1,6 +1,6 @@
 -- Run with: npm run test:db. Everything is rolled back at the end.
 begin;
-select plan(65);
+select plan(81);
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-00000000000a', 'a@example.test'),
   ('00000000-0000-0000-0000-00000000000b', 'b@example.test');
@@ -49,6 +49,7 @@ select matches(current_setting('test.token'), '^[0-9a-f]{64}$', 'a long random t
 select results_eq('select name, last_used_at from public.gate_devices', $$ values ('iPhone', null::timestamptz) $$, 'the device is listed');
 select throws_ok('select token_hash from public.gate_devices', '42501', null, 'not even its fingerprint can be read');
 select throws_ok('select code_hash from public.gate_passes', '42501', null, 'nor any pass');
+select throws_ok('select code_hash from public.gate_reasons', '42501', null, 'nor any reason');
 select throws_ok($$ insert into public.gate_apps values (auth.uid(), 'instagram', 'free') $$, '42501', null, 'rules change only through the function');
 
 -- Strict, without any setup
@@ -57,7 +58,7 @@ select pg_temp.save(:walk, 'Walk', true);
 select pg_temp.save(:devotional, 'Devotional', true);
 set local role anon;
 select is(pg_temp.answer('instagram'), 'redirect habits', 'strict: habits first');
-select is(pg_temp.ask('instagram')->>'page', 'https://julymichy14.github.io/becoming-juli/#/gate?app=instagram&needs=habits', 'the page to open');
+select matches(pg_temp.ask('instagram')->>'page', '^https://julymichy14\.github\.io/becoming-juli/#/gate\?app=instagram&needs=habits&why=[0-9a-f]{64}$', 'the page to open');
 select is(pg_temp.answer(' Instagram '), 'redirect habits', 'spelling does not matter');
 select is(pg_temp.ask('chess'), '{"answer": "allow", "problem": "unknown app"}', 'an app we do not know opens');
 set local role authenticated;
@@ -179,6 +180,52 @@ select public.disconnect_device(current_setting('test.device')::uuid);
 select is(pg_temp.ask('instagram')->>'problem', 'unknown token', 'A can, and the token stops working');
 select public.connect_device('n' || n) from generate_series(1, 10) n;
 select throws_ok($$ select public.connect_device('one more') $$, 'P0001', 'too_many_devices', 'ten devices at most');
+
+-- Which habits are still open. Every habit of A is put away first, so only these count.
+select public.set_habit_status(id, 'archived') from public.habits where status <> 'archived';
+select pg_temp.become('a');
+select set_config('test.token', (select token from public.connect_device('iPhone') limit 1), true)
+  from (select public.disconnect_device((select id from public.gate_devices limit 1))) as room;
+create function pg_temp.why(app text) returns text language sql as $$
+  select substring(pg_temp.ask(app)->>'page' from 'why=([0-9a-f]+)') $$;
+create function pg_temp.open(code text) returns text language sql as $$
+  select string_agg(name, ', ') from public.open_habits(code) $$;
+grant execute on function pg_temp.why(text), pg_temp.open(text) to anon, authenticated;
+select pg_temp.save('00000000-0000-0000-0000-0000000000d1', 'Pray', true);
+select pg_temp.save('00000000-0000-0000-0000-0000000000d2', 'Stretch', true);
+select pg_temp.save('00000000-0000-0000-0000-0000000000d3', 'Draw', false);
+select set_config('test.why', pg_temp.why('snapchat'), true);
+select is(pg_temp.answer('snapchat'), 'redirect habits', 'Snapchat waits like the other apps');
+set local role anon;
+select is(pg_temp.open(current_setting('test.why')), 'Pray, Stretch', 'signed out: the code names the required habits');
+select is(pg_temp.open('wrong'), null, 'an unknown code names nothing');
+select is(pg_temp.open(null), null, 'and no code neither');
+select is(public.open_anyway(current_setting('test.why')), false, 'it opens no app');
+set local role authenticated;
+select pg_temp.finish('00000000-0000-0000-0000-0000000000d1');
+select is(pg_temp.open(current_setting('test.why')), 'Stretch', 'a finished habit leaves the list');
+select public.save_gate_app('whatsapp', 'specific_habits', '{00000000-0000-0000-0000-0000000000d3}');
+select is(pg_temp.open(pg_temp.why('whatsapp')), 'Draw', 'the habit chosen for an app');
+reset role;
+update public.habits set hold_from = '00:00', hold_apps = '{snapchat}' where id = '00000000-0000-0000-0000-0000000000d3';
+set local role authenticated;
+select is(pg_temp.answer('snapchat'), 'redirect hold', 'a habit can hold Snapchat');
+select is(pg_temp.open(pg_temp.why('snapchat')), 'Draw', 'and only that habit is named');
+select is(pg_temp.open(pg_temp.why('instagram')), 'Stretch', 'not for an app it does not hold');
+select is(pg_temp.open(pg_temp.why('evening')), 'Draw', 'the question of the evening names it too');
+-- B's habits never mix in, and B's own code names only B's
+select pg_temp.become('b');
+select pg_temp.save('00000000-0000-0000-0000-0000000000e1', 'Secret of B', true);
+select is(pg_temp.open(current_setting('test.why')), 'Stretch', 'A''s code never names a habit of B');
+select set_config('test.token', (select token from public.connect_device('iPhone')), true);
+select is(pg_temp.open(pg_temp.why('instagram')), 'Secret of B', 'and B''s code none of A');
+reset role;
+update public.gate_reasons set created_at = created_at - interval '61 minutes';
+set local role anon;
+select is(pg_temp.open(current_setting('test.why')), null, 'after an hour the code names nothing');
+select pg_temp.ask('instagram');
+reset role;
+select is((select count(*)::int from public.gate_reasons where user_id::text like '%0b'), 1, 'and old codes are cleared away');
 
 select * from finish();
 rollback;

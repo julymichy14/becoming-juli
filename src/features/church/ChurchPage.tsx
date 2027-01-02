@@ -37,7 +37,7 @@ export function ChurchPage() {
             <p role="status">It is past 18:00, so church time is over for today. You can start it again tomorrow.</p>
           ) : (
             <>
-              <p>Instagram, TikTok, Pinterest, YouTube and WhatsApp wait until 18:00 today.</p>
+              <p>Instagram, TikTok, Pinterest, YouTube, Snapchat and WhatsApp wait until 18:00 today.</p>
               <Button disabled={start.isPending} onClick={() => start.mutate(undefined)}>
                 {start.isPending ? 'Starting' : 'Start church time'}
               </Button>
